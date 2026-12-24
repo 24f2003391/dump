@@ -1,572 +1,883 @@
-(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ pnpm install --frozen-lockfile
-pnpm typecheck
-pnpm test
-pnpm --filter @rofl/realtime typecheck:integration
-pnpm --filter @rofl/realtime test:integration
-pnpm build
-pnpm e2e
-git diff --check
-Scope: all 15 workspace projects
-Already up to date
+(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ git pull --ff-only
+remote: Enumerating objects: 11, done.
+remote: Counting objects: 100% (11/11), done.
+remote: Compressing objects: 100% (6/6), done.
+remote: Total 6 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (6/6), 497 bytes | 17.00 KiB/s, done.
+From github.com:SiddharthBhaumik/ROFL-Club
+   d64a0f7d..7a4a6644  production-readiness/browser-test-audit -> origin/production-readiness/browser-test-audit
+Updating d64a0f7d..7a4a6644
+Fast-forward
+ apps/web/e2e/you-are-me-export-benchmark.spec.ts | 1 +
+ 1 file changed, 1 insertion(+)
+(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ git status --short --branch
+git pull --ff-only
+## production-readiness/browser-test-audit...origin/production-readiness/browser-test-audit
+ M apps/web/vite.config.ts
+ M pnpm-lock.yaml
+Already up to date.
+(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ cd ~/developer/ROFL-club/ROFL-Club
 
-   ╭───────────────────────────────────────────────────────────────────╮
-   │                                                                   │
-   │                Update available! 10.0.0 → 12.30.1.                │
-   │   Changelog: https://github.com/pnpm/pnpm/releases/tag/v12.30.1   │
-   │         Run "corepack install -g pnpm@12.30.1" to update.         │
-   │                                                                   │
-   ╰───────────────────────────────────────────────────────────────────╯
+export BASE_URL="http://127.0.0.1:8787"
+export ORIGIN="$BASE_URL"
+export ROFL_LOAD_TEST_ENV="isolated"
+export ROFL_LOAD_TEST_ACK="I_ACCEPT_ROOM_CREATION_AND_CLEANUP"
 
-Done in 873ms
+bash tools/load-tests/run-max-history-export.sh
+=== Seed the valid 10 MiB You Are Me history ===
 
-> rofl-club@0.1.0 typecheck /home/sidb/developer/ROFL-club/ROFL-Club
-> pnpm -r --if-present typecheck
-
-Scope: 14 of 15 workspace projects
-apps/api typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 3.6s
-packages/platform typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 2.7s
-packages/game-sdk typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 3.7s
-packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 3.5s
-packages/games/out-of-context typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 5.6s
-packages/games/plot-twist typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 5s
-packages/games/rank-and-regret typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 5.2s
-packages/games/sinking-ship typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 5.1s
-packages/games/wish-u-didnt typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 4.8s
-packages/games/word-drift typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 4.4s
-packages/games/wordectomy typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 4.2s
-packages/games/you-are-me typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 3.8s
-apps/realtime typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 7.6s
-apps/web typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 18.4s
-
-> rofl-club@0.1.0 test /home/sidb/developer/ROFL-club/ROFL-Club
-> vitest run
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
 
 
- RUN  v4.1.12 /home/sidb/developer/ROFL-club/ROFL-Club
+     execution: local
+        script: tools/load-tests/you-are-me-messages.js
+        output: -
 
-stderr | apps/api/src/local-proxy-origin.test.ts > local development origin allowlist > rejects an untrusted browser origin even if a caller supplies the legacy proxy header
-[rofl-api] websocket rejected at origin check {
-  origin: 'http://localhost:5173, http://attacker.test',
-  requestOrigin: 'http://127.0.0.1:8787',
-  requestHostname: '127.0.0.1'
-}
+     scenarios: (100.00%) 1 scenario, 12 max VUs, 10m30s max duration (incl. graceful stop):
+              * you_are_me_messages: 1 iterations for each of 12 VUs (maxDuration: 10m0s, gracefulStop: 30s)
 
-stderr | apps/api/src/local-proxy-origin.test.ts > local development origin allowlist > does not trust a local Vite origin when the API request is not loopback
-[rofl-api] websocket rejected at origin check {
-  origin: 'http://localhost:5173',
-  requestOrigin: 'https://roflclub.example',
-  requestHostname: 'roflclub.example'
-}
+time="2026-12-24T11:29:07Z" level=info msg="ROFL_EXPORT_SEED_CREDENTIALS=<redacted>
 
-stderr | apps/api/src/index.test.ts > API room lifecycle > rejects a proxied WebSocket request whose Origin does not match the public Host
-[rofl-api] websocket rejected at origin check {
-  origin: 'http://attacker.test',
-  requestOrigin: 'http://127.0.0.1:8787',
-  requestHostname: '127.0.0.1'
-}
+running (00m01.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m00.3s/10m0s  00/12 iters, 1 per VU
 
- ✓ apps/api/src/local-proxy-origin.test.ts (3 tests) 126ms
- ✓ apps/api/src/index.test.ts (29 tests) 297ms
- ✓ packages/games/sinking-ship/server/v1_0_0.test.ts (22 tests) 383ms
- ✓ packages/games/sinking-ship/server/v1_0_1.test.ts (22 tests) 416ms
- ✓ packages/games/word-drift/server/v1_0_1.test.ts (25 tests) 154ms
- ✓ packages/games/wordectomy/server/v1_0_4.test.ts (21 tests) 117ms
- ✓ packages/games/word-drift/server/index.test.ts (25 tests) 180ms
- ✓ packages/games/plot-twist/server/v1.test.ts (16 tests) 236ms
- ✓ packages/games/wish-u-didnt/server/v1_0_0.test.ts (25 tests) 207ms
- ✓ apps/web/src/app/PlayerCircle.test.ts (65 tests) 821ms
-     ✓ keeps every label clear of the progress ring and all neighbouring avatars  478ms
- ✓ packages/games/wordectomy/server/index.test.ts (15 tests) 82ms
- ✓ packages/games/you-are-me/server/index.test.ts (11 tests) 98ms
- ✓ packages/games/out-of-context/server/v1_3.test.ts (14 tests) 66ms
- ✓ apps/web/src/games/out-of-context-v1_2.test.ts (8 tests) 24ms
- ✓ packages/games/out-of-context/server/v1_4.test.ts (15 tests) 61ms
- ✓ packages/games/rank-and-regret/server/v1_0_2.test.ts (16 tests) 113ms
- ✓ packages/games/rank-and-regret/server/v1_0_1.test.ts (16 tests) 118ms
- ✓ packages/games/wish-u-didnt/server/v1_0_1.test.ts (7 tests) 96ms
- ✓ apps/web/src/games/sinking-ship-v1_0_0.test.ts (16 tests) 62ms
- ✓ packages/games/out-of-context/shared/config.test.ts (4 tests) 18ms
- ✓ packages/games/rank-and-regret/server/v1_0_0.test.ts (12 tests) 62ms
- ✓ apps/web/src/games/text-input-standard.test.ts (8 tests) 43ms
- ✓ packages/games/out-of-context/server/v1.test.ts (10 tests) 42ms
- ✓ packages/games/out-of-context/server/index.test.ts (14 tests) 46ms
- ✓ packages/games/plot-twist/server/v1_2.test.ts (4 tests) 33ms
- ✓ packages/games/plot-twist/server/v1_4.test.ts (3 tests) 39ms
- ✓ packages/games/plot-twist/server/v1_6.test.ts (8 tests) 45ms
- ✓ apps/web/src/games/wordectomy-v1.test.ts (5 tests) 24ms
- ✓ packages/games/out-of-context/server/v1_6.test.ts (4 tests) 30ms
- ✓ apps/realtime/src/room-store.test.ts (11 tests) 32ms
- ✓ packages/games/plot-twist/server/v1_1.test.ts (5 tests) 41ms
- ✓ packages/games/out-of-context/server/v1_8.test.ts (8 tests) 40ms
- ✓ apps/web/src/games/rank-and-regret-v1_0_1.test.ts (10 tests) 27ms
- ✓ apps/web/src/games/rank-and-regret-v1_0_2.test.ts (12 tests) 32ms
- ✓ apps/web/src/games/wish-u-didnt-v1_0_0.test.ts (7 tests) 43ms
- ✓ apps/web/src/games/plot-twist-v1_4.test.ts (6 tests) 28ms
- ✓ packages/contracts/src/index.test.ts (11 tests) 23ms
- ✓ packages/games/out-of-context/server/v1_5.test.ts (7 tests) 38ms
- ✓ packages/game-sdk/src/conformance.test.ts (8 tests) 38ms
- ✓ apps/web/src/game-results/adaptive-pagination.test.ts (9 tests) 41ms
- ✓ packages/games/reveal-controller-policy.test.ts (35 tests) 64ms
- ✓ packages/game-sdk/src/index.test.ts (6 tests) 31ms
- ✓ packages/games/word-drift/server/v1_0_2.test.ts (2 tests) 33ms
- ✓ apps/realtime/src/server-game-registry.test.ts (10 tests) 41ms
- ✓ apps/web/src/games/out-of-context-v1_3.test.ts (7 tests) 32ms
- ✓ apps/web/src/games/registry.test.ts (9 tests) 4445ms
-     ✓ retains and can load every current and historical renderer release  4412ms
- ✓ packages/games/plot-twist/server/v1_3.test.ts (3 tests) 29ms
- ✓ apps/web/src/games/plot-twist-v1.test.ts (3 tests) 23ms
- ✓ apps/web/src/games/sinking-ship-v1_0_1.test.ts (16 tests) 44ms
- ✓ apps/web/src/games/out-of-context-v1_1.test.ts (8 tests) 32ms
- ✓ packages/game-sdk/src/client.test.ts (6 tests) 23ms
- ✓ apps/web/src/games/plot-twist-v1_1.test.ts (4 tests) 24ms
- ✓ apps/web/src/games/out-of-context-v1_4.test.ts (5 tests) 25ms
- ✓ packages/games/out-of-context/shared/config-v1_2.test.ts (2 tests) 22ms
- ✓ packages/games/word-drift/shared/config.test.ts (3 tests) 26ms
- ✓ packages/game-sdk/src/registry.test.ts (5 tests) 21ms
- ✓ apps/web/src/games/plot-twist-v1_2.test.ts (3 tests) 19ms
- ✓ apps/web/src/games/plot-twist-v1_3.test.ts (3 tests) 30ms
- ✓ apps/web/src/games/room-presentation.test.ts (6 tests) 24ms
- ✓ apps/web/src/games/out-of-context.test.ts (7 tests) 34ms
- ✓ apps/web/src/games/GameRecoveryStatus.test.ts (3 tests) 17ms
- ✓ apps/web/src/games/game-icon-assets.test.ts (3 tests) 21ms
- ✓ packages/games/wordectomy/shared/config.test.ts (1 test) 17ms
- ✓ apps/web/src/games/out-of-context-v1_5.test.ts (3 tests) 19ms
- ✓ apps/web/src/games/useGameWindowAutoScroll.test.ts (4 tests) 37ms
- ✓ packages/games/plot-twist/shared/config.test.ts (1 test) 11ms
- ✓ apps/web/src/games/wish-u-didnt-v1_0_1.test.ts (3 tests) 12ms
- ✓ apps/web/src/games/out-of-context-v1_6.test.ts (3 tests) 11ms
- ✓ apps/web/src/games/word-drift-v1_0_1.test.ts (1 test) 9ms
+running (00m02.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m01.3s/10m0s  00/12 iters, 1 per VU
 
- Test Files  69 passed (69)
-      Tests  702 passed (702)
-   Start at  06:19:54
-   Duration  7.08s (transform 22.41s, setup 0ms, import 29.45s, tests 9.60s, environment 24ms)
+running (00m03.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m02.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m04.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m03.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m05.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m04.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m06.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m05.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m07.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m06.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m08.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m07.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m09.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m08.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m10.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m09.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m11.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m10.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m12.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m11.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m13.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m12.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m14.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m13.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m15.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m14.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m16.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m15.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m17.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m16.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m18.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m17.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m19.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m18.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m20.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m19.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m21.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m20.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m22.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m21.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m23.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m22.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m24.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m23.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m25.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m24.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m26.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m25.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m27.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m26.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m28.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m27.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m29.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m28.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m30.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m29.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m31.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m30.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m32.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m31.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m33.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m32.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m34.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m33.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m35.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m34.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m36.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m35.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m37.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m36.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m38.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m37.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m40.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m38.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m41.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m39.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m42.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m40.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m43.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m41.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m44.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m42.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m45.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m43.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m46.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m44.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m47.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m45.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m48.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m46.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m49.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m47.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m50.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m48.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m51.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m49.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m52.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m50.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m53.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m51.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m54.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m52.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m55.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m53.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m56.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m54.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m57.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m55.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m58.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m56.3s/10m0s  00/12 iters, 1 per VU
+
+running (00m59.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m57.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m00.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m58.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m01.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m59.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m02.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m00.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m03.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m01.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m04.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m02.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m05.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m03.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m06.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m04.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m07.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m05.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m08.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m06.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m09.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m07.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m11.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m08.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m12.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m09.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m13.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m10.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m14.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m11.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m15.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m12.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m16.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m13.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m17.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m14.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m18.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m15.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m19.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m16.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m20.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m17.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m21.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m18.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m22.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m19.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m23.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m20.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m24.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m21.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m25.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m22.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m26.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m23.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m27.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m24.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m28.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m25.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m29.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m26.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m30.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m27.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m31.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m28.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m32.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m29.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m33.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m30.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m34.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m31.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m35.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m32.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m36.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m33.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m37.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m34.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m38.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m35.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m39.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m36.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m40.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m37.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m42.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m38.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m43.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m39.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m44.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m40.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m45.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m41.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m46.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m42.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m47.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m43.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m48.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m44.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m49.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m45.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m50.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m46.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m51.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m47.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m52.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m48.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m53.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m49.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m54.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m50.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m55.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m51.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m56.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m52.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m57.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m53.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m58.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m54.3s/10m0s  00/12 iters, 1 per VU
+
+running (01m59.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m55.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m00.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m56.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m01.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m57.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m02.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m58.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m03.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m59.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m04.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m00.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m05.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m01.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m06.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m02.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m07.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m03.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m08.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m04.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m09.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m05.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m10.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m06.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m11.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m07.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m13.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m08.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m14.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m09.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m15.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m10.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m16.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m11.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m17.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m12.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m18.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m13.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m19.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m14.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m20.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m15.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m21.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m16.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m22.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m17.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m23.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m18.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m24.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m19.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m25.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m20.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m26.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m21.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m27.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m22.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m28.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m23.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m29.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m24.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m30.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m25.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m31.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m26.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m32.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m27.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m33.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m28.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m34.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m29.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m35.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m30.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m36.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m31.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m37.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m32.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m38.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m33.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m39.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m34.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m40.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m35.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m41.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m36.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m42.4s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m37.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m44.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m38.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m45.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m39.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m46.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m40.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m47.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m41.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m48.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m42.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m49.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m43.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m50.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m44.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m51.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m45.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m52.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m46.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m53.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m47.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m54.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m48.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m55.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m49.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m56.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m50.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m57.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m51.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m58.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m52.3s/10m0s  00/12 iters, 1 per VU
+
+running (02m59.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m53.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m00.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m54.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m01.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m55.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m02.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m56.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m03.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m57.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m04.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m58.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m05.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m59.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m06.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m00.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m07.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m01.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m08.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m02.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m09.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m03.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m10.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m04.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m11.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m05.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m12.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m06.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m13.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m07.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m15.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m08.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m16.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m09.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m17.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m10.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m18.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m11.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m19.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m12.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m20.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m13.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m21.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m14.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m22.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m15.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m23.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m16.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m24.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m17.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m25.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m18.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m26.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m19.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m27.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m20.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m28.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m21.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m29.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m22.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m30.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m23.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m31.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m24.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m32.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m25.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m33.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m26.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m34.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m27.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m35.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m28.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m36.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m29.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m37.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m30.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m38.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m31.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m39.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m32.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m40.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m33.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m41.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m34.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m42.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m35.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m43.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m36.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m44.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m37.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m46.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m38.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m47.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m39.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m48.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m40.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m49.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m41.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m50.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m42.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m51.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m43.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m52.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m44.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m53.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m45.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m54.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m46.3s/10m0s  00/12 iters, 1 per VU
+
+running (03m55.1s), 06/12 VUs, 6 complete and 0 interrupted iterations
+you_are_me_messages   [  50% ] 12 VUs  03m47.3s/10m0s  06/12 iters, 1 per VU
+
+running (03m56.1s), 01/12 VUs, 11 complete and 0 interrupted iterations
+you_are_me_messages   [  92% ] 12 VUs  03m48.3s/10m0s  11/12 iters, 1 per VU
+
+running (03m57.1s), 01/12 VUs, 11 complete and 0 interrupted iterations
+you_are_me_messages   [  92% ] 12 VUs  03m49.3s/10m0s  11/12 iters, 1 per VU
+
+running (03m58.1s), 01/12 VUs, 11 complete and 0 interrupted iterations
+you_are_me_messages   [  92% ] 12 VUs  03m50.3s/10m0s  11/12 iters, 1 per VU
+time="2026-12-24T11:33:05Z" level=info msg="[k6] Preserving the isolated room for the browser export benchmark." source=console
 
 
-> @rofl/realtime@0.1.0 typecheck:integration /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime
-> pnpm run generate:types && tsc -p test/tsconfig.json --noEmit
+  █ THRESHOLDS
+
+    accepted_messages
+    ✓ 'count==2430' count=2430
+
+    budget_limit_reached
+    ✓ 'count==12' count=12
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    history_read_success
+    ✓ 'rate==1' rate=100.00%
+
+    player_message_completion
+    ✓ 'rate==1' rate=100.00%
+
+    room_start_success
+    ✓ 'rate==1' rate=100.00%
+
+    storage_usage_samples
+    ✓ 'count>=1' count=20
+
+    websocket_errors
+    ✓ 'count==0' count=0
 
 
-> @rofl/realtime@0.1.0 generate:types /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime
-> wrangler types test/worker-configuration.d.ts
+  █ TOTAL RESULTS
+
+    checks_total.......: 26      0.109152/s
+    checks_succeeded...: 100.00% 26 out of 26
+    checks_failed......: 0.00%   0 out of 26
+
+    ✓ isolated API health check returns 200
+    ✓ health check identifies ROFL API
+    ✓ authenticated You Are Me WebSocket upgrades
+    ✓ compact message-progress frame is received
+
+    CUSTOM
+    accepted_messages.............................: 2430    10.20156/s
+    budget_limit_reached..........................: 12      0.050378/s
+    diagnostic_alarm_reconcile_ms.................: avg=404.11µs     min=0s      med=0s       max=11ms     p(90)=1ms      p(95)=1ms
+    diagnostic_authentication_receipt_ms..........: avg=439.09µs     min=0s      med=0s       max=11ms     p(90)=1ms      p(95)=1ms
+    diagnostic_broadcast_average_payload_bytes....: avg=328.852263   min=317     med=330      max=332      p(90)=331      p(95)=331
+    diagnostic_broadcast_average_snapshot_bytes...: avg=0            min=0       med=0        max=0        p(90)=0        p(95)=0
+    diagnostic_broadcast_bytes_sent...............: avg=3946.22716   min=3804    med=3960     max=3984     p(90)=3972     p(95)=3972
+    diagnostic_broadcast_max_payload_bytes........: avg=328.852263   min=317     med=330      max=332      p(90)=331      p(95)=331
+    diagnostic_broadcast_max_snapshot_bytes.......: avg=0            min=0       med=0        max=0        p(90)=0        p(95)=0
+    diagnostic_broadcast_ms.......................: avg=2.15ms       min=0s      med=1ms      max=522ms    p(90)=3ms      p(95)=5ms
+    diagnostic_broadcast_recipient_count..........: avg=12           min=12      med=12       max=12       p(90)=12       p(95)=12
+    diagnostic_client_to_callback_ms..............: avg=40.4ms       min=0s      med=2ms      max=1.23s    p(90)=135ms    p(95)=225.54ms
+    diagnostic_command_total_ms...................: avg=3.38ms       min=0s      med=3ms      max=524ms    p(90)=4ms      p(95)=6ms
+    diagnostic_commit_ms..........................: avg=1.09ms       min=0s      med=1ms      max=12ms     p(90)=2ms      p(95)=2ms
+    diagnostic_envelope_preparation_ms............: avg=148.55µs     min=0s      med=0s       max=10ms     p(90)=1ms      p(95)=1ms
+    diagnostic_handler_total_ms...................: avg=9.24ms       min=1ms     med=7ms      max=529ms    p(90)=17ms     p(95)=20ms
+    diagnostic_pre_handler_ms.....................: avg=371.6µs      min=0s      med=0s       max=10ms     p(90)=1ms      p(95)=1ms
+    diagnostic_prepare_decision_ms................: avg=1.84ms       min=0s      med=1ms      max=523ms    p(90)=2ms      p(95)=3ms
+    diagnostic_presence_reconcile_ms..............: avg=1.22ms       min=0s      med=1ms      max=14ms     p(90)=2ms      p(95)=2ms
+    diagnostic_resolve_room_id_ms.................: avg=213.99µs     min=0s      med=0s       max=2ms      p(90)=1ms      p(95)=1ms
+    diagnostic_room_activity_ms...................: avg=487.65µs     min=0s      med=0s       max=12ms     p(90)=1ms      p(95)=1ms
+    diagnostic_samples............................: 2430    10.20156/s
+    history_page_bytes............................: avg=29675.030612 min=6104    med=29941    max=29941    p(90)=29941    p(95)=29941
+    history_page_latency..........................: avg=18.48ms      min=13ms    med=17ms     max=41ms     p(90)=22.59ms  p(95)=27.14ms
+    history_pages.................................: 98      0.411421/s
+    history_read_success..........................: 100.00% 1 out of 1
+    message_action_attempts.......................: 2442    10.251938/s
+    message_attempt_latency.......................: avg=124.31ms     min=15ms    med=49ms     max=1.8s     p(90)=333.9ms  p(95)=522.94ms
+    message_progress_frames.......................: 29160   122.41872/s
+    player_message_completion.....................: 100.00% 12 out of 12
+    room_start_success............................: 100.00% 1 out of 1
+    server_error_codes............................: 12      0.050378/s
+    storage_usage_bytes...........................: avg=8551096.2    min=1284230 med=10387185 max=10387185 p(90)=10387185 p(95)=10387185
+    storage_usage_can_continue....................: 40.00%  8 out of 20
+    storage_usage_can_send........................: 40.00%  8 out of 20
+    storage_usage_percent.........................: avg=81.35        min=12      med=99       max=99       p(90)=99       p(95)=99
+    storage_usage_samples.........................: 20      0.083963/s
+    storage_usage_warning.........................: 70.00%  14 out of 20
+    websocket_errors..............................: 0       0/s
+
+    HTTP
+    http_req_duration.............................: avg=55.45ms      min=31.33ms med=44.93ms  max=127.67ms p(90)=91.76ms  p(95)=113.22ms
+      { expected_response:true }..................: avg=55.45ms      min=31.33ms med=44.93ms  max=127.67ms p(90)=91.76ms  p(95)=113.22ms
+    http_req_failed...............................: 0.00%   0 out of 14
+    http_reqs.....................................: 14      0.058774/s
+
+    EXECUTION
+    iteration_duration............................: avg=3m47s        min=3m46s   med=3m47s    max=3m50s    p(90)=3m47s    p(95)=3m48s
+    iterations....................................: 12      0.050378/s
+    vus...........................................: 1       min=1        max=12
+    vus_max.......................................: 12      min=12       max=12
+
+    NETWORK
+    data_received.................................: 17 MB   73 kB/s
+    data_sent.....................................: 3.2 MB  14 kB/s
+
+    WEBSOCKET
+    ws_connecting.................................: avg=275.46ms     min=57.65ms med=371.83ms max=389.26ms p(90)=386.57ms p(95)=388.33ms
+    ws_msgs_received..............................: 34351   144.211436/s
+    ws_msgs_sent..................................: 2549    10.701143/s
+    ws_session_duration...........................: avg=3m47s        min=3m46s   med=3m47s    max=3m50s    p(90)=3m47s    p(95)=3m48s
+    ws_sessions...................................: 12      0.050378/s
 
 
- ⛅️ wrangler 4.168.0
-────────────────────
-Generating project types...
-
-interface __BaseEnv_Env {
-        ROOMS: DurableObjectNamespace<import("../src/index").RoomCoordinator>;
-}
-declare namespace Cloudflare {
-        interface GlobalProps {
-                mainModule: typeof import("../src/index");
-                durableNamespaces: "RoomCoordinator";
-        }
-        interface Env extends __BaseEnv_Env {}
-}
-interface Env extends __BaseEnv_Env {}
-
-Generating runtime types...
-
-Runtime types generated.
-
-────────────────────────────────────────────────────────────
-✨ Types written to test/worker-configuration.d.ts
-
-Action required Migrate from @cloudflare/workers-types to generated runtime types
-`wrangler types` now generates runtime types and supersedes @cloudflare/workers-types.
-You should now uninstall @cloudflare/workers-types and remove it from your tsconfig.json.
-
-📖 Read about runtime types
-https://developers.cloudflare.com/workers/languages/typescript/#generate-types
-📣 Remember to rerun 'wrangler types' after you change your wrangler.jsonc file.
 
 
-> @rofl/realtime@0.1.0 test:integration /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime
-> vitest run --config vitest.config.ts
+running (03m58.2s), 00/12 VUs, 12 complete and 0 interrupted iterations
+you_are_me_messages ✓ [ 100% ] 12 VUs  03m50.4s/10m0s  12/12 iters, 1 per VU
+
+=== Export the maximum-history transcript in Chromium ===
+
+Running 1 test using 1 worker
+
+  ✘  1 …enchmark.spec.ts:138:1 › You Are Me exports a deterministic transcript at the configured page height (36-message baseline or maximum-history) (2.0s)
 
 
- RUN  v4.1.12 /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime
+  1) [chromium] › e2e/you-are-me-export-benchmark.spec.ts:138:1 › You Are Me exports a deterministic transcript at the configured page height (36-message baseline or maximum-history)
 
- ✓ test/timer-dispatcher.integration.ts (4 tests) 458ms
- ✓ test/wish-u-didnt-session.integration.ts (2 tests) 531ms
-     ✓ persists simultaneous wishes and consequence rotations through selection, reveal and Back to games  327ms
- ✓ test/game-session-replay.integration.ts (5 tests) 597ms
- ✓ test/room-alarm.integration.ts (6 tests) 724ms
- ✓ test/room-membership.integration.ts (6 tests) 902ms
-stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects WebSocket upgrades that bypass the API validation boundary
-[rofl-realtime] websocket rejected by Durable Object guard {
-  pathMatches: true,
-  roomNameAvailable: true,
-  roomMatches: true,
-  apiValidatedHeaderPresent: false,
-  methodIsGet: true,
-  upgradeIsWebSocket: true
-}
+    Error: browserContext.addCookies: Cookie should have either url or path
 
- ✓ test/out-of-context.integration.ts (7 tests) 1262ms
- ✓ test/empty-game-roster-recovery.integration.ts (6 tests) 1280ms
-stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects missing, invalid and cross-origin credentials before accepting a socket
-[rofl-realtime] websocket rejected by Durable Object guard {
-  pathMatches: true,
-  roomNameAvailable: true,
-  roomMatches: true,
-  apiValidatedHeaderPresent: false,
-  methodIsGet: true,
-  upgradeIsWebSocket: true
-}
+      306 |       const separator = externalHostCookie!.indexOf("=");
+      307 |       if (separator <= 0) throw new Error("ROFL_EXPORT_HOST_COOKIE must contain a cookie name and value.");
+    > 308 |       await hostContext.addCookies([{
+          |                         ^
+      309 |         name: externalHostCookie!.slice(0, separator),
+      310 |         value: externalHostCookie!.slice(separator + 1),
+      311 |         url: baseURL,
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/you-are-me-export-benchmark.spec.ts:308:25
 
- ❯ test/room-lobby.integration.ts (15 tests | 1 failed) 2860ms
-     ✓ admits multiple holders of the reusable invitation and returns the authoritative roster 226ms
-     ✓ rejects a thirteenth admission while all twelve membership slots are occupied 114ms
-     ✓ lets every active member retrieve the same invitation salt without rotating it 144ms
-     ✓ rejects unknown and revoked credentials when reading the room 187ms
-     ✓ lets only the host rotate the invitation digest and invalidates the prior link  307ms
-     ✓ fails closed for arbitrary uninitialized room IDs without creating SQLite schema 71ms
-     × migrates schema-v8 invitations without changing the old digest 107ms
-     ✓ retains a disconnected member's seat and cancels the grace timer on reconnect 119ms
-     ✓ removes an expired disconnected host and promotes the selected connected member 117ms
-     ✓ transfers host role atomically when the host explicitly leaves 181ms
-     ✓ returns distinct structured errors for a closed room and an expired rejoin  308ms
-     ✓ closes the room when the final connected member explicitly leaves  456ms
-     ✓ closes the room at disconnect expiry when no other member is connected 197ms
-     ✓ closes the room and cancels all grace timers when room closure takes priority  309ms
-     ✓ keeps internal room operations unavailable through the public Worker gateway 0ms
- ✓ test/game-session-orchestration.integration.ts (16 tests) 3150ms
-     ✓ rejects credentials from a different room  613ms
-     ✓ keeps the private start operation unavailable through the public gateway  346ms
-exception = kj/compat/http.c++:4324: disconnected: other end of WebSocketPipe was destroyed
-stack: /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@3df84f5 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58d4c7d /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@69bf690 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@50cba60
- ✓ test/room-websocket.integration.ts (18 tests) 3882ms
-     ✓ deduplicates socket commands and enforces host-only reveal actions  722ms
-     ✓ revalidates membership on existing sockets and gives reconnects a fresh authenticated session  333ms
-     ✓ serves bounded recipient-projected You Are Me chat history without storing the original sender in message events  311ms
- ✓ test/wordectomy-session.integration.ts (2 tests) 265ms
- ✓ test/alarm-transaction.integration.ts (4 tests) 346ms
- ✓ test/room-admission.integration.ts (2 tests) 221ms
- ✓ test/sinking-ship.integration.ts (1 test) 314ms
-     ✓ runs submissions, timer transitions, blind placement, reveal and completed results through the persisted session  308ms
- ✓ test/word-drift-session.integration.ts (2 tests) 361ms
- ✓ test/room-scheduler.integration.ts (4 tests) 308ms
- ✓ test/room-creation.integration.ts (5 tests) 389ms
- ❯ test/room-store.integration.ts (60 tests | 4 failed) 6719ms
-     ✓ initializes the current schema and persists room metadata and events 126ms
-     ✓ migrates v1 receipts but fails closed when their original request is unverifiable 97ms
-     ✓ migrates v2 tasks and generation counters into room-owned v5 scope 99ms
-     ✓ rejects a database schema newer than the running code supports 92ms
-     ✓ replays the original receipt and rejects command-ID reuse with changed intent 112ms
-     × migrates existing room members to a default avatar without losing membership data 182ms
-     ✓ migrates v5 command receipts into the room owner scope without losing retry identity 196ms
-     ✓ isolates equal actor and command IDs between room and game-session receipt owners 145ms
-     ✓ atomically commits a game-session decision, snapshot, timers, receipt, revision and ordinal 104ms
-     ✓ measures linear message-event and idempotency-receipt growth without transcript-sized snapshots 132ms
-     ✓ commits no-event decisions at the current global sequence without snapshot ownership collisions 177ms
-     ✓ rolls back when the room metadata compare-and-set updates no row 92ms
-     ✓ rolls back when the session decision-ordinal compare-and-set updates no row 109ms
-     ✓ rejects stale game-session decision ordinals without partial writes 192ms
-     ✓ rolls back all game-session decision writes when receipt persistence fails  409ms
-     ✓ rolls back event, timer, revision, and receipt writes when a later SQL write fails 192ms
-     ✓ keeps timer generations monotonic and prevents stale completion from deleting a replacement  333ms
-     ✓ commits a due timer transition and replacement task in one revision 167ms
-     ✓ treats duplicate and early timer deliveries as no-ops 142ms
-     ✓ rolls back timer removal and event writes together when timer processing fails 177ms
-     ✓ persists retry attempts and enforces the retry deadline during timer commit 179ms
-     ✓ migrates a v3 room schema through v5 with session and timer ownership columns 129ms
-     ✓ accounts URME session payload bytes and applies durable player/session message buckets 162ms
-     ✓ enforces the 160 KiB reserve across a real You Are Me cycle continuation 113ms
-     ✓ enforces the 24-message session burst independently of each player's bucket 102ms
-     ✓ accounts UTF-8 bytes for URME events, receipts and compact snapshots 73ms
-     ✓ backfills active-session history usage when upgrading from schema version 12 72ms
-     ✓ atomically starts one pinned game session with its initial snapshot and timer effects 99ms
-     ✓ isolates identical timer keys and generations between room and game-session owners 140ms
-     ✓ rolls back the session, platform event, initial snapshot and revision if an initialization effect fails 107ms
-     ✓ rejects a second active game session without changing room state 77ms
-     ✓ saves and retrieves session snapshots without crossing the room-snapshot boundary 78ms
-     ✓ rejects invalid session identity, descriptor, roster, seed and timer effects 77ms
-     ✓ restores state through the exact pinned module and validates configuration and state schemas 93ms
-     ✓ fails closed when the pinned module descriptor or stored snapshot schema has drifted 75ms
-     ✓ retains committed room data after the Durable Object is evicted and reconstructed 106ms
-       ✓ checks receipts before re-evaluating and commits the pinned module decision once 64ms
-       ✓ serializes concurrent duplicate deliveries through receipt-first handling 70ms
-       ✓ rejects a distinct command made stale while cryptographic randomness is being derived 59ms
-       ✓ rejects an authenticated room member who was not in the pinned session roster 70ms
-       ✓ derives the game actor from the credential and rejects a forged actorId field 128ms
-       ✓ does not replay a prior command after the member's credential is revoked 66ms
-       ✓ receipts game-level rejections and advances the decision ordinal without events 60ms
-       ✓ does not consume an ordinal for an action that fails schema validation 74ms
-       ✓ derives reproducible independent random streams from the secret seed and decision ordinal 3ms
-       ✓ commits a due timer decision and replacement generation atomically 78ms
-       ✓ consumes a rejected timer decision without events or state change 77ms
-       ✓ does not decide deferred or stale generations 62ms
-       ✓ serializes concurrent session timers onto distinct decision ordinals 57ms
-       ✓ rolls back task consumption and session state when the timer event insert fails 53ms
-       ✓ rolls back timer writes when the session ordinal compare-and-set updates no row 72ms
-     ✓ creates host membership and invitation digests atomically 57ms
-     ✓ adds members idempotently, allocates stable seats and revokes removed credentials 68ms
-     ✓ rotates the invitation digest without exposing or logging the raw secret 57ms
-     ✓ rolls back membership and revision when its event cannot be appended 59ms
-     × migrates a schema-v6 room by adding empty membership and invitation tables 83ms
-     × migrates a pre-v8 session without inventing its historical roster 72ms
-     ✓ rejects membership events when room revision or event sequence exhausts the safe integer range 186ms
-     × purges all room-scoped content and tasks while retaining only schema and a closed tombstone 96ms
-     ✓ closes a minimal room without a lazily-created lobby table, even at revision exhaustion 65ms
- ✓ test/game-session-cleanup.integration.ts (2 tests) 114ms
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/you-are-me-export-benchmar-a52b6-aseline-or-maximum-history--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+    Error Context: test-results/you-are-me-export-benchmar-a52b6-aseline-or-maximum-history--chromium/error-context.md
 
- FAIL  test/room-lobby.integration.ts > room lobby coordinator operations > migrates schema-v8 invitations without changing the old digest
-Error: no such column: game_session_id at offset 397: SQLITE_ERROR
- ❯ src/room-store.ts:801:24
-    799|         PRIMARY KEY (session_id, bucket_key)
-    800|       )`);
-    801|       this.storage.sql.exec(`INSERT OR IGNORE INTO game_session_storage_usage (session_id, payload_bytes)
-       |                        ^
-    802|         SELECT gs.session_id,
-    803|           length(CAST(gs.descriptor_json AS BLOB)) +
- ❯ RoomStore.initializeSchema src/room-store.ts:558:18
- ❯ test/room-lobby.integration.ts:174:13
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:23
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:25
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
-
- FAIL  test/room-store.integration.ts > RoomStore Durable Object SQLite integration > migrates existing room members to a default avatar without losing membership data
-Error: no such column: game_session_id at offset 397: SQLITE_ERROR
- ❯ src/room-store.ts:801:24
-    799|         PRIMARY KEY (session_id, bucket_key)
-    800|       )`);
-    801|       this.storage.sql.exec(`INSERT OR IGNORE INTO game_session_storage_usage (session_id, payload_bytes)
-       |                        ^
-    802|         SELECT gs.session_id,
-    803|           length(CAST(gs.descriptor_json AS BLOB)) +
- ❯ RoomStore.initializeSchema src/room-store.ts:558:18
- ❯ test/room-store.integration.ts:202:13
- ❯ test/room-store.integration.ts:54:57
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:23
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:25
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
-
- FAIL  test/room-store.integration.ts > RoomStore anonymous membership Durable Object SQLite integration > migrates a schema-v6 room by adding empty membership and invitation tables
-AssertionError: expected { version: 13 } to deeply equal { version: 12 }
-
-- Expected
-+ Received
-
-  {
--   "version": 12,
-+   "version": 13,
-  }
-
- ❯ test/room-store.integration.ts:1779:10
-    1777|       store.initializeSchema();
-    1778|       expect(state.storage.sql.exec("SELECT version FROM room_schema WHERE singleton = 1").one())
-    1779|         .toEqual({ version: 12 });
-       |          ^
-    1780|       expect(state.storage.sql.exec("PRAGMA table_info(game_sessions)").toArray().map((column) => String(column.name)))
-    1781|         .toContain("players_json");
- ❯ test/room-store.integration.ts:54:57
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:23
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:25
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
-
- FAIL  test/room-store.integration.ts > RoomStore anonymous membership Durable Object SQLite integration > migrates a pre-v8 session without inventing its historical roster
-Error: no such column: game_session_id at offset 397: SQLITE_ERROR
- ❯ src/room-store.ts:801:24
-    799|         PRIMARY KEY (session_id, bucket_key)
-    800|       )`);
-    801|       this.storage.sql.exec(`INSERT OR IGNORE INTO game_session_storage_usage (session_id, payload_bytes)
-       |                        ^
-    802|         SELECT gs.session_id,
-    803|           length(CAST(gs.descriptor_json AS BLOB)) +
- ❯ RoomStore.initializeSchema src/room-store.ts:558:18
- ❯ test/room-store.integration.ts:1800:13
- ❯ test/room-store.integration.ts:54:57
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:23
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:25
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
-
- FAIL  test/room-store.integration.ts > RoomStore terminal room cleanup > purges all room-scoped content and tasks while retaining only schema and a closed tombstone
-AssertionError: expected [ { version: 13 } ] to deeply equal [ { version: 12 } ]
-
-- Expected
-+ Received
-
-  [
-    {
--     "version": 12,
-+     "version": 13,
-    },
-  ]
-
- ❯ test/room-store.integration.ts:1935:10
-    1933|       }
-    1934|       expect(state.storage.sql.exec("SELECT version FROM room_schema WHERE singleton = 1").toArray())
-    1935|         .toEqual([{ version: 12 }]);
-       |          ^
-    1936|       expect(state.storage.sql.exec(
-    1937|         "SELECT status, mode, last_sequence FROM room_metadata WHERE singleton = 1",
- ❯ test/room-store.integration.ts:54:57
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:23
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:25
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
-
-
- Test Files  2 failed | 17 passed (19)
-      Tests  5 failed | 162 passed (167)
-   Start at  06:20:18
-   Duration  16.64s (transform 17.78s, setup 0ms, import 65.96s, tests 24.68s, environment 6ms)
-
-/home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime:
- ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @rofl/realtime@0.1.0 test:integration: `vitest run --config vitest.config.ts`
-Exit status 1
-
-> rofl-club@0.1.0 build /home/sidb/developer/ROFL-club/ROFL-Club
-> pnpm --filter @rofl/web build && pnpm -r --if-present --filter '!@rofl/web' build
-
-
-> @rofl/web@0.1.0 build /home/sidb/developer/ROFL-club/ROFL-Club/apps/web
-> tsc -p tsconfig.json && vite build
-
-vite v6.4.6 building for production...
-✓ 103 modules transformed.
-dist/index.html                                         0.60 kB │ gzip:  0.38 kB
-dist/assets/brand/avatars/catalog.json                  0.77 kB │ gzip:  0.38 kB
-dist/assets/shuffle-seats-D5caU-6m.svg                  5.64 kB │ gzip:  2.71 kB
-dist/assets/word-drift-BO4xUb4A.css                     1.89 kB │ gzip:  0.68 kB
-dist/assets/plot-twist-BaE_QKbW.css                     3.16 kB │ gzip:  0.98 kB
-dist/assets/wordectomy-DI3zXFvM.css                     5.31 kB │ gzip:  1.29 kB
-dist/assets/sinking-ship-DTx2sK73.css                   8.92 kB │ gzip:  2.09 kB
-dist/assets/out-of-context-YNTPrHLM.css                 9.39 kB │ gzip:  2.31 kB
-dist/assets/wish-u-didnt-CIuyfgul.css                  10.25 kB │ gzip:  2.48 kB
-dist/assets/you-are-me-DHIeJpyF.css                    10.82 kB │ gzip:  2.70 kB
-dist/assets/rank-and-regret-C2l8ElGC.css               11.31 kB │ gzip:  2.64 kB
-dist/assets/index-BkSyXVHb.css                         59.32 kB │ gzip: 12.35 kB
-dist/assets/useGameWindowAutoScroll-BSzRVgjv.js         0.67 kB │ gzip:  0.42 kB
-dist/assets/rank-and-regret-Di11IhjB.js                 0.82 kB │ gzip:  0.40 kB
-dist/assets/sinking-ship-Dj6O0wtJ.js                    0.85 kB │ gzip:  0.40 kB
-dist/assets/you-are-me-CbL64KrN.js                      0.86 kB │ gzip:  0.44 kB
-dist/assets/TypewriterText-fX9Kt4in.js                  1.05 kB │ gzip:  0.62 kB
-dist/assets/adaptive-pagination-Bfg-sPzo.js             1.24 kB │ gzip:  0.67 kB
-dist/assets/wish-u-didnt-BheEODns.js                    1.33 kB │ gzip:  0.51 kB
-dist/assets/GameRecoveryStatus-Ci8qIyFl.js              2.04 kB │ gzip:  0.79 kB
-dist/assets/out-of-context-settings-v1_2-DitENC-c.js    3.48 kB │ gzip:  1.10 kB
-dist/assets/export-image-DZZKA_Xd.js                    4.47 kB │ gzip:  2.05 kB
-dist/assets/word-drift-7Nq7xFaH.js                      4.83 kB │ gzip:  2.09 kB
-dist/assets/plot-twist-Dz0g_3tc.js                      5.06 kB │ gzip:  2.11 kB
-dist/assets/wordectomy-CU504l7d.js                      5.76 kB │ gzip:  2.34 kB
-dist/assets/out-of-context-v1_3-5XWgH7S4.js             8.59 kB │ gzip:  2.70 kB
-dist/assets/out-of-context-v1_2-BQrskLJ9.js             8.73 kB │ gzip:  2.71 kB
-dist/assets/out-of-context-v1_1-DpNnL-Hu.js             9.07 kB │ gzip:  2.79 kB
-dist/assets/out-of-context-v1-x579k5lq.js               9.89 kB │ gzip:  2.92 kB
-dist/assets/out-of-context-v1_4-DxOGfSe2.js            10.65 kB │ gzip:  3.41 kB
-dist/assets/out-of-context-v1_7-DO4QpG9b.js            11.13 kB │ gzip:  3.44 kB
-dist/assets/plot-twist-v1-C_YMK1u6.js                  11.78 kB │ gzip:  3.84 kB
-dist/assets/out-of-context-v1_6-Blz_J4FB.js            12.73 kB │ gzip:  3.89 kB
-dist/assets/out-of-context-v1_5-B9mVPweW.js            13.10 kB │ gzip:  4.13 kB
-dist/assets/plot-twist-v1_5-DE6YLO5x.js                13.54 kB │ gzip:  4.15 kB
-dist/assets/plot-twist-v1_1-BGMg1qtI.js                15.07 kB │ gzip:  4.62 kB
-dist/assets/word-drift-v1_0_1-DQtSfD0f.js              15.11 kB │ gzip:  4.61 kB
-dist/assets/plot-twist-v1_2-BDvqxibF.js                15.51 kB │ gzip:  4.73 kB
-dist/assets/plot-twist-v1_3-CdEy_M48.js                15.53 kB │ gzip:  4.75 kB
-dist/assets/word-drift-v1_0_0-CZTu-UP_.js              15.81 kB │ gzip:  4.77 kB
-dist/assets/plot-twist-v1_4-DM7PxZSH.js                16.04 kB │ gzip:  4.87 kB
-dist/assets/rank-and-regret-v1_0_0-BMTLPD74.js         16.13 kB │ gzip:  5.26 kB
-dist/assets/wordectomy-v1_0_3-Dpbv56uQ.js              16.45 kB │ gzip:  5.18 kB
-dist/assets/you-are-me-v1_0_0-BTs0DvQ6.js              17.62 kB │ gzip:  6.12 kB
-dist/assets/you-are-me-v1_0_1-CIabqnuu.js              17.91 kB │ gzip:  6.21 kB
-dist/assets/wish-u-didnt-v1_0_0-9MDX4meY.js            18.00 kB │ gzip:  4.80 kB
-dist/assets/rank-and-regret-v1_0_1-bU7j3rPC.js         18.15 kB │ gzip:  5.62 kB
-dist/assets/wordectomy-v1-BqT9IT25.js                  18.48 kB │ gzip:  5.71 kB
-dist/assets/rank-and-regret-v1_0_2-Dnbtc36b.js         18.67 kB │ gzip:  5.82 kB
-dist/assets/sinking-ship-v1_0_0-DIyRAid4.js            22.02 kB │ gzip:  6.99 kB
-dist/assets/sinking-ship-v1_0_1-CRBkh879.js            22.09 kB │ gzip:  7.03 kB
-dist/assets/wish-u-didnt-v1_0_1-CR_hArj2.js            23.33 kB │ gzip:  6.86 kB
-dist/assets/index-8eHBxVk2.js                         324.63 kB │ gzip: 93.68 kB
-✓ built in 3.87s
-Scope: 13 of 15 workspace projects
-apps/api build$ wrangler deploy --dry-run --outdir dist
-│  ⛅️ wrangler 4.168.0 (update available 4.177.0)
-│ ───────────────────────────────────────────────
-│ ✨ Read 120 files from the assets directory /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/dist
-│ Total Upload: 82.32 KiB / gzip: 19.65 KiB
-│ Your Worker has access to the following bindings:
-│ Binding                                                          Resource
-│ env.ROOMS (RoomCoordinator, defined in rofl-club-realtime)       Durable Object
-│ env.ASSETS                                                       Assets
-│ --dry-run: exiting now.
-└─ Done in 3s
-apps/realtime build$ wrangler deploy --dry-run --outdir dist
-│  ⛅️ wrangler 4.168.0 (update available 4.177.0)
-│ ───────────────────────────────────────────────
-│ Total Upload: 827.66 KiB / gzip: 128.99 KiB
-│ Your Worker has access to the following bindings:
-│ Binding                          Resource
-│ env.ROOMS (RoomCoordinator)      Durable Object
-│ --dry-run: exiting now.
-└─ Done in 2.6s
-
-> rofl-club@0.1.0 e2e /home/sidb/developer/ROFL-club/ROFL-Club
-> pnpm --filter @rofl/web e2e
-
-
-> @rofl/web@0.1.0 e2e /home/sidb/developer/ROFL-club/ROFL-Club/apps/web
-> playwright test
-
-
-Running 28 tests using 1 worker
-
-  ✓   1 [chromium] › e2e/extended-acceptance.spec.ts:126:3 › Extended room and gameplay acceptance › room capacity stops admission at twelve players (39.8s)
-  ✓   2 …extended-acceptance.spec.ts:161:3 › Extended room and gameplay acceptance › an invalid invitation secret is rejected with a safe explanation (3.1s)
-  ✓   3 …xtended-acceptance.spec.ts:179:3 › Extended room and gameplay acceptance › reloading during a game restores the same player and conversation (7.1s)
-  ✓   4 …eptance.spec.ts:199:3 › Extended room and gameplay acceptance › host departure promotes one remaining guest and transfers host-only controls (4.8s)
-  ✓   5 …-acceptance.spec.ts:221:3 › Extended room and gameplay acceptance › simultaneous Out of Context answers advance the shared room exactly once (6.3s)
-  ✓   6 …ceptance.spec.ts:237:3 › Extended room and gameplay acceptance › a completed Out of Context submission cannot be submitted again from the UI (6.3s)
-  ✓   7 …romium] › e2e/extended-acceptance.spec.ts:253:3 › Extended room and gameplay acceptance › You Are Me conversation memories can be downloaded (6.2s)
-  ✓   8 …nded-acceptance.spec.ts:270:3 › Extended room and gameplay acceptance › maximum-length display names and conversation messages remain usable (6.1s)
-  ✓   9 …xtended-acceptance.spec.ts:290:3 › Extended room and gameplay acceptance › reduced-motion preference disables decorative homepage animation (671ms)
-  ✓  10 …e2e/extended-acceptance.spec.ts:301:3 › Extended room and gameplay acceptance › the room reconnects after a transient WebSocket interruption (3.8s)
-  ✓  11 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 320 CSS pixels (1.3s)
-  ✓  12 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 375 CSS pixels (1.4s)
-  ✓  13 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 390 CSS pixels (1.3s)
-  ✓  14 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 768 CSS pixels (1.6s)
-  ✓  15 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 1024 CSS pixels (1.6s)
-  ✓  16 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 1440 CSS pixels (1.5s)
-  ✓  17 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Out of Context starts and accepts its first valid player action (6.7s)
-  ✓  18 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Plot Twist starts and accepts its first valid player action (6.7s)
-  ✓  19 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Wordectomy starts and accepts its first valid player action (6.8s)
-  ✓  20 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Word Drift starts and accepts its first valid player action (6.7s)
-  ✓  21 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › You Are Me starts and accepts its first valid player action (7.0s)
-  ✓  22 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Rank & Regret starts and accepts its first valid player action (6.3s)
-  ✓  23 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Wish U Didn't starts and accepts its first valid player action (5.9s)
-  ✓  24 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Sinking Ship starts and accepts its first valid player action (6.0s)
-  ✓  25 [chromium] › e2e/room-lifecycle.spec.ts:48:1 › homepage loads without an uncaught browser exception (676ms)
-  ✓  26 [chromium] › e2e/room-lifecycle.spec.ts:58:1 › host and guests share a real room, guests cannot control it, and a game starts (4.2s)
-  ✓  27 [chromium] › e2e/room-lifecycle.spec.ts:99:1 › unknown API paths remain JSON 404s instead of falling through to the SPA (226ms)
-  ✓  28 [chromium] › e2e/room-lifecycle.spec.ts:106:1 › room closes after the last player leaves and the old invitation cannot be reused (3.8s)
-
-  28 passed (2.6m)
+  1 failed
+    [chromium] › e2e/you-are-me-export-benchmark.spec.ts:138:1 › You Are Me exports a deterministic transcript at the configured page height (36-message baseline or maximum-history)
 
 To open last HTML report run:
 
-  pnpm exec playwright show-report apps/web/playwright-report
+  pnpm exec playwright show-report
 
+/home/sidb/developer/ROFL-club/ROFL-Club/apps/web:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test e2e/you-are-me-export-benchmark.spec.ts --grep maximum-history
 (base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$
