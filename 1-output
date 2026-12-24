@@ -1,62 +1,20 @@
 (base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ git pull --ff-only
 
-pnpm --filter @rofl/web exec vitest run src/games/you-are-me-export.test.ts
-
-pnpm --filter @rofl/web typecheck
-remote: Enumerating objects: 213, done.
-remote: Counting objects: 100% (213/213), done.
-remote: Compressing objects: 100% (190/190), done.
-remote: Total 191 (delta 150), reused 0 (delta 0), pack-reused 0 (from 0)
-Receiving objects: 100% (191/191), 27.98 KiB | 61.00 KiB/s, done.
-Resolving deltas: 100% (150/150), completed with 19 local objects.
-From github.com:SiddharthBhaumik/ROFL-Club
-   5f06e0bd..1a78d3d5  production-readiness/browser-test-audit -> origin/production-readiness/browser-test-audit
-Updating 5f06e0bd..1a78d3d5
-Fast-forward
- apps/api/package.json                                                 |   1 -
- apps/web/e2e/you-are-me-export-benchmark.spec.ts                      | 627 ------------------------------------------------------------------------------
- apps/web/e2e/you-are-me-pdf-export.spec.ts                            | 154 +++++++++++++++++++
- apps/web/playwright.config.ts                                         |  14 +-
- apps/web/src/games/you-are-me-export.test.ts                          |  58 ++++++++
- apps/web/src/games/you-are-me-export.ts                               | 217 +++++++++++++++++++++++++++
- apps/web/src/games/you-are-me-v1_0_0.tsx                              | 325 ++++------------------------------------
- apps/web/src/games/you-are-me-v1_0_1.tsx                              | 281 +++--------------------------------
- apps/web/tsconfig.json                                                |   2 +-
- apps/web/vite.export-benchmark.config.ts                              |  33 -----
- docs/engineering/RESULT-EXPORT-AUDIT.md                               |  18 +++
- docs/implementation/CURRENT-STATUS.md                                 |  12 ++
- docs/implementation/GATE-B-GAME-AND-PLATFORM-RESOURCE-LIMITS-AUDIT.md |  15 ++
- docs/implementation/YOU-ARE-ME-EXPORT-PAGE-HEIGHT-BENCHMARK.md        |  11 +-
- docs/implementation/YOU-ARE-ME-PDF-EXPORT.md                          |  65 ++++++++
- tools/load-tests/run-max-history-export.sh                            |  11 +-
- 16 files changed, 603 insertions(+), 1241 deletions(-)
- delete mode 100644 apps/web/e2e/you-are-me-export-benchmark.spec.ts
- create mode 100644 apps/web/e2e/you-are-me-pdf-export.spec.ts
- create mode 100644 apps/web/src/games/you-are-me-export.test.ts
- create mode 100644 apps/web/src/games/you-are-me-export.ts
- delete mode 100644 apps/web/vite.export-benchmark.config.ts
- create mode 100644 docs/implementation/YOU-ARE-ME-PDF-EXPORT.md
-
- RUN  v4.1.12 /home/sidb/developer/ROFL-club/ROFL-Club/apps/web
-
- ✓ src/games/you-are-me-export.test.ts (3 tests) 12ms
-   ✓ You Are Me PDF print document (3)
-     ✓ renders selectable transcript text in sequence order and escapes user content 5ms
-     ✓ embeds player avatars as inline data and keeps the identity map 1ms
-     ✓ uses print pagination instead of allocating oversized page canvases 1ms
-
- Test Files  1 passed (1)
-      Tests  3 passed (3)
-   Start at  15:46:02
-   Duration  955ms (transform 310ms, setup 0ms, import 370ms, tests 12ms, environment 0ms)
-
-
-> @rofl/web@0.1.0 typecheck /home/sidb/developer/ROFL-club/ROFL-Club/apps/web
-> tsc -p tsconfig.json --noEmit
-
-(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ ROFL_LOAD_TEST_ENV=isolated \
+ROFL_LOAD_TEST_ENV=isolated \
 ROFL_LOAD_TEST_ACK=I_ACCEPT_ROOM_CREATION_AND_CLEANUP \
 bash tools/load-tests/run-max-history-export.sh
+remote: Enumerating objects: 17, done.
+remote: Counting objects: 100% (17/17), done.
+remote: Compressing objects: 100% (10/10), done.
+remote: Total 10 (delta 8), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (10/10), 1.52 KiB | 33.00 KiB/s, done.
+From github.com:SiddharthBhaumik/ROFL-Club
+   9775765c..caab7f28  production-readiness/browser-test-audit -> origin/production-readiness/browser-test-audit
+Updating 9775765c..caab7f28
+Fast-forward
+ apps/web/playwright.config.ts                |  2 +-
+ docs/implementation/YOU-ARE-ME-PDF-EXPORT.md | 13 ++++++++++++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 === Seed the valid 10 MiB You Are Me history ===
 
          /\      Grafana   /‾‾/
@@ -73,671 +31,680 @@ bash tools/load-tests/run-max-history-export.sh
      scenarios: (100.00%) 1 scenario, 12 max VUs, 10m30s max duration (incl. graceful stop):
               * you_are_me_messages: 1 iterations for each of 12 VUs (maxDuration: 10m0s, gracefulStop: 30s)
 
-time="2026-12-24T15:47:57Z" level=info msg="ROFL_EXPORT_SEED_CREDENTIALS=<redacted>
+time="2026-12-24T15:59:50Z" level=info msg="ROFL_EXPORT_SEED_CREDENTIALS=<redacted>
 
 running (00m00.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m00.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m00.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m01.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m01.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m01.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m02.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m02.2s/10m0s  00/12 iters, 1 per VU
+running (00m03.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m02.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m03.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m03.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m03.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m04.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m04.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m04.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m05.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m05.2s/10m0s  00/12 iters, 1 per VU
+running (00m06.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m05.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m06.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m06.2s/10m0s  00/12 iters, 1 per VU
+running (00m07.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m06.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m07.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m07.2s/10m0s  00/12 iters, 1 per VU
+running (00m08.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m07.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m08.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m08.2s/10m0s  00/12 iters, 1 per VU
+running (00m09.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m08.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m09.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m09.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m09.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m10.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m10.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m10.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m11.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m11.2s/10m0s  00/12 iters, 1 per VU
+running (00m12.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m11.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m12.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m12.2s/10m0s  00/12 iters, 1 per VU
+running (00m13.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m12.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m13.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m13.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m13.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m14.9s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m14.2s/10m0s  00/12 iters, 1 per VU
+running (00m15.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m14.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m17.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m15.2s/10m0s  00/12 iters, 1 per VU
+running (00m16.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m15.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m18.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m16.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m16.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m19.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m17.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m17.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m20.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m18.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m18.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m21.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m19.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m19.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m22.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m20.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m20.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m23.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m21.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m21.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m24.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m22.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m22.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m25.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m23.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m23.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m26.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m24.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m24.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m27.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m25.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m25.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m28.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m26.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m26.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m29.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m27.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m27.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m30.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m28.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m28.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m31.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m29.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m29.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m32.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m30.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m30.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m33.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m31.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m31.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m34.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m32.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m32.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m35.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m33.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m33.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m36.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m34.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m34.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m37.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m35.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m35.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m38.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m36.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m36.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m39.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m37.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m37.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m40.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m38.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m38.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m41.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m39.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m39.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m42.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m40.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m40.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m43.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m41.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m41.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m44.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m42.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m42.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m45.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m43.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m43.3s/10m0s  00/12 iters, 1 per VU
 
 running (00m46.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m44.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  00m44.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m48.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m45.2s/10m0s  00/12 iters, 1 per VU
+running (00m47.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m45.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m49.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m46.2s/10m0s  00/12 iters, 1 per VU
+running (00m49.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m46.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m50.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m47.2s/10m0s  00/12 iters, 1 per VU
+running (00m50.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m47.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m51.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m48.2s/10m0s  00/12 iters, 1 per VU
+running (00m51.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m48.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m52.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m49.2s/10m0s  00/12 iters, 1 per VU
+running (00m52.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m49.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m53.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m50.2s/10m0s  00/12 iters, 1 per VU
+running (00m53.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m50.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m54.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m51.2s/10m0s  00/12 iters, 1 per VU
+running (00m54.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m51.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m55.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m52.2s/10m0s  00/12 iters, 1 per VU
+running (00m55.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m52.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m56.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m53.2s/10m0s  00/12 iters, 1 per VU
+running (00m56.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m53.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m57.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m54.2s/10m0s  00/12 iters, 1 per VU
+running (00m57.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m54.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m58.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m55.2s/10m0s  00/12 iters, 1 per VU
+running (00m58.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m55.3s/10m0s  00/12 iters, 1 per VU
 
-running (00m59.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m56.2s/10m0s  00/12 iters, 1 per VU
+running (00m59.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m56.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m00.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m57.2s/10m0s  00/12 iters, 1 per VU
+running (01m00.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m57.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m01.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m58.2s/10m0s  00/12 iters, 1 per VU
+running (01m01.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m58.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m02.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  00m59.2s/10m0s  00/12 iters, 1 per VU
+running (01m02.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  00m59.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m03.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m00.2s/10m0s  00/12 iters, 1 per VU
+running (01m03.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m00.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m04.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m01.2s/10m0s  00/12 iters, 1 per VU
+running (01m04.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m01.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m05.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m02.2s/10m0s  00/12 iters, 1 per VU
+running (01m05.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m02.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m06.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m03.2s/10m0s  00/12 iters, 1 per VU
+running (01m06.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m03.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m07.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m04.2s/10m0s  00/12 iters, 1 per VU
+running (01m07.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m04.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m08.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m05.2s/10m0s  00/12 iters, 1 per VU
+running (01m08.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m05.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m09.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m06.2s/10m0s  00/12 iters, 1 per VU
+running (01m09.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m06.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m10.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m07.2s/10m0s  00/12 iters, 1 per VU
+running (01m10.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m07.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m11.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m08.2s/10m0s  00/12 iters, 1 per VU
+running (01m11.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m08.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m12.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m09.2s/10m0s  00/12 iters, 1 per VU
+running (01m12.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m09.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m13.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m10.2s/10m0s  00/12 iters, 1 per VU
+running (01m13.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m10.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m14.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m11.2s/10m0s  00/12 iters, 1 per VU
+running (01m14.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m11.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m15.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m12.2s/10m0s  00/12 iters, 1 per VU
+running (01m15.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m12.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m16.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m13.2s/10m0s  00/12 iters, 1 per VU
+running (01m16.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m13.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m17.0s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m14.2s/10m0s  00/12 iters, 1 per VU
+running (01m17.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m14.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m19.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m15.2s/10m0s  00/12 iters, 1 per VU
+running (01m18.5s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m15.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m20.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m16.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m16.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m21.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m17.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m17.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m22.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m18.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m18.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m23.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m19.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m19.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m24.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m20.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m20.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m25.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m21.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m21.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m26.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m22.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m22.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m27.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m23.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m23.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m28.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m24.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m24.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m29.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m25.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m25.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m30.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m26.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m26.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m31.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m27.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m27.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m32.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m28.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m28.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m33.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m29.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m29.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m34.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m30.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m30.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m35.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m31.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m31.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m36.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m32.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m32.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m37.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m33.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m33.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m38.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m34.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m34.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m39.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m35.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m35.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m40.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m36.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m36.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m41.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m37.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m37.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m42.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m38.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m38.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m43.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m39.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m39.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m44.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m40.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m40.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m45.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m41.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m41.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m46.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m42.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m42.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m47.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m43.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m43.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m48.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m44.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m44.3s/10m0s  00/12 iters, 1 per VU
 
-running (01m50.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m45.2s/10m0s  00/12 iters, 1 per VU
+running (01m49.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  01m45.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m51.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m46.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m46.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m52.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m47.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m47.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m53.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m48.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m48.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m54.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m49.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m49.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m55.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m50.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m50.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m56.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m51.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m51.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m57.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m52.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m52.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m58.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m53.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m53.3s/10m0s  00/12 iters, 1 per VU
 
 running (01m59.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m54.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m54.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m00.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m55.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m55.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m01.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m56.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m56.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m02.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m57.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m57.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m03.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m58.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m58.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m04.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  01m59.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  01m59.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m05.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m00.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m00.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m06.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m01.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m01.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m07.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m02.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m02.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m08.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m03.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m03.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m09.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m04.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m04.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m10.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m05.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m05.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m11.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m06.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m06.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m12.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m07.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m07.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m13.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m08.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m08.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m14.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m09.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m09.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m15.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m10.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m10.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m16.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m11.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m11.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m17.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m12.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m12.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m18.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m13.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m13.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m19.1s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m14.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m14.3s/10m0s  00/12 iters, 1 per VU
 
-running (02m21.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m15.2s/10m0s  00/12 iters, 1 per VU
+running (02m20.6s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m15.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m22.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m16.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m16.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m23.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m17.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m17.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m24.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m18.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m18.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m25.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m19.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m19.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m26.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m20.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m20.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m27.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m21.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m21.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m28.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m22.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m22.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m29.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m23.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m23.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m30.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m24.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m24.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m31.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m25.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m25.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m32.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m26.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m26.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m33.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m27.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m27.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m34.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m28.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m28.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m35.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m29.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m29.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m36.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m30.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m30.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m37.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m31.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m31.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m38.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m32.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m32.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m39.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m33.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m33.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m40.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m34.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m34.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m41.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m35.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m35.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m42.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m36.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m36.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m43.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m37.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m37.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m44.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m38.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m38.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m45.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m39.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m39.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m46.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m40.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m40.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m47.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m41.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m41.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m48.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m42.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m42.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m49.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m43.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m43.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m50.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m44.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m44.3s/10m0s  00/12 iters, 1 per VU
 
-running (02m52.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m45.2s/10m0s  00/12 iters, 1 per VU
+running (02m51.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  02m45.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m53.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m46.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m46.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m54.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m47.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m47.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m55.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m48.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m48.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m56.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m49.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m49.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m57.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m50.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m50.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m58.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m51.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m51.3s/10m0s  00/12 iters, 1 per VU
 
 running (02m59.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m52.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m52.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m00.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m53.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m53.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m01.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m54.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m54.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m02.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m55.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m55.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m03.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m56.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m56.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m04.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m57.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m57.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m05.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m58.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m58.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m06.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  02m59.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  02m59.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m07.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m00.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m00.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m08.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m01.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m01.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m09.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m02.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m02.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m10.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m03.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m03.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m11.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m04.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m04.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m12.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m05.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m05.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m13.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m06.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m06.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m14.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m07.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m07.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m15.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m08.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m08.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m16.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m09.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m09.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m17.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m10.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m10.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m18.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m11.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m11.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m19.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m12.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m12.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m20.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m13.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m13.3s/10m0s  00/12 iters, 1 per VU
 
 running (03m21.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m14.2s/10m0s  00/12 iters, 1 per VU
+you_are_me_messages   [   0% ] 12 VUs  03m14.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m23.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m15.2s/10m0s  00/12 iters, 1 per VU
+running (03m22.7s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m15.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m24.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m16.2s/10m0s  00/12 iters, 1 per VU
+running (03m24.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m16.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m25.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m17.2s/10m0s  00/12 iters, 1 per VU
+running (03m25.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m17.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m26.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m18.2s/10m0s  00/12 iters, 1 per VU
+running (03m26.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m18.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m27.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m19.2s/10m0s  00/12 iters, 1 per VU
+running (03m27.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m19.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m28.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m20.2s/10m0s  00/12 iters, 1 per VU
+running (03m28.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m20.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m29.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m21.2s/10m0s  00/12 iters, 1 per VU
+running (03m29.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m21.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m30.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m22.2s/10m0s  00/12 iters, 1 per VU
+running (03m30.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m22.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m31.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m23.2s/10m0s  00/12 iters, 1 per VU
+running (03m31.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m23.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m32.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m24.2s/10m0s  00/12 iters, 1 per VU
+running (03m32.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m24.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m33.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m25.2s/10m0s  00/12 iters, 1 per VU
+running (03m33.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m25.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m34.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m26.2s/10m0s  00/12 iters, 1 per VU
+running (03m34.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m26.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m35.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m27.2s/10m0s  00/12 iters, 1 per VU
+running (03m35.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m27.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m36.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m28.2s/10m0s  00/12 iters, 1 per VU
+running (03m36.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m28.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m37.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m29.2s/10m0s  00/12 iters, 1 per VU
+running (03m37.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m29.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m38.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m30.2s/10m0s  00/12 iters, 1 per VU
+running (03m38.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m30.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m39.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m31.2s/10m0s  00/12 iters, 1 per VU
+running (03m39.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m31.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m40.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m32.2s/10m0s  00/12 iters, 1 per VU
+running (03m40.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m32.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m41.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m33.2s/10m0s  00/12 iters, 1 per VU
+running (03m41.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m33.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m42.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m34.2s/10m0s  00/12 iters, 1 per VU
+running (03m42.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m34.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m43.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m35.2s/10m0s  00/12 iters, 1 per VU
+running (03m43.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m35.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m44.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m36.2s/10m0s  00/12 iters, 1 per VU
+running (03m44.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m36.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m45.2s), 12/12 VUs, 0 complete and 0 interrupted iterations
-you_are_me_messages   [   0% ] 12 VUs  03m37.2s/10m0s  00/12 iters, 1 per VU
+running (03m45.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m37.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m46.2s), 10/12 VUs, 2 complete and 0 interrupted iterations
-you_are_me_messages   [  17% ] 12 VUs  03m38.2s/10m0s  02/12 iters, 1 per VU
+running (03m46.3s), 12/12 VUs, 0 complete and 0 interrupted iterations
+you_are_me_messages   [   0% ] 12 VUs  03m38.3s/10m0s  00/12 iters, 1 per VU
 
-running (03m47.2s), 01/12 VUs, 11 complete and 0 interrupted iterations
-you_are_me_messages   [  92% ] 12 VUs  03m39.2s/10m0s  11/12 iters, 1 per VU
+running (03m47.3s), 10/12 VUs, 2 complete and 0 interrupted iterations
+you_are_me_messages   [  17% ] 12 VUs  03m39.3s/10m0s  02/12 iters, 1 per VU
 
-running (03m48.2s), 01/12 VUs, 11 complete and 0 interrupted iterations
-you_are_me_messages   [  92% ] 12 VUs  03m40.2s/10m0s  11/12 iters, 1 per VU
-time="2026-12-24T15:51:45Z" level=info msg="[k6] Preserving the isolated room for the browser export benchmark." source=console
+running (03m48.3s), 01/12 VUs, 11 complete and 0 interrupted iterations
+you_are_me_messages   [  92% ] 12 VUs  03m40.3s/10m0s  11/12 iters, 1 per VU
+
+running (03m49.3s), 01/12 VUs, 11 complete and 0 interrupted iterations
+you_are_me_messages   [  92% ] 12 VUs  03m41.3s/10m0s  11/12 iters, 1 per VU
+
+running (03m50.3s), 01/12 VUs, 11 complete and 0 interrupted iterations
+you_are_me_messages   [  92% ] 12 VUs  03m42.3s/10m0s  11/12 iters, 1 per VU
+
+running (03m51.3s), 01/12 VUs, 11 complete and 0 interrupted iterations
+you_are_me_messages   [  92% ] 12 VUs  03m43.3s/10m0s  11/12 iters, 1 per VU
+time="2026-12-24T16:03:42Z" level=info msg="[k6] Preserving the isolated room for the browser export benchmark." source=console
 
 
   █ THRESHOLDS
@@ -752,7 +719,7 @@ time="2026-12-24T15:51:45Z" level=info msg="[k6] Preserving the isolated room fo
     ✓ 'rate==1' rate=100.00%
 
     history_read_success
-    ✗ 'rate==1' rate=0.00%
+    ✓ 'rate==1' rate=100.00%
 
     player_message_completion
     ✓ 'rate==1' rate=100.00%
@@ -769,7 +736,7 @@ time="2026-12-24T15:51:45Z" level=info msg="[k6] Preserving the isolated room fo
 
   █ TOTAL RESULTS
 
-    checks_total.......: 26      0.113592/s
+    checks_total.......: 26      0.112117/s
     checks_succeeded...: 100.00% 26 out of 26
     checks_failed......: 0.00%   0 out of 26
 
@@ -779,71 +746,120 @@ time="2026-12-24T15:51:45Z" level=info msg="[k6] Preserving the isolated room fo
     ✓ compact message-progress frame is received
 
     CUSTOM
-    accepted_messages.............................: 2430    10.616438/s
-    budget_limit_reached..........................: 12      0.052427/s
-    diagnostic_alarm_reconcile_ms.................: avg=264.19µs   min=0s      med=0s       max=11ms     p(90)=1ms      p(95)=1ms
-    diagnostic_authentication_receipt_ms..........: avg=357.2µs    min=0s      med=0s       max=6ms      p(90)=1ms      p(95)=1ms
-    diagnostic_broadcast_average_payload_bytes....: avg=328.852263 min=317     med=330      max=332      p(90)=331      p(95)=331
-    diagnostic_broadcast_average_snapshot_bytes...: avg=0          min=0       med=0        max=0        p(90)=0        p(95)=0
-    diagnostic_broadcast_bytes_sent...............: avg=3946.22716 min=3804    med=3960     max=3984     p(90)=3972     p(95)=3972
-    diagnostic_broadcast_max_payload_bytes........: avg=328.852263 min=317     med=330      max=332      p(90)=331      p(95)=331
-    diagnostic_broadcast_max_snapshot_bytes.......: avg=0          min=0       med=0        max=0        p(90)=0        p(95)=0
-    diagnostic_broadcast_ms.......................: avg=1.23ms     min=0s      med=1ms      max=25ms     p(90)=2ms      p(95)=2ms
-    diagnostic_broadcast_recipient_count..........: avg=12         min=12      med=12       max=12       p(90)=12       p(95)=12
-    diagnostic_client_to_callback_ms..............: avg=21.95ms    min=0s      med=8ms      max=695ms    p(90)=54ms     p(95)=74ms
-    diagnostic_command_total_ms...................: avg=2.82ms     min=1ms     med=2ms      max=545ms    p(90)=3ms      p(95)=4ms
-    diagnostic_commit_ms..........................: avg=800.82µs   min=0s      med=1ms      max=17ms     p(90)=1ms      p(95)=1ms
-    diagnostic_envelope_preparation_ms............: avg=125.51µs   min=0s      med=0s       max=5ms      p(90)=1ms      p(95)=1ms
-    diagnostic_handler_total_ms...................: avg=6.73ms     min=3ms     med=6ms      max=549ms    p(90)=8ms      p(95)=11ms
-    diagnostic_pre_handler_ms.....................: avg=343.62µs   min=0s      med=0s       max=6ms      p(90)=1ms      p(95)=1ms
-    diagnostic_prepare_decision_ms................: avg=1.66ms     min=0s      med=1ms      max=544ms    p(90)=2ms      p(95)=2ms
-    diagnostic_presence_reconcile_ms..............: avg=781.48µs   min=0s      med=1ms      max=16ms     p(90)=1ms      p(95)=1ms
-    diagnostic_resolve_room_id_ms.................: avg=212.75µs   min=0s      med=0s       max=6ms      p(90)=1ms      p(95)=1ms
-    diagnostic_room_activity_ms...................: avg=352.26µs   min=0s      med=0s       max=18ms     p(90)=1ms      p(95)=1ms
-    diagnostic_samples............................: 2430    10.616438/s
-    history_read_success..........................: 0.00%   0 out of 1
-    message_action_attempts.......................: 2442    10.668865/s
-    message_attempt_latency.......................: avg=78.46ms    min=24ms    med=59ms     max=1.57s    p(90)=120ms    p(95)=149ms
-    message_progress_frames.......................: 29160   127.397253/s
+    accepted_messages.............................: 2430    10.478618/s
+    budget_limit_reached..........................: 12      0.051746/s
+    diagnostic_alarm_reconcile_ms.................: avg=269.54µs     min=0s      med=0s       max=6ms      p(90)=1ms      p(95)=1ms
+    diagnostic_authentication_receipt_ms..........: avg=369.54µs     min=0s      med=0s       max=12ms     p(90)=1ms      p(95)=1ms
+    diagnostic_broadcast_average_payload_bytes....: avg=328.852263   min=317     med=330      max=332      p(90)=331      p(95)=331
+    diagnostic_broadcast_average_snapshot_bytes...: avg=0            min=0       med=0        max=0        p(90)=0        p(95)=0
+    diagnostic_broadcast_bytes_sent...............: avg=3946.22716   min=3804    med=3960     max=3984     p(90)=3972     p(95)=3972
+    diagnostic_broadcast_max_payload_bytes........: avg=328.852263   min=317     med=330      max=332      p(90)=331      p(95)=331
+    diagnostic_broadcast_max_snapshot_bytes.......: avg=0            min=0       med=0        max=0        p(90)=0        p(95)=0
+    diagnostic_broadcast_ms.......................: avg=1.53ms       min=0s      med=1ms      max=470ms    p(90)=2ms      p(95)=3ms
+    diagnostic_broadcast_recipient_count..........: avg=12           min=12      med=12       max=12       p(90)=12       p(95)=12
+    diagnostic_client_to_callback_ms..............: avg=25.03ms      min=0s      med=6ms      max=567ms    p(90)=72.09ms  p(95)=97ms
+    diagnostic_command_total_ms...................: avg=2.46ms       min=1ms     med=2ms      max=26ms     p(90)=3ms      p(95)=4ms
+    diagnostic_commit_ms..........................: avg=832.51µs     min=0s      med=1ms      max=22ms     p(90)=1ms      p(95)=1ms
+    diagnostic_envelope_preparation_ms............: avg=149.79µs     min=0s      med=0s       max=5ms      p(90)=1ms      p(95)=1ms
+    diagnostic_handler_total_ms...................: avg=6.81ms       min=4ms     med=6ms      max=476ms    p(90)=9ms      p(95)=12ms
+    diagnostic_pre_handler_ms.....................: avg=379.42µs     min=0s      med=0s       max=31ms     p(90)=1ms      p(95)=1ms
+    diagnostic_prepare_decision_ms................: avg=1.26ms       min=0s      med=1ms      max=17ms     p(90)=2ms      p(95)=2ms
+    diagnostic_presence_reconcile_ms..............: avg=811.52µs     min=0s      med=1ms      max=34ms     p(90)=1ms      p(95)=1ms
+    diagnostic_resolve_room_id_ms.................: avg=218.93µs     min=0s      med=0s       max=31ms     p(90)=1ms      p(95)=1ms
+    diagnostic_room_activity_ms...................: avg=352.26µs     min=0s      med=0s       max=28ms     p(90)=1ms      p(95)=1ms
+    diagnostic_samples............................: 2430    10.478618/s
+    history_page_bytes............................: avg=29709.938776 min=6139    med=29976    max=29977    p(90)=29976    p(95)=29976
+    history_page_latency..........................: avg=17.52ms      min=11ms    med=15ms     max=69ms     p(90)=24.59ms  p(95)=29.44ms
+    history_pages.................................: 98      0.422594/s
+    history_read_success..........................: 100.00% 1 out of 1
+    message_action_attempts.......................: 2442    10.530364/s
+    message_attempt_latency.......................: avg=85.06ms      min=23ms    med=58ms     max=1.18s    p(90)=152.9ms  p(95)=220.89ms
+    message_progress_frames.......................: 29160   125.74341/s
     player_message_completion.....................: 100.00% 12 out of 12
     room_start_success............................: 100.00% 1 out of 1
-    server_error_codes............................: 13      0.056796/s
-    storage_usage_bytes...........................: avg=8544257.2  min=1288501 med=10387185 max=10387185 p(90)=10387185 p(95)=10387185
+    server_error_codes............................: 12      0.051746/s
+    storage_usage_bytes...........................: avg=8541269.1    min=1254333 med=10387185 max=10387185 p(90)=10387185 p(95)=10387185
     storage_usage_can_continue....................: 40.00%  8 out of 20
     storage_usage_can_send........................: 40.00%  8 out of 20
-    storage_usage_percent.........................: avg=81.25      min=12      med=99       max=99       p(90)=99       p(95)=99
-    storage_usage_samples.........................: 20      0.087378/s
+    storage_usage_percent.........................: avg=81.2         min=11      med=99       max=99       p(90)=99       p(95)=99
+    storage_usage_samples.........................: 20      0.086244/s
     storage_usage_warning.........................: 70.00%  14 out of 20
     websocket_errors..............................: 0       0/s
 
     HTTP
-    http_req_duration.............................: avg=64.39ms    min=18.26ms med=46.48ms  max=178.8ms  p(90)=100.29ms p(95)=133.46ms
-      { expected_response:true }..................: avg=64.39ms    min=18.26ms med=46.48ms  max=178.8ms  p(90)=100.29ms p(95)=133.46ms
+    http_req_duration.............................: avg=57.04ms      min=31.92ms med=48.15ms  max=124.13ms p(90)=79.12ms  p(95)=97.46ms
+      { expected_response:true }..................: avg=57.04ms      min=31.92ms med=48.15ms  max=124.13ms p(90)=79.12ms  p(95)=97.46ms
     http_req_failed...............................: 0.00%   0 out of 14
-    http_reqs.....................................: 14      0.061165/s
+    http_reqs.....................................: 14      0.060371/s
 
     EXECUTION
-    iteration_duration............................: avg=3m38s      min=3m37s   med=3m38s    max=3m40s    p(90)=3m38s    p(95)=3m39s
-    iterations....................................: 12      0.052427/s
+    iteration_duration............................: avg=3m40s        min=3m38s   med=3m39s    max=3m43s    p(90)=3m40s    p(95)=3m41s
+    iterations....................................: 12      0.051746/s
     vus...........................................: 1       min=1        max=12
     vus_max.......................................: 12      min=12       max=12
 
     NETWORK
-    data_received.................................: 14 MB   63 kB/s
+    data_received.................................: 17 MB   74 kB/s
     data_sent.....................................: 3.2 MB  14 kB/s
 
     WEBSOCKET
-    ws_connecting.................................: avg=330.98ms   min=99.19ms med=268.19ms max=467.52ms p(90)=466.08ms p(95)=467.28ms
-    ws_msgs_received..............................: 34246   149.6175/s
-    ws_msgs_sent..................................: 2452    10.712554/s
-    ws_session_duration...........................: avg=3m38s      min=3m37s   med=3m38s    max=3m40s    p(90)=3m38s    p(95)=3m39s
-    ws_sessions...................................: 12      0.052427/s
+    ws_connecting.................................: avg=262.59ms     min=101.3ms med=270.09ms max=386.9ms  p(90)=385.79ms p(95)=386.33ms
+    ws_msgs_received..............................: 34338   148.071921/s
+    ws_msgs_sent..................................: 2549    10.991768/s
+    ws_session_duration...........................: avg=3m40s        min=3m38s   med=3m39s    max=3m43s    p(90)=3m40s    p(95)=3m41s
+    ws_sessions...................................: 12      0.051746/s
 
 
 
 
-running (03m48.9s), 00/12 VUs, 12 complete and 0 interrupted iterations
-you_are_me_messages ✓ [ 100% ] 12 VUs  03m40.8s/10m0s  12/12 iters, 1 per VU
-time="2026-12-24T15:51:45Z" level=error msg="thresholds on metrics 'history_read_success' have been crossed"
-Maximum-history seed workload failed (k6 exit 99); no export was attempted.
+running (03m51.9s), 00/12 VUs, 12 complete and 0 interrupted iterations
+you_are_me_messages ✓ [ 100% ] 12 VUs  03m43.9s/10m0s  12/12 iters, 1 per VU
+
+=== Prepare the maximum-history transcript for the PDF acceptance test ===
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › e2e/you-are-me-pdf-export.spec.ts:4:1 › You Are Me prepares a self-contained selectable-text PDF for the complete history (4.0m)
+
+
+  1) [chromium] › e2e/you-are-me-pdf-export.spec.ts:4:1 › You Are Me prepares a self-contained selectable-text PDF for the complete history
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.you-are-me-transcript').locator('.you-are-me-message')
+    Expected: 2430
+    Received: 0
+    Timeout:  240000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.you-are-me-transcript').locator('.you-are-me-message') with timeout 240000ms
+      - waiting for locator('.you-are-me-transcript').locator('.you-are-me-message')
+        479 × locator resolved to 0 elements
+            - unexpected value "0"
+
+
+      65 |     await expect(page.locator(".active-game-header")).toContainText("You Are Me", { timeout: 120_000 });
+      66 |     const transcript = page.locator(".you-are-me-transcript");
+    > 67 |     await expect(transcript.locator(".you-are-me-message")).toHaveCount(messageCount, { timeout: 240_000 });
+         |                                                             ^
+      68 |     const originalMessages = await transcript.locator(".you-are-me-message-text").allTextContents();
+      69 |     expect(originalMessages).toHaveLength(messageCount);
+      70 |     const markers = originalMessages.map(message => {
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/you-are-me-pdf-export.spec.ts:67:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/you-are-me-pdf-export-You--c5c66-DF-for-the-complete-history-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/you-are-me-pdf-export-You--c5c66-DF-for-the-complete-history-chromium/error-context.md
+
+  1 failed
+    [chromium] › e2e/you-are-me-pdf-export.spec.ts:4:1 › You Are Me prepares a self-contained selectable-text PDF for the complete history
+
+To open last HTML report run:
+
+  pnpm exec playwright show-report
+
+/home/sidb/developer/ROFL-club/ROFL-Club/apps/web:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test e2e/you-are-me-pdf-export.spec.ts
 (base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$
