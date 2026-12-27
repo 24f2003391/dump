@@ -1,34 +1,34 @@
-(base) sidb@SiddharthVictus:~$ cd developer/ROFL-club/ROFL-Club/
 (base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ git pull --ff-only
 
 git rev-parse --short HEAD
 
+set -e
 pnpm --filter @rofl/realtime test:integration
-remote: Enumerating objects: 120, done.
-remote: Counting objects: 100% (83/83), done.
-remote: Compressing objects: 100% (42/42), done.
-remote: Total 120 (delta 64), reused 41 (delta 41), pack-reused 37 (from 1)
-Receiving objects: 100% (120/120), 89.14 KiB | 340.00 KiB/s, done.
-Resolving deltas: 100% (70/70), completed with 6 local objects.
+pnpm --filter @rofl/realtime typecheck:integration
+pnpm typecheck
+pnpm test
+git diff --check
+git status --short
+remote: Enumerating objects: 144, done.
+remote: Counting objects: 100% (144/144), done.
+remote: Compressing objects: 100% (136/136), done.
+remote: Total 136 (delta 103), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (136/136), 24.90 KiB | 120.00 KiB/s, done.
+Resolving deltas: 100% (103/103), completed with 7 local objects.
 From github.com:SiddharthBhaumik/ROFL-Club
-   5b530dd5..e1c5ee56  production-readiness/browser-test-audit -> origin/production-readiness/browser-test-audit
-Updating 5b530dd5..e1c5ee56
+   e1c5ee56..409c4bef  production-readiness/browser-test-audit -> origin/production-readiness/browser-test-audit
+Updating e1c5ee56..409c4bef
 Fast-forward
- apps/realtime/test/empty-game-roster-recovery.integration.ts      |  3 +++
- apps/realtime/test/game-session-cleanup.integration.ts            |  2 +-
- apps/realtime/test/game-session-orchestration.integration.ts      |  2 ++
- apps/realtime/test/game-session-replay.integration.ts             | 12 +++++++++++-
- apps/realtime/test/out-of-context-maximum-content.integration.ts  | 11 ++++++-----
- apps/realtime/test/plot-twist-maximum-content.integration.ts      | 11 ++++++-----
- apps/realtime/test/rank-and-regret-maximum-content.integration.ts | 11 ++++++-----
- apps/realtime/test/room-lobby.integration.ts                      |  2 +-
- apps/realtime/test/room-store.integration.ts                      |  2 +-
- apps/realtime/test/sinking-ship-maximum-content.integration.ts    |  9 +++++----
- apps/realtime/test/wish-u-didnt-maximum-content.integration.ts    | 11 ++++++-----
- apps/realtime/test/word-drift-maximum-content.integration.ts      | 11 ++++++-----
- apps/realtime/test/wordectomy-maximum-content.integration.ts      | 11 ++++++-----
- 13 files changed, 60 insertions(+), 38 deletions(-)
-e1c5ee56
+ apps/realtime/test/out-of-context-maximum-content.integration.ts                   |  7 ++++---
+ apps/realtime/test/plot-twist-maximum-content.integration.ts                       |  7 ++++---
+ apps/realtime/test/rank-and-regret-maximum-content.integration.ts                  |  5 +++--
+ apps/realtime/test/sinking-ship-maximum-content.integration.ts                     | 11 ++++++++---
+ apps/realtime/test/wish-u-didnt-maximum-content.integration.ts                     |  5 +++--
+ apps/realtime/test/word-drift-maximum-content.integration.ts                       |  5 +++--
+ apps/realtime/test/wordectomy-maximum-content.integration.ts                       |  5 +++--
+ docs/implementation/GATE-C-SESSION-STORAGE-BUDGET-AND-SYSTEM-TRANSITION-RESERVE.md | 11 +++++++++++
+ 8 files changed, 39 insertions(+), 17 deletions(-)
+409c4bef
 
 > @rofl/realtime@0.1.0 test:integration /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime
 > vitest run --config vitest.config.ts
@@ -36,9 +36,260 @@ e1c5ee56
 
  RUN  v4.1.12 /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime
 
- ✓ test/game-session-replay.integration.ts (5 tests) 714ms
- ✓ test/empty-game-roster-recovery.integration.ts (6 tests) 1680ms
-     ✓ starts recovery after the last connected Out of Context submission, cancels on reconnect, then blanks only the pending host  324ms
+stdout | test/out-of-context-maximum-content.integration.ts > Out of Context 1.10.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Out of Context 1.10.0 maximum-content session benchmark {
+  players: 12,
+  phraseCharacterLimit: 500,
+  questionCharacterLimit: 1000,
+  phraseSubmissions: 12,
+  questionSubmissions: 12,
+  revealItems: 12,
+  revealActions: 24,
+  submittedCharacters: 18000,
+  acceptedActions: 50,
+  eventRows: 52,
+  eventPayloadBytes: 41650,
+  snapshotRows: 1,
+  snapshotPayloadBytes: 39363,
+  minimumSnapshotPayloadBytes: 39363,
+  maximumSnapshotPayloadBytes: 39363,
+  averageSnapshotPayloadBytes: 39363,
+  initialSnapshotPayloadBytes: 39363,
+  latestSnapshotPayloadBytes: 39363,
+  receiptRows: 50,
+  receiptPayloadBytes: 26075,
+  maxReceiptRequestBytes: 1157,
+  maxReceiptOutcomeBytes: 17,
+  maxReceiptRowBytes: 1174,
+  receiptByActor: [
+    {
+      actor_id: 'out-of-context-max-player-0001',
+      row_count: 28,
+      payload_bytes: 5769,
+      max_receipt_bytes: 1174
+    },
+    {
+      actor_id: 'out-of-context-max-player-0002',
+      row_count: 2,
+      payload_bytes: 1846,
+      max_receipt_bytes: 1174
+    },
+    {
+      actor_id: 'out-of-context-max-player-0003',
+      row_count: 2,
+      payload_bytes: 1846,
+      max_receipt_bytes: 1174
+    },
+    {
+      actor_id: 'out-of-context-max-player-0004',
+      row_count: 2,
+      payload_bytes: 1846,
+      max_receipt_bytes: 1174
+    },
+    {
+      actor_id: 'out-of-context-max-player-0005',
+      row_count: 2,
+      payload_bytes: 1846,
+      max_receipt_bytes: 1174
+    },
+    {
+      actor_id: 'out-of-context-max-player-0006',
+      row_count: 2,
+      payload_bytes: 1846,
+      max_receipt_bytes: 1174
+    },
+    {
+      actor_id: 'out-of-context-max-player-0007',
+      row_count: 2,
+      payload_bytes: 1846,
+      max_receipt_bytes: 1174
+    },
+    {
+      actor_id: 'out-of-context-max-player-0008',
+      row_count: 2,
+      payload_bytes: 1846,
+      max_receipt_bytes: 1174
+    },
+    {
+      actor_id: 'out-of-context-max-player-0009',
+      row_count: 2,
+      payload_bytes: 1846,
+      max_receipt_bytes: 1174
+    },
+    {
+      actor_id: 'out-of-context-max-player-0010',
+      row_count: 2,
+      payload_bytes: 1846,
+      max_receipt_bytes: 1174
+    },
+    {
+      actor_id: 'out-of-context-max-player-0011',
+      row_count: 2,
+      payload_bytes: 1846,
+      max_receipt_bytes: 1174
+    },
+    {
+      actor_id: 'out-of-context-max-player-0012',
+      row_count: 2,
+      payload_bytes: 1846,
+      max_receipt_bytes: 1174
+    }
+  ],
+  logicalSessionStorageUsageBytes: 108540,
+  remainingSessionTimerRowsBeforeCleanup: 0,
+  sessionTimerGenerationRows: 0
+}
+
+stdout | test/out-of-context-maximum-content.integration.ts > Out of Context 1.10.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Out of Context cleanup verification {
+  cleanupTasksCompleted: 1,
+  remainingSessionEvents: 0,
+  remainingSessionSnapshots: 0,
+  remainingSessionUsageRows: 0,
+  retainedIdempotencyTombstones: 1,
+  tombstonePayloadBytes: 155
+}
+
+stdout | test/out-of-context-maximum-content.integration.ts > Out of Context 1.10.0 maximum-content Durable Object integration > measures a deadline-expired maximum-content Out of Context path through final return
+[gate-c] Out of Context deadline-expiry completion-tail benchmark {
+  acceptedMaximumLengthPhrases: 11,
+  deadlineSynthesizedPhraseCount: 1,
+  maximumLengthQuestions: 12,
+  usageBeforeReturn: 105695,
+  finalReturnNetPayloadDeltaBytes: 198,
+  usageAfterReturn: 105893,
+  protectedReserveBytes: 1048576
+}
+
+ ✓ test/out-of-context-maximum-content.integration.ts (2 tests) 1181ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  588ms
+     ✓ measures a deadline-expired maximum-content Out of Context path through final return  586ms
+stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects WebSocket upgrades that bypass the API validation boundary
+[rofl-realtime] websocket rejected by Durable Object guard {
+  pathMatches: true,
+  roomNameAvailable: true,
+  roomMatches: true,
+  apiValidatedHeaderPresent: false,
+  methodIsGet: true,
+  upgradeIsWebSocket: true
+}
+
+stdout | test/sinking-ship-maximum-content.integration.ts > Sinking Ship 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Sinking Ship 1.0.2 maximum-content session benchmark {
+  players: 12,
+  submissionCharacterLimit: 50,
+  submissions: 12,
+  placementActions: 144,
+  revealStepsPerPlayer: 6,
+  revealStepActions: 72,
+  revealPlayerAdvances: 12,
+  submittedCharacters: 600,
+  acceptedActions: 241,
+  eventRows: 241,
+  eventPayloadBytes: 3421738,
+  snapshotRows: 1,
+  snapshotPayloadBytes: 16396,
+  minimumSnapshotPayloadBytes: 16396,
+  maximumSnapshotPayloadBytes: 16396,
+  averageSnapshotPayloadBytes: 16396,
+  initialSnapshotPayloadBytes: 16396,
+  latestSnapshotPayloadBytes: 16396,
+  receiptRows: 175,
+  receiptPayloadBytes: 28851,
+  maxReceiptRequestBytes: 193,
+  maxReceiptOutcomeBytes: 17,
+  maxReceiptRowBytes: 210,
+  receiptByActor: [
+    {
+      actor_id: 'sinking-ship-max-player-0001',
+      row_count: 32,
+      payload_bytes: 5033,
+      max_receipt_bytes: 159
+    },
+    {
+      actor_id: 'sinking-ship-max-player-0002',
+      row_count: 13,
+      payload_bytes: 2159,
+      max_receipt_bytes: 210
+    },
+    {
+      actor_id: 'sinking-ship-max-player-0003',
+      row_count: 13,
+      payload_bytes: 2159,
+      max_receipt_bytes: 210
+    },
+    {
+      actor_id: 'sinking-ship-max-player-0004',
+      row_count: 13,
+      payload_bytes: 2159,
+      max_receipt_bytes: 210
+    },
+    {
+      actor_id: 'sinking-ship-max-player-0005',
+      row_count: 13,
+      payload_bytes: 2159,
+      max_receipt_bytes: 210
+    },
+    {
+      actor_id: 'sinking-ship-max-player-0006',
+      row_count: 13,
+      payload_bytes: 2159,
+      max_receipt_bytes: 210
+    },
+    {
+      actor_id: 'sinking-ship-max-player-0007',
+      row_count: 13,
+      payload_bytes: 2168,
+      max_receipt_bytes: 210
+    },
+    {
+      actor_id: 'sinking-ship-max-player-0008',
+      row_count: 13,
+      payload_bytes: 2171,
+      max_receipt_bytes: 210
+    },
+    {
+      actor_id: 'sinking-ship-max-player-0009',
+      row_count: 13,
+      payload_bytes: 2171,
+      max_receipt_bytes: 210
+    },
+    {
+      actor_id: 'sinking-ship-max-player-0010',
+      row_count: 13,
+      payload_bytes: 2171,
+      max_receipt_bytes: 210
+    },
+    {
+      actor_id: 'sinking-ship-max-player-0011',
+      row_count: 13,
+      payload_bytes: 2171,
+      max_receipt_bytes: 210
+    },
+    {
+      actor_id: 'sinking-ship-max-player-0012',
+      row_count: 13,
+      payload_bytes: 2171,
+      max_receipt_bytes: 210
+    }
+  ],
+  logicalSessionStorageUsageBytes: 3468383,
+  remainingSessionTimerRowsBeforeCleanup: 0,
+  sessionTimerGenerationRows: 1
+}
+
+stdout | test/sinking-ship-maximum-content.integration.ts > Sinking Ship 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Sinking Ship cleanup verification {
+  cleanupTasksCompleted: 1,
+  remainingSessionEvents: 0,
+  remainingSessionSnapshots: 0,
+  remainingSessionUsageRows: 0,
+  retainedIdempotencyTombstones: 1,
+  tombstonePayloadBytes: 156
+}
+
+ ✓ test/room-lobby.integration.ts (16 tests) 2961ms
+     ✓ returns distinct structured errors for a closed room and an expired rejoin  324ms
 stdout | test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
 [gate-b] Word Drift 1.0.4 maximum-content session benchmark {
   players: 12,
@@ -145,18 +396,14 @@ stdout | test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maxim
   sessionTimerGenerationRows: 1
 }
 
- ✓ test/room-lobby.integration.ts (16 tests) 2817ms
-     ✓ admits multiple holders of the reusable invitation and returns the authoritative roster  301ms
-     ✓ returns distinct structured errors for a closed room and an expired rejoin  383ms
-     ✓ closes the room when the final connected member explicitly leaves  320ms
-stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integration > measures storage fan-out for the source-derived 14-effect decision bound
-[gate-b] timer effect fan-out benchmark {
-  sessionId: 'session-000001',
-  effectsApplied: 14,
-  scheduledTaskRows: 14,
-  timerGenerationRows: 1,
-  totalPayloadJsonBytes: 1237,
-  maxPayloadJsonBytes: 89
+stdout | test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Word Drift cleanup verification {
+  cleanupTasksCompleted: 1,
+  remainingSessionEvents: 0,
+  remainingSessionSnapshots: 0,
+  remainingSessionUsageRows: 0,
+  retainedIdempotencyTombstones: 1,
+  tombstonePayloadBytes: 157
 }
 
 stdout | test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0.3 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
@@ -265,7 +512,27 @@ stdout | test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0
   sessionTimerGenerationHighWaterMark: 24
 }
 
- ✓ test/game-session-orchestration.integration.ts (23 tests) 3792ms
+stdout | test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0.3 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Rank & Regret cleanup verification {
+  cleanupTasksCompleted: 1,
+  remainingSessionEvents: 0,
+  remainingSessionSnapshots: 0,
+  remainingSessionUsageRows: 0,
+  retainedIdempotencyTombstones: 1,
+  tombstonePayloadBytes: 157
+}
+
+stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integration > measures storage fan-out for the source-derived 14-effect decision bound
+[gate-b] timer effect fan-out benchmark {
+  sessionId: 'session-000001',
+  effectsApplied: 14,
+  scheduledTaskRows: 14,
+  timerGenerationRows: 1,
+  totalPayloadJsonBytes: 1237,
+  maxPayloadJsonBytes: 89
+}
+
+ ✓ test/game-session-orchestration.integration.ts (23 tests) 3920ms
 stdout | test/wordectomy-maximum-content.integration.ts > Wordectomy 1.0.6 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
 [gate-b] Wordectomy 1.0.6 maximum-content session benchmark {
   players: 12,
@@ -369,21 +636,90 @@ stdout | test/wordectomy-maximum-content.integration.ts > Wordectomy 1.0.6 maxim
   sessionTimerGenerationRows: 1
 }
 
+stdout | test/wordectomy-maximum-content.integration.ts > Wordectomy 1.0.6 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Wordectomy cleanup verification {
+  cleanupTasksCompleted: 1,
+  remainingSessionEvents: 0,
+  remainingSessionSnapshots: 0,
+  remainingSessionUsageRows: 0,
+  retainedIdempotencyTombstones: 1,
+  tombstonePayloadBytes: 157
+}
+
+exception = kj/compat/http.c++:4324: disconnected: other end of WebSocketPipe was destroyed
+stack: /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@3df84f5 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58d4c7d /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@69bf690 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@50cba60
+stdout | test/room-websocket.integration.ts > room WebSocket transport > measures outbound snapshot fan-out for 1, 2, 4 and 8 sockets owned by one player
+[gate-b] WebSocket snapshot fan-out benchmark {
+  uniqueAuthenticatedPlayers: 1,
+  observations: [
+    {
+      socketCount: 1,
+      recipientCount: 1,
+      bytesSent: 705,
+      averageSnapshotBytes: 705,
+      maxSnapshotBytes: 705,
+      averagePayloadBytes: 705,
+      maxPayloadBytes: 705,
+      durationMs: 1
+    },
+    {
+      socketCount: 2,
+      recipientCount: 2,
+      bytesSent: 1410,
+      averageSnapshotBytes: 705,
+      maxSnapshotBytes: 705,
+      averagePayloadBytes: 705,
+      maxPayloadBytes: 705,
+      durationMs: 2
+    },
+    {
+      socketCount: 4,
+      recipientCount: 4,
+      bytesSent: 2820,
+      averageSnapshotBytes: 705,
+      maxSnapshotBytes: 705,
+      averagePayloadBytes: 705,
+      maxPayloadBytes: 705,
+      durationMs: 3
+    },
+    {
+      socketCount: 8,
+      recipientCount: 8,
+      bytesSent: 5640,
+      averageSnapshotBytes: 705,
+      maxSnapshotBytes: 705,
+      averagePayloadBytes: 705,
+      maxPayloadBytes: 705,
+      durationMs: 5
+    }
+  ]
+}
+
 stdout | test/sinking-ship-maximum-content.integration.ts > Sinking Ship 1.0.2 maximum-content Durable Object integration > drives Sinking Ship's deadline-expired match through final return
 [gate-c] Sinking Ship deadline-expiry completion-tail benchmark {
   acceptedMaximumLengthSubmissions: 11,
   deadlineExpiredSubmissionCount: 1,
   autoFinalizedPlacementCount: 1,
   availableItems: 11,
-  usageBeforeReturn: 2992505,
-  finalReturnNetPayloadDeltaBytes: 15912,
-  usageAfterReturn: 3008417,
+  usageBeforeReturn: 2993825,
+  finalReturnNetPayloadDeltaBytes: 15918,
+  usageAfterReturn: 3009743,
   protectedReserveBytes: 1048576
 }
 
- ❯ test/sinking-ship-maximum-content.integration.ts (2 tests | 1 failed) 4419ms
-     × measures a complete 12-player match at maximum accepted submission lengths 2417ms
-     ✓ drives Sinking Ship's deadline-expired match through final return  1995ms
+ ✓ test/sinking-ship-maximum-content.integration.ts (2 tests) 4715ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  2611ms
+     ✓ drives Sinking Ship's deadline-expired match through final return  2096ms
+stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects missing, invalid and cross-origin credentials before accepting a socket
+[rofl-realtime] websocket rejected by Durable Object guard {
+  pathMatches: true,
+  roomNameAvailable: true,
+  roomMatches: true,
+  apiValidatedHeaderPresent: false,
+  methodIsGet: true,
+  upgradeIsWebSocket: true
+}
+
 stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
 [gate-b] Plot Twist maximum-content WebSocket snapshot fan-out {
   connectedSockets: 8,
@@ -512,32 +848,39 @@ stdout | test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maxim
   maximumLengthHints: 72,
   maximumLengthGuesses: 60,
   revealActions: 144,
-  usageBeforeReturn: 335072,
+  usageBeforeReturn: 335090,
   finalReturnNetPayloadDeltaBytes: 45,
-  usageAfterReturn: 335117,
+  usageAfterReturn: 335135,
   protectedReserveBytes: 1048576
 }
 
+stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Plot Twist cleanup verification {
+  cleanupTasksCompleted: 1,
+  remainingSessionEvents: 0,
+  remainingSessionSnapshots: 0,
+  remainingSessionUsageRows: 0,
+  retainedIdempotencyTombstones: 1,
+  tombstonePayloadBytes: 157
+}
+
+ ✓ test/word-drift-maximum-content.integration.ts (2 tests) 5400ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  3009ms
+     ✓ drives Word Drift's deadline-expired match through final return  2383ms
 stdout | test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0.3 maximum-content Durable Object integration > drives Rank & Regret's deadline-expired match through final return
 [gate-c] Rank & Regret deadline-expiry completion-tail benchmark {
   acceptedMaximumLengthSubmissions: 11,
   deadlineExpiredSubmissionCount: 1,
   autoFinalizedPlacementCount: 1,
-  usageBeforeReturn: 4839736,
-  finalReturnNetPayloadDeltaBytes: 19774,
-  usageAfterReturn: 4859510,
+  usageBeforeReturn: 4841422,
+  finalReturnNetPayloadDeltaBytes: 19780,
+  usageAfterReturn: 4861202,
   protectedReserveBytes: 1048576
 }
 
- ❯ test/word-drift-maximum-content.integration.ts (2 tests | 1 failed) 5337ms
-     × measures a complete 12-player match at maximum accepted submission lengths 2841ms
-     ✓ drives Word Drift's deadline-expired match through final return  2489ms
- ❯ test/rank-and-regret-maximum-content.integration.ts (2 tests | 1 failed) 5461ms
-     × measures a complete 12-player match at maximum accepted submission lengths 3043ms
-     ✓ drives Rank & Regret's deadline-expired match through final return  2412ms
- ❯ test/plot-twist-maximum-content.integration.ts (2 tests | 2 failed) 5527ms
-     × measures a complete 12-player match at maximum accepted submission lengths 5264ms
-     × drives Plot Twist's deadline-expired match through final return 256ms
+ ✓ test/rank-and-regret-maximum-content.integration.ts (2 tests) 5608ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  3157ms
+     ✓ drives Rank & Regret's deadline-expired match through final return  2446ms
 stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
 [gate-b] Wish U Didn't 1.0.2 maximum-content session benchmark {
   players: 12,
@@ -644,6 +987,19 @@ stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 
   sessionTimerGenerationRows: 1
 }
 
+stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Wish U Didn't cleanup verification {
+  cleanupTasksCompleted: 1,
+  remainingSessionEvents: 0,
+  remainingSessionSnapshots: 0,
+  remainingSessionUsageRows: 0,
+  retainedIdempotencyTombstones: 1,
+  tombstonePayloadBytes: 157
+}
+
+ ❯ test/wish-u-didnt-maximum-content.integration.ts (2 tests | 1 failed) 6211ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  5785ms
+     × drives Wish U Didn't's deadline-expired match through final return 420ms
 stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integration > measures the full 12-player You Are Me timer cycle and final-return reserve
 [gate-c] You Are Me timer/return reserve benchmark {
   players: 12,
@@ -654,9 +1010,6 @@ stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integr
   reservedBytes: 98304
 }
 
- ❯ test/wish-u-didnt-maximum-content.integration.ts (2 tests | 2 failed) 5928ms
-     × measures a complete 12-player match at maximum accepted submission lengths 5588ms
-     × drives Wish U Didn't's deadline-expired match through final return 335ms
 stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integration > measures You Are Me production action-path receipts and rejected-command churn
 [gate-c] You Are Me production action-path receipt benchmark {
   players: 12,
@@ -753,147 +1106,36 @@ stdout | test/wordectomy-maximum-content.integration.ts > Wordectomy 1.0.6 maxim
   deadlineExpiredOriginalCount: 1,
   maximumLengthEdits: 132,
   revealActions: 144,
-  usageBeforeReturn: 893765,
+  usageBeforeReturn: 893777,
   finalReturnNetPayloadDeltaBytes: 45,
-  usageAfterReturn: 893810,
+  usageAfterReturn: 893822,
   protectedReserveBytes: 1048576
 }
 
- ❯ test/wordectomy-maximum-content.integration.ts (2 tests | 1 failed) 6977ms
-     × measures a complete 12-player match at maximum accepted submission lengths 4290ms
-     ✓ drives Wordectomy's deadline-expired match through final return  2681ms
-stdout | test/out-of-context-maximum-content.integration.ts > Out of Context 1.10.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-[gate-b] Out of Context 1.10.0 maximum-content session benchmark {
-  players: 12,
-  phraseCharacterLimit: 500,
-  questionCharacterLimit: 1000,
-  phraseSubmissions: 12,
-  questionSubmissions: 12,
-  revealItems: 12,
-  revealActions: 24,
-  submittedCharacters: 18000,
-  acceptedActions: 50,
-  eventRows: 52,
-  eventPayloadBytes: 41650,
-  snapshotRows: 1,
-  snapshotPayloadBytes: 39363,
-  minimumSnapshotPayloadBytes: 39363,
-  maximumSnapshotPayloadBytes: 39363,
-  averageSnapshotPayloadBytes: 39363,
-  initialSnapshotPayloadBytes: 39363,
-  latestSnapshotPayloadBytes: 39363,
-  receiptRows: 50,
-  receiptPayloadBytes: 26075,
-  maxReceiptRequestBytes: 1157,
-  maxReceiptOutcomeBytes: 17,
-  maxReceiptRowBytes: 1174,
-  receiptByActor: [
-    {
-      actor_id: 'out-of-context-max-player-0001',
-      row_count: 28,
-      payload_bytes: 5769,
-      max_receipt_bytes: 1174
-    },
-    {
-      actor_id: 'out-of-context-max-player-0002',
-      row_count: 2,
-      payload_bytes: 1846,
-      max_receipt_bytes: 1174
-    },
-    {
-      actor_id: 'out-of-context-max-player-0003',
-      row_count: 2,
-      payload_bytes: 1846,
-      max_receipt_bytes: 1174
-    },
-    {
-      actor_id: 'out-of-context-max-player-0004',
-      row_count: 2,
-      payload_bytes: 1846,
-      max_receipt_bytes: 1174
-    },
-    {
-      actor_id: 'out-of-context-max-player-0005',
-      row_count: 2,
-      payload_bytes: 1846,
-      max_receipt_bytes: 1174
-    },
-    {
-      actor_id: 'out-of-context-max-player-0006',
-      row_count: 2,
-      payload_bytes: 1846,
-      max_receipt_bytes: 1174
-    },
-    {
-      actor_id: 'out-of-context-max-player-0007',
-      row_count: 2,
-      payload_bytes: 1846,
-      max_receipt_bytes: 1174
-    },
-    {
-      actor_id: 'out-of-context-max-player-0008',
-      row_count: 2,
-      payload_bytes: 1846,
-      max_receipt_bytes: 1174
-    },
-    {
-      actor_id: 'out-of-context-max-player-0009',
-      row_count: 2,
-      payload_bytes: 1846,
-      max_receipt_bytes: 1174
-    },
-    {
-      actor_id: 'out-of-context-max-player-0010',
-      row_count: 2,
-      payload_bytes: 1846,
-      max_receipt_bytes: 1174
-    },
-    {
-      actor_id: 'out-of-context-max-player-0011',
-      row_count: 2,
-      payload_bytes: 1846,
-      max_receipt_bytes: 1174
-    },
-    {
-      actor_id: 'out-of-context-max-player-0012',
-      row_count: 2,
-      payload_bytes: 1846,
-      max_receipt_bytes: 1174
-    }
-  ],
-  logicalSessionStorageUsageBytes: 108540,
-  remainingSessionTimerRowsBeforeCleanup: 0,
-  sessionTimerGenerationRows: 0
-}
-
-stdout | test/out-of-context-maximum-content.integration.ts > Out of Context 1.10.0 maximum-content Durable Object integration > measures a deadline-expired maximum-content Out of Context path through final return
-[gate-c] Out of Context deadline-expiry completion-tail benchmark {
-  acceptedMaximumLengthPhrases: 11,
-  deadlineSynthesizedPhraseCount: 1,
-  maximumLengthQuestions: 12,
-  usageBeforeReturn: 105683,
-  finalReturnNetPayloadDeltaBytes: 198,
-  usageAfterReturn: 105881,
+ ✓ test/wordectomy-maximum-content.integration.ts (2 tests) 7207ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  4261ms
+     ✓ drives Wordectomy's deadline-expired match through final return  2939ms
+stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maximum-content Durable Object integration > drives Plot Twist's deadline-expired match through final return
+[gate-c] Plot Twist deadline-expiry completion-tail benchmark {
+  acceptedMaximumLengthOpenings: 11,
+  deadlineSynthesizedOpeningCount: 1,
+  maximumLengthContributions: 132,
+  maximumLengthMorals: 12,
+  revealActions: 156,
+  usageBeforeReturn: 2662204,
+  finalReturnNetPayloadDeltaBytes: -9,
+  usageAfterReturn: 2662195,
   protectedReserveBytes: 1048576
 }
 
- ❯ test/out-of-context-maximum-content.integration.ts (2 tests | 1 failed) 695ms
-     × measures a complete 12-player match at maximum accepted submission lengths 364ms
-     ✓ measures a deadline-expired maximum-content Out of Context path through final return  323ms
-stdout | test/game-session-cleanup.integration.ts > completed game-session data cleanup > measures a 60-session completed-cleanup backlog across bounded batches
-[gate-b] completed-session cleanup backlog benchmark {
-  sessionsQueued: 60,
-  sessionsCleaned: 60,
-  batchSize: 25,
-  batches: [ 25, 25, 10 ],
-  remainingCleanupTasks: 0,
-  remainingSessions: 0,
-  retainedIdempotencyTombstones: 60,
-  tombstonePayloadBytes: 9250,
-  dispatchDurationMs: 39
-}
-
- ✓ test/game-session-cleanup.integration.ts (3 tests) 415ms
+ ✓ test/plot-twist-maximum-content.integration.ts (2 tests) 8833ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  5342ms
+     ✓ drives Plot Twist's deadline-expired match through final return  3485ms
+ ✓ test/empty-game-roster-recovery.integration.ts (6 tests) 1553ms
+     ✓ starts Out of Context 1.8.0 recovery while a nonparticipant WebSocket keeps the room alive  445ms
+     ✓ starts recovery after the last connected Out of Context submission, cancels on reconnect, then blanks only the pending host  301ms
+ ✓ test/out-of-context.integration.ts (7 tests) 936ms
+ ✓ test/room-membership.integration.ts (6 tests) 666ms
 stdout | test/room-store.integration.ts > RoomStore anonymous membership Durable Object SQLite integration > measures room-event and membership retention after 120 join/leave cycles
 [gate-b] room churn retention benchmark {
   joinLeaveCycles: 120,
@@ -906,14 +1148,17 @@ stdout | test/room-store.integration.ts > RoomStore anonymous membership Durable
   roomScopedCommandReceipts: 0
 }
 
- ✓ test/out-of-context.integration.ts (7 tests) 934ms
- ✓ test/room-alarm.integration.ts (6 tests) 675ms
- ✓ test/word-drift-session.integration.ts (2 tests) 465ms
-     ✓ persists category, originals and concurrent hint/guess rounds through reveal and completion  306ms
- ✓ test/room-admission.integration.ts (4 tests) 515ms
- ✓ test/sinking-ship.integration.ts (1 test) 414ms
-     ✓ runs submissions, timer transitions, blind placement, reveal and completed results through the persisted session  408ms
- ✓ test/room-membership.integration.ts (6 tests) 797ms
+ ✓ test/room-admission.integration.ts (4 tests) 490ms
+ ✓ test/game-session-replay.integration.ts (5 tests) 545ms
+ ✓ test/room-websocket.integration.ts (64 tests) 11453ms
+     ✓ forwards the public API upgrade through the real Durable Object namespace  341ms
+     ✓ replays an interrupted acknowledged action by command ID without committing it twice  307ms
+     ✓ measures outbound snapshot fan-out for 1, 2, 4 and 8 sockets owned by one player  335ms
+     ✓ deduplicates socket commands and enforces host-only reveal actions  384ms
+     ✓ reassigns the historical Out of Context 1.6.0 reveal controller and revokes the former controller  375ms
+     ✓ rejects an expired lobby-settings retry after a newer settings revision  342ms
+ ✓ test/room-alarm.integration.ts (6 tests) 666ms
+ ✓ test/word-drift-session.integration.ts (2 tests) 407ms
 stdout | test/room-store.integration.ts > RoomStore anonymous membership Durable Object SQLite integration > measures room-member snapshot materialization with 10,000 retained historical members
 [gate-b] room member list benchmark {
   retainedHistoricalMembers: 10000,
@@ -928,83 +1173,35 @@ stdout | test/room-store.integration.ts > RoomStore anonymous membership Durable
     'SCAN p USING INDEX sqlite_autoindex_room_players_2',
     'SEARCH presence USING INDEX sqlite_autoindex_room_member_presence_1 (player_id=?) LEFT-JOIN'
   ],
-  medianListRoomMembersMs: 118,
+  medianListRoomMembersMs: 113,
   samplesAfterWarmup: 10
 }
 
 stdout | test/b3-g-timer-contention.integration.ts > B3-G real game timer/action contention > commits maximum Wish U Didn't timer effects and drains a 12-deadline action race
-B3-G local result {"effectFanOut":15,"initialDueTaskBacklog":12,"examinedDueTasks":12,"completedDueTasks":12,"staleDueTasks":0,"staleTimerOutcomes":0,"retries":0,"dispatchDurationMs":79,"racingActionStatus":"rejected","racingActionDurationMs":26,"remainingDueTasks":0}
+B3-G local result {"effectFanOut":15,"initialDueTaskBacklog":12,"examinedDueTasks":12,"completedDueTasks":12,"staleDueTasks":0,"staleTimerOutcomes":0,"retries":0,"dispatchDurationMs":80,"racingActionStatus":"rejected","racingActionDurationMs":25,"remainingDueTasks":0}
 
- ✓ test/b3-g-timer-contention.integration.ts (1 test) 425ms
-     ✓ commits maximum Wish U Didn't timer effects and drains a 12-deadline action race  418ms
-stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects WebSocket upgrades that bypass the API validation boundary
-[rofl-realtime] websocket rejected by Durable Object guard {
-  pathMatches: true,
-  roomNameAvailable: true,
-  roomMatches: true,
-  apiValidatedHeaderPresent: false,
-  methodIsGet: true,
-  upgradeIsWebSocket: true
+ ✓ test/b3-g-timer-contention.integration.ts (1 test) 384ms
+     ✓ commits maximum Wish U Didn't timer effects and drains a 12-deadline action race  378ms
+ ✓ test/sinking-ship.integration.ts (1 test) 291ms
+stdout | test/game-session-cleanup.integration.ts > completed game-session data cleanup > measures a 60-session completed-cleanup backlog across bounded batches
+[gate-b] completed-session cleanup backlog benchmark {
+  sessionsQueued: 60,
+  sessionsCleaned: 60,
+  batchSize: 25,
+  batches: [ 25, 25, 10 ],
+  remainingCleanupTasks: 0,
+  remainingSessions: 0,
+  retainedIdempotencyTombstones: 60,
+  tombstonePayloadBytes: 9250,
+  dispatchDurationMs: 31
 }
 
- ✓ test/websocket-delivery-state.integration.ts (9 tests) 20ms
-exception = kj/compat/http.c++:4324: disconnected: other end of WebSocketPipe was destroyed
-stack: /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@3df84f5 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58d4c7d /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@69bf690 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@50cba60
- ✓ test/room-store.integration.ts (96 tests) 16083ms
-     ✓ bounds per-player receipts while message events grow without transcript-sized snapshots  345ms
-     ✓ measures You Are Me production action-path receipts and rejected-command churn  422ms
-     ✓ accounts for ordered session timer effects, replacements, cancellations and exact task completion  309ms
-     ✓ measures room-member snapshot materialization with 10,000 retained historical members  1522ms
-     ✓ migrates a schema-v6 room by adding empty membership and invitation tables  477ms
-     ✓ rejects membership events when room revision or event sequence exhausts the safe integer range  367ms
-     ✓ caps completed-session return tombstones at 256 across repeated session incarnations  544ms
-stdout | test/room-websocket.integration.ts > room WebSocket transport > measures outbound snapshot fan-out for 1, 2, 4 and 8 sockets owned by one player
-[gate-b] WebSocket snapshot fan-out benchmark {
-  uniqueAuthenticatedPlayers: 1,
-  observations: [
-    {
-      socketCount: 1,
-      recipientCount: 1,
-      bytesSent: 705,
-      averageSnapshotBytes: 705,
-      maxSnapshotBytes: 705,
-      averagePayloadBytes: 705,
-      maxPayloadBytes: 705,
-      durationMs: 2
-    },
-    {
-      socketCount: 2,
-      recipientCount: 2,
-      bytesSent: 1410,
-      averageSnapshotBytes: 705,
-      maxSnapshotBytes: 705,
-      averagePayloadBytes: 705,
-      maxPayloadBytes: 705,
-      durationMs: 2
-    },
-    {
-      socketCount: 4,
-      recipientCount: 4,
-      bytesSent: 2820,
-      averageSnapshotBytes: 705,
-      maxSnapshotBytes: 705,
-      averagePayloadBytes: 705,
-      maxPayloadBytes: 705,
-      durationMs: 2
-    },
-    {
-      socketCount: 8,
-      recipientCount: 8,
-      bytesSent: 5640,
-      averageSnapshotBytes: 705,
-      maxSnapshotBytes: 705,
-      averagePayloadBytes: 705,
-      maxPayloadBytes: 705,
-      durationMs: 5
-    }
-  ]
-}
-
+ ✓ test/game-session-cleanup.integration.ts (3 tests) 413ms
+ ✓ test/room-store.integration.ts (96 tests) 15735ms
+     ✓ bounds per-player receipts while message events grow without transcript-sized snapshots  368ms
+     ✓ measures room-member snapshot materialization with 10,000 retained historical members  1320ms
+     ✓ caps completed-session return tombstones at 256 across repeated session incarnations  594ms
+ ✓ test/websocket-delivery-state.integration.ts (9 tests) 22ms
 stdout | test/timer-dispatcher.integration.ts > Room timer dispatcher Durable Object SQLite integration > measures retry progression through and beyond the 60-second cap
 [gate-b] permanent timer retry benchmark {
   attempts: 9,
@@ -1017,212 +1214,41 @@ stdout | test/timer-dispatcher.integration.ts > Room timer dispatcher Durable Ob
   finalAttemptCount: 9
 }
 
-stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects missing, invalid and cross-origin credentials before accepting a socket
-[rofl-realtime] websocket rejected by Durable Object guard {
-  pathMatches: true,
-  roomNameAvailable: true,
-  roomMatches: true,
-  apiValidatedHeaderPresent: false,
-  methodIsGet: true,
-  upgradeIsWebSocket: true
-}
+ ✓ test/timer-dispatcher.integration.ts (5 tests) 436ms
+ ✓ test/room-scheduler.integration.ts (4 tests) 307ms
+ ✓ test/wordectomy-session.integration.ts (2 tests) 273ms
+ ✓ test/room-creation.integration.ts (5 tests) 334ms
+ ✓ test/websocket-ack-eviction.integration.ts (2 tests) 503ms
+ ✓ test/game-session-presence-handlers.integration.ts (7 tests) 23ms
+ ✓ test/alarm-transaction.integration.ts (4 tests) 350ms
+ ✓ test/wish-u-didnt-session.integration.ts (2 tests) 406ms
 
- ✓ test/timer-dispatcher.integration.ts (5 tests) 401ms
- ✓ test/wish-u-didnt-session.integration.ts (2 tests) 359ms
- ✓ test/game-session-presence-handlers.integration.ts (7 tests) 19ms
- ✓ test/wordectomy-session.integration.ts (2 tests) 224ms
- ✓ test/room-creation.integration.ts (5 tests) 266ms
- ✓ test/room-scheduler.integration.ts (4 tests) 258ms
- ✓ test/alarm-transaction.integration.ts (4 tests) 246ms
- ✓ test/websocket-ack-eviction.integration.ts (2 tests) 383ms
- ✓ test/room-websocket.integration.ts (64 tests) 6464ms
-     ✓ rejects an acknowledged outbound frame above the one-megabyte ceiling  429ms
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
-
- FAIL  test/out-of-context-maximum-content.integration.ts > Out of Context 1.10.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-AssertionError: expected +0 to be 1 // Object.is equality
-
-- Expected
-+ Received
-
-- 1
-+ 0
-
- ❯ test/out-of-context-maximum-content.integration.ts:266:31
-    264|         `completed-session:${SESSION_ID}:2`,
-    265|       ).one();
-    266|       expect(tombstone.count).toBe(1);
-       |                               ^
-    267|       console.info("[gate-b] Out of Context cleanup verification", {
-    268|         cleanupTasksCompleted: cleanup.completed,
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:19
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
-
- FAIL  test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-AssertionError: expected +0 to be 1 // Object.is equality
-
-- Expected
-+ Received
-
-- 1
-+ 0
-
- ❯ test/plot-twist-maximum-content.integration.ts:389:31
-    387|         `completed-session:${SESSION_ID}:2`,
-    388|       ).one();
-    389|       expect(tombstone.count).toBe(1);
-       |                               ^
-    390|       console.info("[gate-b] Plot Twist cleanup verification", {
-    391|         cleanupTasksCompleted: cleanup.completed,
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:19
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
-
- FAIL  test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maximum-content Durable Object integration > drives Plot Twist's deadline-expired match through final return
-AssertionError: expected null not to be null
- ❯ test/plot-twist-maximum-content.integration.ts:446:28
-    444|       }
-    445|       const deadline = store.getTask("plot-twist:submission:opening:0", SESSION_ID);
-    446|       expect(deadline).not.toBeNull();
-       |                            ^
-    447|       if (!deadline) throw new Error("Plot Twist opening deadline was not scheduled");
-    448|       now = deadline.dueAt;
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:19
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
-
- FAIL  test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0.3 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-AssertionError: expected +0 to be 1 // Object.is equality
-
-- Expected
-+ Received
-
-- 1
-+ 0
-
- ❯ test/rank-and-regret-maximum-content.integration.ts:280:31
-    278|         `completed-session:${SESSION_ID}:2`,
-    279|       ).one();
-    280|       expect(tombstone.count).toBe(1);
-       |                               ^
-    281|       console.info("[gate-b] Rank & Regret cleanup verification", {
-    282|         cleanupTasksCompleted: cleanup.completed,
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:19
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
-
- FAIL  test/sinking-ship-maximum-content.integration.ts > Sinking Ship 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-AssertionError: expected 175 to be 241 // Object.is equality
-
-- Expected
-+ Received
-
-- 241
-+ 175
-
- ❯ test/sinking-ship-maximum-content.integration.ts:202:40
-    200|       expect(commandNumber).toBe(241);
-    201|       expect(eventMetrics.row_count).toBe(241);
-    202|       expect(receiptMetrics.row_count).toBe(241);
-       |                                        ^
-    203|       expect(snapshotMetrics.row_count).toBe(1);
-    204|       expect(storageUsage).toBeGreaterThan(eventMetrics.payload_bytes + snapshotMetrics.payload_bytes);
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:19
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
-
- FAIL  test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-AssertionError: expected +0 to be 1 // Object.is equality
-
-- Expected
-+ Received
-
-- 1
-+ 0
-
- ❯ test/wish-u-didnt-maximum-content.integration.ts:333:31
-    331|         `completed-session:${SESSION_ID}:2`,
-    332|       ).one();
-    333|       expect(tombstone.count).toBe(1);
-       |                               ^
-    334|       console.info("[gate-b] Wish U Didn't cleanup verification", {
-    335|         cleanupTasksCompleted: cleanup.completed,
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:19
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > drives Wish U Didn't's deadline-expired match through final return
 AssertionError: expected null not to be null
- ❯ transition test/wish-u-didnt-maximum-content.integration.ts:366:26
-    364|       const transition = async (step: number, target: string) => {
-    365|         const task = store.getTask("wish-u-didnt:transition", SESSION_ID);
-    366|         expect(task).not.toBeNull();
+ ❯ transition test/wish-u-didnt-maximum-content.integration.ts:367:26
+    365|       const transition = async (step: number, target: string) => {
+    366|         const task = store.getTask("wish-u-didnt:transition", SESSION_ID);
+    367|         expect(task).not.toBeNull();
        |                          ^
-    367|         if (!task) throw new Error(`Missing Wish U Didn't transition ${step}`);
-    368|         expect(task.payload).toMatchObject({ kind: "transition", target, step });
- ❯ test/wish-u-didnt-maximum-content.integration.ts:420:17
+    368|         if (!task) throw new Error(`Missing Wish U Didn't transition ${step}`);
+    369|         expect(task.payload).toMatchObject({ kind: "transition", target, step });
+ ❯ test/wish-u-didnt-maximum-content.integration.ts:421:17
  ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
  ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:19
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
-
- FAIL  test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-AssertionError: expected +0 to be 1 // Object.is equality
-
-- Expected
-+ Received
-
-- 1
-+ 0
-
- ❯ test/word-drift-maximum-content.integration.ts:301:31
-    299|         `completed-session:${SESSION_ID}:2`,
-    300|       ).one();
-    301|       expect(tombstone.count).toBe(1);
-       |                               ^
-    302|       console.info("[gate-b] Word Drift cleanup verification", {
-    303|         cleanupTasksCompleted: cleanup.completed,
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:19
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
-
- FAIL  test/wordectomy-maximum-content.integration.ts > Wordectomy 1.0.6 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-AssertionError: expected +0 to be 1 // Object.is equality
-
-- Expected
-+ Received
-
-- 1
-+ 0
-
- ❯ test/wordectomy-maximum-content.integration.ts:284:31
-    282|         `completed-session:${SESSION_ID}:2`,
-    283|       ).one();
-    284|       expect(tombstone.count).toBe(1);
-       |                               ^
-    285|       console.info("[gate-b] Wordectomy cleanup verification", {
-    286|         cleanupTasksCompleted: cleanup.completed,
- ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
- ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:19
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 
 
- Test Files  7 failed | 23 passed (30)
-      Tests  9 failed | 285 passed (294)
-   Start at  16:45:42
-   Duration  29.85s (transform 21.66s, setup 0ms, import 111.42s, tests 72.71s, environment 7ms)
+ Test Files  1 failed | 29 passed (30)
+      Tests  1 failed | 293 passed (294)
+   Start at  16:55:12
+   Duration  28.68s (transform 22.96s, setup 0ms, import 114.67s, tests 82.23s, environment 12ms)
 
 /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime:
  ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @rofl/realtime@0.1.0 test:integration: `vitest run --config vitest.config.ts`
 Exit status 1
-(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$
+
+[process exited with code 1 (0x00000001)]
+You can now close this terminal with Ctrl+D, or press Enter to restart.
