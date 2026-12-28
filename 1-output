@@ -1,33 +1,38 @@
-(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ git branch --show-current
-git status --short
-production-readiness/browser-test-audit
+ur stupid(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ git status --short
+git pull --ff-only
+
+pnpm test
+pnpm --dir apps/realtime test:integration
+pnpm typecheck
+pnpm --dir apps/realtime typecheck:integration
+
+pnpm --dir apps/web exec playwright test \
+  e2e/room-lifecycle.spec.ts \
+  e2e/extended-acceptance.spec.ts \
+  --workers=1 --trace=retain-on-failure
+
+pnpm build
  M apps/web/vite.config.ts
  M pnpm-lock.yaml
 ?? apps/api/dist-testing/
 ?? apps/realtime/dist-testing/
-(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ git pull --ff-only
-remote: Enumerating objects: 66, done.
-remote: Counting objects: 100% (66/66), done.
-remote: Compressing objects: 100% (50/50), done.
-remote: Total 50 (delta 38), reused 0 (delta 0), pack-reused 0 (from 0)
-Unpacking objects: 100% (50/50), 7.77 KiB | 28.00 KiB/s, done.
+remote: Enumerating objects: 63, done.
+remote: Counting objects: 100% (63/63), done.
+remote: Compressing objects: 100% (48/48), done.
+remote: Total 48 (delta 32), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (48/48), 40.40 KiB | 188.00 KiB/s, done.
 From github.com:SiddharthBhaumik/ROFL-Club
-   717b1410..7b319b9f  production-readiness/browser-test-audit -> origin/production-readiness/browser-test-audit
-Updating 717b1410..7b319b9f
+   5a420855..15f133b3  production-readiness/browser-test-audit -> origin/production-readiness/browser-test-audit
+Updating 5a420855..15f133b3
 Fast-forward
- apps/realtime/src/index.ts                                          |  2 +-
- apps/realtime/src/room-store.ts                                     | 50 +++++++++++++++++++++++++++-----------------
- apps/realtime/test/room-websocket.integration.ts                    | 92 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- apps/web/src/app/PlayerCircle.test.ts                               | 22 +++++++++++++++++++-
- apps/web/src/app/PlayerCircle.tsx                                   | 63 +++++++++++++++++++++++++++++++++++++++++--------------
- docs/implementation/GATE-D-DATA-LIFECYCLE-AND-PUBLIC-TRUST-AUDIT.md | 11 ++++++++++
- 6 files changed, 203 insertions(+), 37 deletions(-)
-(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ pnpm test
-pnpm --dir apps/realtime test:integration
-pnpm typecheck
-pnpm --dir apps/realtime typecheck:integration
-pnpm --dir apps/web exec playwright test e2e/room-lifecycle.spec.ts e2e/extended-acceptance.spec.ts
-pnpm build
+ apps/realtime/src/game-session-command-runtime.ts                   | 55 ++++++++++++++++++++++++++++++++++++++++---------------
+ apps/realtime/src/index.ts                                          | 19 ++++++++++++++-----
+ apps/realtime/test/game-session-orchestration.integration.ts        | 20 ++++++++++----------
+ apps/realtime/test/out-of-context.integration.ts                    | 56 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ apps/realtime/test/room-websocket.integration.ts                    | 11 +++++++++--
+ apps/web/src/app/App.tsx                                            | 17 +++++++++++++----
+ docs/implementation/GATE-D-DATA-LIFECYCLE-AND-PUBLIC-TRUST-AUDIT.md | 26 ++++++++++++++++++++++++++
+ 7 files changed, 168 insertions(+), 36 deletions(-)
 
 > rofl-club@0.1.0 test /home/sidb/developer/ROFL-club/ROFL-Club
 > vitest run
@@ -56,87 +61,86 @@ stderr | apps/api/src/local-proxy-origin.test.ts > local development origin allo
   requestHostname: 'roflclub.example'
 }
 
- ✓ packages/games/rank-and-regret/server/v1_0_1.test.ts (16 tests) 162ms
- ✓ apps/api/src/local-proxy-origin.test.ts (3 tests) 170ms
- ✓ apps/web/src/games/you-are-me-export.test.ts (4 tests) 277ms
- ✓ apps/api/src/index.test.ts (35 tests) 433ms
- ✓ packages/games/sinking-ship/server/v1_0_0.test.ts (22 tests) 532ms
-     ✓ maintains the arrangement invariants for every valid submission count from one to twelve  325ms
- ✓ packages/games/sinking-ship/server/v1_0_1.test.ts (22 tests) 525ms
-     ✓ maintains the arrangement invariants for every valid submission count from one to twelve  308ms
- ✓ packages/games/wish-u-didnt/server/v1_0_0.test.ts (25 tests) 199ms
- ✓ packages/games/plot-twist/server/v1.test.ts (16 tests) 328ms
- ✓ apps/web/src/app/PlayerCircle.test.ts (67 tests) 923ms
-     ✓ keeps every label clear of the progress ring and all neighbouring avatars  475ms
- ✓ packages/games/rank-and-regret/server/v1_0_2.test.ts (16 tests) 121ms
- ✓ packages/games/word-drift/server/v1_0_1.test.ts (25 tests) 139ms
- ✓ packages/games/word-drift/server/index.test.ts (25 tests) 152ms
- ✓ packages/games/you-are-me/server/index.test.ts (11 tests) 120ms
- ✓ packages/games/wish-u-didnt/server/v1_0_1.test.ts (7 tests) 136ms
- ✓ apps/web/src/games/out-of-context-v1_1.test.ts (8 tests) 43ms
- ✓ packages/games/wordectomy/server/v1_0_4.test.ts (21 tests) 169ms
- ✓ packages/games/wordectomy/server/index.test.ts (15 tests) 292ms
- ✓ apps/web/src/games/text-input-standard.test.ts (8 tests) 81ms
- ✓ packages/games/out-of-context/server/v1.test.ts (10 tests) 248ms
- ✓ packages/games/rank-and-regret/server/v1_0_0.test.ts (12 tests) 242ms
- ✓ packages/games/out-of-context/server/v1_5.test.ts (7 tests) 73ms
- ✓ packages/games/out-of-context/server/index.test.ts (14 tests) 95ms
- ✓ apps/web/src/game-results/adaptive-pagination.test.ts (9 tests) 43ms
- ✓ packages/games/plot-twist/server/v1_6.test.ts (8 tests) 59ms
- ✓ apps/web/src/game-results/export-download.test.ts (7 tests) 72ms
- ✓ packages/games/out-of-context/shared/config-v1_2.test.ts (2 tests) 32ms
- ✓ packages/games/out-of-context/server/v1_4.test.ts (15 tests) 69ms
- ✓ packages/games/word-drift/server/v1_0_2.test.ts (2 tests) 44ms
- ✓ packages/games/plot-twist/server/v1_1.test.ts (5 tests) 106ms
- ✓ packages/games/out-of-context/server/v1_3.test.ts (14 tests) 109ms
- ✓ packages/games/out-of-context/server/v1_8.test.ts (8 tests) 75ms
- ✓ apps/web/src/games/sinking-ship-v1_0_1.test.ts (16 tests) 74ms
- ✓ packages/games/plot-twist/server/v1_4.test.ts (3 tests) 87ms
- ✓ packages/games/reveal-controller-policy.test.ts (35 tests) 94ms
- ✓ packages/games/out-of-context/server/v1_6.test.ts (4 tests) 47ms
- ✓ packages/game-sdk/src/conformance.test.ts (8 tests) 48ms
- ✓ packages/games/plot-twist/server/v1_2.test.ts (4 tests) 55ms
- ✓ apps/realtime/src/server-game-registry.test.ts (12 tests) 740ms
-     ✓ round-trips initialized nested state and validates public/player views for every registered release  458ms
- ✓ apps/web/src/games/sinking-ship-v1_0_0.test.ts (16 tests) 55ms
- ✓ apps/web/src/games/out-of-context-v1_3.test.ts (7 tests) 33ms
- ✓ apps/web/src/games/out-of-context.test.ts (7 tests) 26ms
- ✓ apps/web/src/games/wish-u-didnt-v1_0_0.test.ts (7 tests) 60ms
- ✓ apps/web/src/games/plot-twist-v1_4.test.ts (6 tests) 30ms
- ✓ apps/web/src/games/rank-and-regret-v1_0_1.test.ts (10 tests) 36ms
- ✓ apps/web/src/games/wordectomy-v1.test.ts (5 tests) 48ms
- ✓ apps/web/src/games/registry.test.ts (9 tests) 6912ms
-     ✓ retains and can load every current and historical renderer release  6879ms
- ✓ packages/games/plot-twist/server/v1_3.test.ts (3 tests) 129ms
- ✓ apps/web/src/games/plot-twist-v1_1.test.ts (4 tests) 24ms
- ✓ packages/game-sdk/src/registry.test.ts (5 tests) 28ms
- ✓ packages/game-sdk/src/client.test.ts (6 tests) 25ms
- ✓ packages/games/out-of-context/shared/config.test.ts (4 tests) 34ms
- ✓ apps/realtime/src/room-store.test.ts (11 tests) 61ms
- ✓ apps/web/src/games/rank-and-regret-v1_0_2.test.ts (12 tests) 50ms
- ✓ packages/game-sdk/src/index.test.ts (6 tests) 93ms
- ✓ apps/web/src/games/out-of-context-v1_4.test.ts (5 tests) 41ms
- ✓ apps/web/src/games/out-of-context-v1_5.test.ts (3 tests) 23ms
- ✓ apps/web/src/games/out-of-context-v1_2.test.ts (8 tests) 38ms
- ✓ packages/games/word-drift/shared/config.test.ts (4 tests) 32ms
- ✓ apps/web/src/games/plot-twist-v1.test.ts (3 tests) 32ms
- ✓ packages/contracts/src/index.test.ts (11 tests) 48ms
- ✓ apps/web/src/games/game-icon-assets.test.ts (3 tests) 27ms
- ✓ apps/web/src/games/GameRecoveryStatus.test.ts (3 tests) 34ms
- ✓ packages/games/wordectomy/shared/config.test.ts (1 test) 29ms
- ✓ apps/web/src/games/plot-twist-v1_2.test.ts (3 tests) 27ms
- ✓ packages/games/plot-twist/shared/config.test.ts (1 test) 24ms
- ✓ apps/web/src/games/plot-twist-v1_3.test.ts (3 tests) 18ms
- ✓ apps/web/src/games/out-of-context-v1_6.test.ts (3 tests) 20ms
- ✓ apps/web/src/games/useGameWindowAutoScroll.test.ts (4 tests) 15ms
- ✓ apps/web/src/games/room-presentation.test.ts (6 tests) 21ms
- ✓ apps/web/src/games/wish-u-didnt-v1_0_1.test.ts (3 tests) 14ms
- ✓ apps/web/src/games/word-drift-v1_0_1.test.ts (1 test) 11ms
+ ✓ apps/api/src/local-proxy-origin.test.ts (3 tests) 148ms
+ ✓ apps/web/src/games/you-are-me-export.test.ts (4 tests) 224ms
+ ✓ apps/api/src/index.test.ts (35 tests) 422ms
+ ✓ packages/games/sinking-ship/server/v1_0_1.test.ts (22 tests) 427ms
+ ✓ packages/games/sinking-ship/server/v1_0_0.test.ts (22 tests) 443ms
+     ✓ maintains the arrangement invariants for every valid submission count from one to twelve  302ms
+ ✓ packages/games/word-drift/server/v1_0_1.test.ts (25 tests) 175ms
+ ✓ packages/games/plot-twist/server/v1.test.ts (16 tests) 271ms
+ ✓ packages/games/wish-u-didnt/server/v1_0_0.test.ts (25 tests) 240ms
+ ✓ packages/game-sdk/src/conformance.test.ts (8 tests) 49ms
+ ✓ apps/web/src/app/PlayerCircle.test.ts (67 tests) 759ms
+     ✓ keeps every label clear of the progress ring and all neighbouring avatars  378ms
+ ✓ packages/games/out-of-context/shared/config.test.ts (4 tests) 24ms
+ ✓ packages/games/rank-and-regret/server/v1_0_1.test.ts (16 tests) 93ms
+ ✓ packages/games/wordectomy/server/v1_0_4.test.ts (21 tests) 86ms
+ ✓ packages/games/wordectomy/server/index.test.ts (15 tests) 101ms
+ ✓ packages/games/rank-and-regret/server/v1_0_2.test.ts (16 tests) 112ms
+ ✓ packages/games/word-drift/server/index.test.ts (25 tests) 102ms
+ ✓ packages/games/plot-twist/server/v1_2.test.ts (4 tests) 36ms
+ ✓ packages/games/you-are-me/server/index.test.ts (11 tests) 108ms
+ ✓ packages/games/wish-u-didnt/server/v1_0_1.test.ts (7 tests) 72ms
+ ✓ apps/web/src/games/sinking-ship-v1_0_0.test.ts (16 tests) 69ms
+ ✓ packages/games/out-of-context/server/v1.test.ts (10 tests) 62ms
+ ✓ packages/games/out-of-context/server/v1_4.test.ts (15 tests) 45ms
+ ✓ apps/web/src/games/text-input-standard.test.ts (8 tests) 46ms
+ ✓ apps/web/src/games/out-of-context-v1_4.test.ts (5 tests) 21ms
+ ✓ packages/games/out-of-context/server/index.test.ts (14 tests) 57ms
+ ✓ packages/games/rank-and-regret/server/v1_0_0.test.ts (12 tests) 79ms
+ ✓ packages/games/out-of-context/server/v1_5.test.ts (7 tests) 63ms
+ ✓ apps/web/src/game-results/export-download.test.ts (7 tests) 77ms
+ ✓ packages/games/out-of-context/server/v1_3.test.ts (14 tests) 79ms
+ ✓ packages/games/plot-twist/server/v1_6.test.ts (8 tests) 50ms
+ ✓ packages/games/plot-twist/server/v1_1.test.ts (5 tests) 49ms
+ ✓ packages/games/out-of-context/server/v1_8.test.ts (8 tests) 46ms
+ ✓ apps/web/src/game-results/adaptive-pagination.test.ts (9 tests) 40ms
+ ✓ packages/games/plot-twist/server/v1_4.test.ts (3 tests) 55ms
+ ✓ apps/web/src/games/sinking-ship-v1_0_1.test.ts (16 tests) 57ms
+ ✓ packages/games/reveal-controller-policy.test.ts (35 tests) 49ms
+ ✓ apps/web/src/games/plot-twist-v1.test.ts (3 tests) 41ms
+ ✓ apps/realtime/src/room-store.test.ts (11 tests) 60ms
+ ✓ packages/games/out-of-context/server/v1_6.test.ts (4 tests) 31ms
+ ✓ apps/web/src/games/rank-and-regret-v1_0_2.test.ts (12 tests) 51ms
+ ✓ packages/contracts/src/index.test.ts (11 tests) 35ms
+ ✓ apps/web/src/games/wish-u-didnt-v1_0_0.test.ts (7 tests) 42ms
+ ✓ apps/web/src/games/out-of-context-v1_3.test.ts (7 tests) 30ms
+ ✓ apps/web/src/games/out-of-context-v1_1.test.ts (8 tests) 38ms
+ ✓ apps/realtime/src/server-game-registry.test.ts (12 tests) 665ms
+     ✓ round-trips initialized nested state and validates public/player views for every registered release  490ms
+ ✓ packages/games/word-drift/server/v1_0_2.test.ts (2 tests) 35ms
+ ✓ apps/web/src/games/registry.test.ts (9 tests) 5094ms
+     ✓ retains and can load every current and historical renderer release  5067ms
+ ✓ packages/game-sdk/src/client.test.ts (6 tests) 32ms
+ ✓ apps/web/src/games/wordectomy-v1.test.ts (5 tests) 33ms
+ ✓ packages/games/out-of-context/shared/config-v1_2.test.ts (2 tests) 20ms
+ ✓ apps/web/src/games/plot-twist-v1_4.test.ts (6 tests) 32ms
+ ✓ apps/web/src/games/plot-twist-v1_2.test.ts (3 tests) 19ms
+ ✓ packages/games/plot-twist/shared/config.test.ts (1 test) 21ms
+ ✓ packages/games/plot-twist/server/v1_3.test.ts (3 tests) 31ms
+ ✓ apps/web/src/games/rank-and-regret-v1_0_1.test.ts (10 tests) 33ms
+ ✓ apps/web/src/games/out-of-context.test.ts (7 tests) 28ms
+ ✓ apps/web/src/games/game-icon-assets.test.ts (3 tests) 37ms
+ ✓ apps/web/src/games/out-of-context-v1_2.test.ts (8 tests) 26ms
+ ✓ packages/game-sdk/src/registry.test.ts (5 tests) 24ms
+ ✓ packages/game-sdk/src/index.test.ts (6 tests) 30ms
+ ✓ packages/games/wordectomy/shared/config.test.ts (1 test) 39ms
+ ✓ apps/web/src/games/room-presentation.test.ts (6 tests) 23ms
+ ✓ packages/games/word-drift/shared/config.test.ts (4 tests) 25ms
+ ✓ apps/web/src/games/out-of-context-v1_6.test.ts (3 tests) 22ms
+ ✓ apps/web/src/games/plot-twist-v1_1.test.ts (4 tests) 26ms
+ ✓ apps/web/src/games/plot-twist-v1_3.test.ts (3 tests) 21ms
+ ✓ apps/web/src/games/useGameWindowAutoScroll.test.ts (4 tests) 17ms
+ ✓ apps/web/src/games/out-of-context-v1_5.test.ts (3 tests) 16ms
+ ✓ apps/web/src/games/GameRecoveryStatus.test.ts (3 tests) 14ms
+ ✓ apps/web/src/games/word-drift-v1_0_1.test.ts (1 test) 10ms
+ ✓ apps/web/src/games/wish-u-didnt-v1_0_1.test.ts (3 tests) 11ms
 
  Test Files  71 passed (71)
       Tests  724 passed (724)
-   Start at  13:34:28
-   Duration  10.99s (transform 32.95s, setup 0ms, import 46.42s, tests 15.31s, environment 36ms)
+   Start at  14:36:49
+   Duration  8.74s (transform 28.14s, setup 0ms, import 37.65s, tests 11.54s, environment 29ms)
 
 
 > @rofl/realtime@0.1.0 test:integration /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime
@@ -154,7 +158,7 @@ stdout | test/game-session-cleanup.integration.ts > coalesced completed game-ses
   totalCleaned: 60,
   retainedIdempotencyTombstones: 60,
   tombstonePayloadBytes: 9250,
-  dispatchDurationMs: 51
+  dispatchDurationMs: 48
 }
 
 stdout | test/game-session-cleanup.integration.ts > coalesced completed game-session data cleanup > recovers from a prolonged cleanup outage without blocking later game starts
@@ -181,12 +185,8 @@ stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects
   upgradeIsWebSocket: true
 }
 
- ✓ test/game-session-cleanup.integration.ts (9 tests) 3410ms
-     ✓ drains a 60-session backlog in bounded batches while retaining one task row  487ms
-     ✓ recovers from a prolonged cleanup outage without blocking later game starts  509ms
-     ✓ keeps cleanup generations monotonic when a later backlog is created  575ms
-     ✓ migrates legacy per-session tasks, preserves due times, and rejects stale generations  342ms
-     ✓ isolates same-ID session cleanup, receipts and timers across two Durable Objects  513ms
+ ✓ test/game-session-cleanup.integration.ts (9 tests) 1653ms
+     ✓ drains a 60-session backlog in bounded batches while retaining one task row  369ms
 stdout | test/sinking-ship-maximum-content.integration.ts > Sinking Ship 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
 [gate-b] Sinking Ship 1.0.2 maximum-content session benchmark {
   players: 12,
@@ -301,6 +301,11 @@ stdout | test/sinking-ship-maximum-content.integration.ts > Sinking Ship 1.0.2 m
   tombstonePayloadBytes: 156
 }
 
+exception = kj/compat/http.c++:4324: disconnected: other end of WebSocketPipe was destroyed
+stack: /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@3df84f5 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58d4c7d /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@69bf690 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@50cba60
+ ✓ test/room-lobby.integration.ts (16 tests) 2366ms
+     ✓ admits multiple holders of the reusable invitation and returns the authoritative roster  303ms
+     ✓ returns distinct structured errors for a closed room and an expired rejoin  352ms
 stdout | test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
 [gate-b] Word Drift 1.0.4 maximum-content session benchmark {
   players: 12,
@@ -533,15 +538,6 @@ stdout | test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0
   tombstonePayloadBytes: 157
 }
 
-exception = kj/compat/http.c++:4324: disconnected: other end of WebSocketPipe was destroyed
-stack: /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@3df84f5 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58d4c7d /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@69bf690 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@50cba60
- ✓ test/room-lobby.integration.ts (16 tests) 4859ms
-     ✓ admits multiple holders of the reusable invitation and returns the authoritative roster  422ms
-     ✓ rejects a thirteenth admission while all twelve membership slots are occupied  345ms
-     ✓ lets every active member retrieve the same invitation salt without rotating it  360ms
-     ✓ rejects unknown and revoked credentials when reading the room  412ms
-     ✓ lets only the host rotate the invitation digest and invalidates the prior link  730ms
-     ✓ returns distinct structured errors for a closed room and an expired rejoin  683ms
 stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integration > measures storage fan-out for the source-derived 14-effect decision bound
 [gate-b] timer effect fan-out benchmark {
   sessionId: 'session-000001',
@@ -677,171 +673,6 @@ stdout | test/sinking-ship-maximum-content.integration.ts > Sinking Ship 1.0.2 m
   protectedReserveBytes: 1048576
 }
 
- ✓ test/sinking-ship-maximum-content.integration.ts (2 tests) 6022ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  3676ms
-     ✓ drives Sinking Ship's deadline-expired match through final return  2339ms
- ✓ test/game-session-orchestration.integration.ts (23 tests) 6486ms
-     ✓ requires explicit confirmation when live presence reveals a disconnect after the client snapshot  306ms
-     ✓ repairs a failed post-commit alarm reconcile by retrying the same start identity  608ms
-     ✓ reconciles cancellation, replacement and duplicate action receipts  362ms
-     ✓ validates selected lobby settings through the selected game module  308ms
-     ✓ rejects a guest without creating a session  323ms
-     ✓ rejects credentials from a different room  618ms
-     ✓ preserves alarm-repair compatibility for legacy sessions with unknown participant policy  304ms
-     ✓ does not recreate a completed session when an earlier action is retried after cleanup  310ms
-stdout | test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maximum-content Durable Object integration > drives Word Drift's deadline-expired match through final return
-[gate-c] Word Drift deadline-expiry completion-tail benchmark {
-  acceptedMaximumLengthOriginals: 11,
-  deadlineExpiredOriginalCount: 1,
-  maximumLengthHints: 72,
-  maximumLengthGuesses: 60,
-  revealActions: 144,
-  usageBeforeReturn: 335090,
-  finalReturnNetPayloadDeltaBytes: 45,
-  usageAfterReturn: 335135,
-  protectedReserveBytes: 1048576
-}
-
- ✓ test/word-drift-maximum-content.integration.ts (2 tests) 6757ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  3786ms
-     ✓ drives Word Drift's deadline-expired match through final return  2965ms
-stdout | test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0.3 maximum-content Durable Object integration > drives Rank & Regret's deadline-expired match through final return
-[gate-c] Rank & Regret deadline-expiry completion-tail benchmark {
-  acceptedMaximumLengthSubmissions: 11,
-  deadlineExpiredSubmissionCount: 1,
-  autoFinalizedPlacementCount: 1,
-  usageBeforeReturn: 4841422,
-  finalReturnNetPayloadDeltaBytes: 19780,
-  usageAfterReturn: 4861202,
-  protectedReserveBytes: 1048576
-}
-
- ✓ test/rank-and-regret-maximum-content.integration.ts (2 tests) 7403ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  4351ms
-     ✓ drives Rank & Regret's deadline-expired match through final return  3045ms
-stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-[gate-b] Wish U Didn't 1.0.2 maximum-content session benchmark {
-  players: 12,
-  wishCharacterLimit: 500,
-  consequenceCharacterLimit: 500,
-  wishSubmissions: 12,
-  consequenceRounds: 11,
-  consequenceSubmissions: 132,
-  selectionSubmissions: 12,
-  revealSteps: 156,
-  revealCompletionActions: 1,
-  submittedCharacters: 72000,
-  acceptedActions: 314,
-  eventRows: 326,
-  eventPayloadBytes: 32030163,
-  snapshotRows: 1,
-  snapshotPayloadBytes: 188711,
-  minimumSnapshotPayloadBytes: 188711,
-  maximumSnapshotPayloadBytes: 188711,
-  averageSnapshotPayloadBytes: 188711,
-  initialSnapshotPayloadBytes: 188711,
-  latestSnapshotPayloadBytes: 188711,
-  receiptRows: 175,
-  receiptPayloadBytes: 94872,
-  maxReceiptRequestBytes: 652,
-  maxReceiptOutcomeBytes: 17,
-  maxReceiptRowBytes: 669,
-  receiptByActor: [
-    {
-      actor_id: 'wish-u-didnt-max-player-0001',
-      row_count: 32,
-      payload_bytes: 4900,
-      max_receipt_bytes: 157
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0002',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0003',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0004',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0005',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0006',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0007',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0008',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0009',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0010',
-      row_count: 13,
-      payload_bytes: 8180,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0011',
-      row_count: 13,
-      payload_bytes: 8180,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0012',
-      row_count: 13,
-      payload_bytes: 8180,
-      max_receipt_bytes: 669
-    }
-  ],
-  logicalSessionStorageUsageBytes: 32315232,
-  remainingSessionTimerRowsBeforeCleanup: 0,
-  sessionTimerGenerationRows: 1
-}
-
-stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-[gate-b] Plot Twist maximum-content WebSocket snapshot fan-out {
-  connectedSockets: 8,
-  consumingClients: 7,
-  nonReadingClients: 1,
-  recipients: 8,
-  aggregateBytesSent: 1892088,
-  averageSnapshotBytes: 236511,
-  maximumSnapshotBytes: 236511,
-  consumingClientSnapshotBytes: [
-    236526, 236526,
-    236526, 236526,
-    236526, 236526,
-    236526
-  ]
-}
-
 stdout | test/room-websocket.integration.ts > room WebSocket transport > measures outbound snapshot fan-out for 1, 2, 4 and 8 sockets owned by one player
 [gate-b] WebSocket snapshot fan-out benchmark {
   uniqueAuthenticatedPlayers: 1,
@@ -874,7 +705,7 @@ stdout | test/room-websocket.integration.ts > room WebSocket transport > measure
       maxSnapshotBytes: 705,
       averagePayloadBytes: 705,
       maxPayloadBytes: 705,
-      durationMs: 4
+      durationMs: 2
     },
     {
       socketCount: 8,
@@ -884,19 +715,67 @@ stdout | test/room-websocket.integration.ts > room WebSocket transport > measure
       maxSnapshotBytes: 705,
       averagePayloadBytes: 705,
       maxPayloadBytes: 705,
-      durationMs: 13
+      durationMs: 5
     }
   ]
 }
 
-stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-[gate-b] Wish U Didn't cleanup verification {
-  cleanupTasksCompleted: 1,
-  remainingSessionEvents: 0,
-  remainingSessionSnapshots: 0,
-  remainingSessionUsageRows: 0,
-  retainedIdempotencyTombstones: 1,
-  tombstonePayloadBytes: 157
+ ✓ test/sinking-ship-maximum-content.integration.ts (2 tests) 3881ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  2112ms
+     ✓ drives Sinking Ship's deadline-expired match through final return  1760ms
+stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects missing, invalid and cross-origin credentials before accepting a socket
+[rofl-realtime] websocket rejected by Durable Object guard {
+  pathMatches: true,
+  roomNameAvailable: true,
+  roomMatches: true,
+  apiValidatedHeaderPresent: false,
+  methodIsGet: true,
+  upgradeIsWebSocket: true
+}
+
+ ✓ test/game-session-orchestration.integration.ts (30 tests) 4418ms
+stdout | test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maximum-content Durable Object integration > drives Word Drift's deadline-expired match through final return
+[gate-c] Word Drift deadline-expiry completion-tail benchmark {
+  acceptedMaximumLengthOriginals: 11,
+  deadlineExpiredOriginalCount: 1,
+  maximumLengthHints: 72,
+  maximumLengthGuesses: 60,
+  revealActions: 144,
+  usageBeforeReturn: 335090,
+  finalReturnNetPayloadDeltaBytes: 45,
+  usageAfterReturn: 335135,
+  protectedReserveBytes: 1048576
+}
+
+ ✓ test/word-drift-maximum-content.integration.ts (2 tests) 4566ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  2400ms
+     ✓ drives Word Drift's deadline-expired match through final return  2157ms
+stdout | test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0.3 maximum-content Durable Object integration > drives Rank & Regret's deadline-expired match through final return
+[gate-c] Rank & Regret deadline-expiry completion-tail benchmark {
+  acceptedMaximumLengthSubmissions: 11,
+  deadlineExpiredSubmissionCount: 1,
+  autoFinalizedPlacementCount: 1,
+  usageBeforeReturn: 4841422,
+  finalReturnNetPayloadDeltaBytes: 19780,
+  usageAfterReturn: 4861202,
+  protectedReserveBytes: 1048576
+}
+
+stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Plot Twist maximum-content WebSocket snapshot fan-out {
+  connectedSockets: 8,
+  consumingClients: 7,
+  nonReadingClients: 1,
+  recipients: 8,
+  aggregateBytesSent: 1892088,
+  averageSnapshotBytes: 236511,
+  maximumSnapshotBytes: 236511,
+  consumingClientSnapshotBytes: [
+    236526, 236526,
+    236526, 236526,
+    236526, 236526,
+    236526
+  ]
 }
 
 stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
@@ -1003,6 +882,9 @@ stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maxim
   sessionTimerGenerationRows: 1
 }
 
+ ✓ test/rank-and-regret-maximum-content.integration.ts (2 tests) 4703ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  2595ms
+     ✓ drives Rank & Regret's deadline-expired match through final return  2097ms
 stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
 [gate-b] Plot Twist cleanup verification {
   cleanupTasksCompleted: 1,
@@ -1013,31 +895,122 @@ stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maxim
   tombstonePayloadBytes: 157
 }
 
-stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects missing, invalid and cross-origin credentials before accepting a socket
-[rofl-realtime] websocket rejected by Durable Object guard {
-  pathMatches: true,
-  roomNameAvailable: true,
-  roomMatches: true,
-  apiValidatedHeaderPresent: false,
-  methodIsGet: true,
-  upgradeIsWebSocket: true
+stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Wish U Didn't 1.0.2 maximum-content session benchmark {
+  players: 12,
+  wishCharacterLimit: 500,
+  consequenceCharacterLimit: 500,
+  wishSubmissions: 12,
+  consequenceRounds: 11,
+  consequenceSubmissions: 132,
+  selectionSubmissions: 12,
+  revealSteps: 156,
+  revealCompletionActions: 1,
+  submittedCharacters: 72000,
+  acceptedActions: 314,
+  eventRows: 326,
+  eventPayloadBytes: 32030163,
+  snapshotRows: 1,
+  snapshotPayloadBytes: 188711,
+  minimumSnapshotPayloadBytes: 188711,
+  maximumSnapshotPayloadBytes: 188711,
+  averageSnapshotPayloadBytes: 188711,
+  initialSnapshotPayloadBytes: 188711,
+  latestSnapshotPayloadBytes: 188711,
+  receiptRows: 175,
+  receiptPayloadBytes: 94872,
+  maxReceiptRequestBytes: 652,
+  maxReceiptOutcomeBytes: 17,
+  maxReceiptRowBytes: 669,
+  receiptByActor: [
+    {
+      actor_id: 'wish-u-didnt-max-player-0001',
+      row_count: 32,
+      payload_bytes: 4900,
+      max_receipt_bytes: 157
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0002',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0003',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0004',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0005',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0006',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0007',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0008',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0009',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0010',
+      row_count: 13,
+      payload_bytes: 8180,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0011',
+      row_count: 13,
+      payload_bytes: 8180,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0012',
+      row_count: 13,
+      payload_bytes: 8180,
+      max_receipt_bytes: 669
+    }
+  ],
+  logicalSessionStorageUsageBytes: 32315232,
+  remainingSessionTimerRowsBeforeCleanup: 0,
+  sessionTimerGenerationRows: 1
 }
 
-stdout | test/wordectomy-maximum-content.integration.ts > Wordectomy 1.0.6 maximum-content Durable Object integration > drives Wordectomy's deadline-expired match through final return
-[gate-c] Wordectomy deadline-expiry completion-tail benchmark {
-  acceptedMaximumLengthOriginals: 11,
-  deadlineExpiredOriginalCount: 1,
-  maximumLengthEdits: 132,
-  revealActions: 144,
-  usageBeforeReturn: 893777,
-  finalReturnNetPayloadDeltaBytes: 45,
-  usageAfterReturn: 893822,
-  protectedReserveBytes: 1048576
+stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Wish U Didn't cleanup verification {
+  cleanupTasksCompleted: 1,
+  remainingSessionEvents: 0,
+  remainingSessionSnapshots: 0,
+  remainingSessionUsageRows: 0,
+  retainedIdempotencyTombstones: 1,
+  tombstonePayloadBytes: 157
 }
 
- ✓ test/wordectomy-maximum-content.integration.ts (2 tests) 10102ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  5782ms
-     ✓ drives Wordectomy's deadline-expired match through final return  4313ms
 stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integration > measures the full 12-player You Are Me timer cycle and final-return reserve
 [gate-c] You Are Me timer/return reserve benchmark {
   players: 12,
@@ -1138,6 +1111,21 @@ stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integr
   ]
 }
 
+stdout | test/wordectomy-maximum-content.integration.ts > Wordectomy 1.0.6 maximum-content Durable Object integration > drives Wordectomy's deadline-expired match through final return
+[gate-c] Wordectomy deadline-expiry completion-tail benchmark {
+  acceptedMaximumLengthOriginals: 11,
+  deadlineExpiredOriginalCount: 1,
+  maximumLengthEdits: 132,
+  revealActions: 144,
+  usageBeforeReturn: 893777,
+  finalReturnNetPayloadDeltaBytes: 45,
+  usageAfterReturn: 893822,
+  protectedReserveBytes: 1048576
+}
+
+ ✓ test/wordectomy-maximum-content.integration.ts (2 tests) 6977ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  3844ms
+     ✓ drives Wordectomy's deadline-expired match through final return  3120ms
 stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maximum-content Durable Object integration > drives Plot Twist's deadline-expired match through final return
 [gate-c] Plot Twist deadline-expiry completion-tail benchmark {
   acceptedMaximumLengthOpenings: 11,
@@ -1151,9 +1139,9 @@ stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maxim
   protectedReserveBytes: 1048576
 }
 
- ✓ test/plot-twist-maximum-content.integration.ts (2 tests) 12410ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  7684ms
-     ✓ drives Plot Twist's deadline-expired match through final return  4717ms
+ ✓ test/plot-twist-maximum-content.integration.ts (2 tests) 7892ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  4757ms
+     ✓ drives Plot Twist's deadline-expired match through final return  3130ms
 stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > drives Wish U Didn't's deadline-expired match through final return
 [gate-c] Wish U Didn't deadline-expiry completion-tail benchmark {
   acceptedMaximumLengthWishes: 11,
@@ -1168,15 +1156,14 @@ stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 
   protectedReserveBytes: 1048576
 }
 
- ✓ test/wish-u-didnt-maximum-content.integration.ts (2 tests) 13660ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  7680ms
-     ✓ drives Wish U Didn't's deadline-expired match through final return  5972ms
- ✓ test/empty-game-roster-recovery.integration.ts (6 tests) 1640ms
-     ✓ starts Plot Twist 1.6.0 recovery while a nonparticipant WebSocket keeps the room alive  356ms
- ✓ test/websocket-ack-eviction.integration.ts (3 tests) 1452ms
-     ✓ restores the socket attachment after eviction and accepts its outstanding delivery acknowledgement  493ms
-     ✓ restores an active pinned game snapshot and dispatches its due game timers after eviction  612ms
-     ✓ restores the persisted acknowledgement alarm after eviction and closes only the expired socket  339ms
+ ✓ test/empty-game-roster-recovery.integration.ts (6 tests) 1360ms
+ ✓ test/wish-u-didnt-maximum-content.integration.ts (2 tests) 9126ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  4857ms
+     ✓ drives Wish U Didn't's deadline-expired match through final return  4263ms
+ ✓ test/websocket-ack-eviction.integration.ts (3 tests) 1320ms
+     ✓ restores the socket attachment after eviction and accepts its outstanding delivery acknowledgement  316ms
+     ✓ restores an active pinned game snapshot and dispatches its due game timers after eviction  505ms
+     ✓ restores the persisted acknowledgement alarm after eviction and closes only the expired socket  491ms
 stdout | test/timer-dispatcher.integration.ts > Room timer dispatcher Durable Object SQLite integration > measures retry progression through and beyond the 60-second cap
 [gate-b] permanent timer retry benchmark {
   attempts: 9,
@@ -1303,24 +1290,7 @@ stdout | test/out-of-context-maximum-content.integration.ts > Out of Context 1.1
   tombstonePayloadBytes: 155
 }
 
- ✓ test/room-alarm.integration.ts (6 tests) 883ms
- ✓ test/out-of-context.integration.ts (7 tests) 1450ms
-     ✓ starts from the authoritative roster, enforces host reveal, and completes to lobby  382ms
-stdout | test/out-of-context-maximum-content.integration.ts > Out of Context 1.10.0 maximum-content Durable Object integration > measures a deadline-expired maximum-content Out of Context path through final return
-[gate-c] Out of Context deadline-expiry completion-tail benchmark {
-  acceptedMaximumLengthPhrases: 11,
-  deadlineSynthesizedPhraseCount: 1,
-  maximumLengthQuestions: 12,
-  usageBeforeReturn: 105695,
-  finalReturnNetPayloadDeltaBytes: 198,
-  usageAfterReturn: 105893,
-  protectedReserveBytes: 1048576
-}
-
- ✓ test/timer-dispatcher.integration.ts (6 tests) 922ms
- ✓ test/out-of-context-maximum-content.integration.ts (2 tests) 1032ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  548ms
-     ✓ measures a deadline-expired maximum-content Out of Context path through final return  466ms
+ ✓ test/room-membership.integration.ts (6 tests) 1000ms
 stdout | test/room-store.integration.ts > RoomStore anonymous membership Durable Object SQLite integration > measures room-event and membership retention after 120 join/leave cycles
 [gate-b] room churn retention benchmark {
   joinLeaveCycles: 120,
@@ -1333,78 +1303,99 @@ stdout | test/room-store.integration.ts > RoomStore anonymous membership Durable
   roomScopedCommandReceipts: 0
 }
 
- ❯ test/room-websocket.integration.ts (68 tests | 2 failed) 18414ms
-     ✓ does not expose coordinator internal routes through either public Worker path 156ms
-     ✓ enforces private coordinator body limits and exact operation schemas before mutation  307ms
-     ✓ forwards the public API upgrade through the real Durable Object namespace  691ms
-     ✓ rejects WebSocket upgrades that bypass the API validation boundary 200ms
-     ✓ authenticates the room cookie and stores only a digest in the hibernation attachment  309ms
-     ✓ negotiates acknowledged delivery, coalesces snapshots, and grants one request credit after ack  427ms
-     ✓ bundles the authoritative snapshot with a lobby command result for the initiating acknowledged socket  305ms
-     ✓ rejects an acknowledged outbound frame above the one-megabyte ceiling  321ms
-     ✓ closes an acknowledged socket when a reliable response overlaps its outstanding frame  313ms
-     ✓ expires only sockets whose persisted acknowledgement deadlines are due 259ms
-     ✓ keeps a healthy acknowledged peer receiving snapshots while another peer is stalled 185ms
-     ✓ replays an interrupted acknowledged action by command ID without committing it twice  404ms
-     ✓ keeps full-snapshot compatibility when a legacy WebSocket client is connected beside an acknowledged client 291ms
-     ✓ enforces the 8,192-byte inbound WebSocket frame limit using UTF-8 byte length 243ms
-     ✓ bounds canonical game-action receipt JSON for a maximum-size valid WebSocket action frame  450ms
-     ✓ rejects obviously oversized WebSocket strings before UTF-8 expansion 213ms
-     ✓ rejects binary WebSocket frames with the text-only close code  312ms
-     ✓ fails closed on malformed JSON and invalid WebSocket protocol envelopes without mutating room state  341ms
-     ✓ rejects game-action frames that omit either session incarnation or player sequence  472ms
-     ✓ projects active WebSocket presence for each room member 239ms
-     ✓ measures outbound snapshot fan-out for 1, 2, 4 and 8 sockets owned by one player 284ms
-     ✓ rejects missing, invalid and cross-origin credentials before accepting a socket  312ms
-     ✓ deduplicates socket commands and enforces host-only reveal actions  406ms
-     ✓ reassigns the historical Out of Context 1.6.0 reveal controller and revokes the former controller  400ms
-     ✓ enforces the historical Wordectomy 1.0.2 selected reveal controller over the authenticated command path  320ms
-     ✓ enforces the historical Word Drift 1.0.1 selected reveal controller over the authenticated command path  375ms
-     ✓ enforces the historical Rank & Regret 1.0.1 selected reveal controller over the authenticated command path 272ms
-     ✓ enforces Wordectomy 1.0.2 selected-controller authority for show-all over authenticated sockets 198ms
-     ✓ enforces Word Drift 1.0.1 selected-controller authority for show-all over authenticated sockets 247ms
-     ✓ enforces Rank & Regret 1.0.1 selected-controller authority for reveal-item over authenticated sockets 261ms
-     ✓ enforces the historical Sinking Ship 1.0.0 selected reveal controller over the authenticated command path 253ms
-     ✓ enforces the historical Wish U Didn't 1.0.0 selected reveal controller over the authenticated command path 223ms
-     ✓ revalidates membership on existing sockets and gives reconnects a fresh authenticated session 195ms
-     ✓ shares durable host-selected game settings with every room member 203ms
-     ✓ replays host lobby-settings commands atomically and rejects concurrent command-ID reuse 199ms
-     ✓ rejects an expired lobby-settings retry after a newer settings revision 181ms
-     ✓ replays shuffle-seating after later room revisions and binds the command ID to its expected revision 234ms
-     ✓ rolls back lobby settings and seating changes when their command receipt cannot be inserted  337ms
-     ✓ bounds room command receipts and expires them only after the retry window 217ms
-     ✓ derives the actor from the socket attachment and broadcasts only player-projected state 272ms
-     ✓ rejects game actions when a valid socket credential is paired with another player ID 151ms
-     ✓ allows only the host to shuffle seats in the lobby and locks shuffling once a game starts 156ms
-     ✓ keeps start-excluded players in transparent circle geometry but out of every game's participant roster 166ms
-     ✓ rejects Sinking Ship lobby return from a non-host over the authenticated command path 195ms
-     ✓ rejects a second Wish U Didn't submission after the authenticated actor's task is resolved 187ms
-     ✓ enforces host-only theme selection for a historical Rank & Regret 1.0.0 pinned session 140ms
-     ✓ keeps historical Rank & Regret 1.0.0 reveal progression host-only 254ms
-     ✓ rejects Rank & Regret theme changes from a non-host over the authenticated command path 159ms
-     ✓ rejects Word Drift category selection from a non-host over the authenticated command path 164ms
-     ✓ enforces the selected Plot Twist 1.2.0 reveal controller over the authenticated command path 157ms
+ ✓ test/timer-dispatcher.integration.ts (6 tests) 865ms
+ ❯ test/out-of-context.integration.ts (8 tests | 1 failed) 1502ms
+     ✓ starts from the authoritative roster, enforces host reveal, and completes to lobby 243ms
+     × accepts concurrent 1.10.0 submissions from one phase snapshot and rejects a stale phase retry 160ms
+     ✓ rejects stale and early submission timer deliveries 220ms
+     ✓ runs 1.1.0 phrase then question through the real Workers session runtime 224ms
+     ✓ times out a 1.1.0 phase as blanks and schedules only the next phase 170ms
+     ✓ applies Out of Context 1.4.0 direction, reveal, and disconnected-player completion through SQLite 183ms
+     ✓ does not skip a reconnecting participant before their active phase closes 137ms
+     ✓ persists the shared 30-second recovery timer and protects a player who reconnects before expiry 156ms
+stdout | test/out-of-context-maximum-content.integration.ts > Out of Context 1.10.0 maximum-content Durable Object integration > measures a deadline-expired maximum-content Out of Context path through final return
+[gate-c] Out of Context deadline-expiry completion-tail benchmark {
+  acceptedMaximumLengthPhrases: 11,
+  deadlineSynthesizedPhraseCount: 1,
+  maximumLengthQuestions: 12,
+  usageBeforeReturn: 105695,
+  finalReturnNetPayloadDeltaBytes: 198,
+  usageAfterReturn: 105893,
+  protectedReserveBytes: 1048576
+}
+
+ ✓ test/out-of-context-maximum-content.integration.ts (2 tests) 874ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  489ms
+     ✓ measures a deadline-expired maximum-content Out of Context path through final return  379ms
+ ❯ test/room-websocket.integration.ts (68 tests | 1 failed) 11976ms
+     ✓ does not expose coordinator internal routes through either public Worker path 61ms
+     ✓ enforces private coordinator body limits and exact operation schemas before mutation 122ms
+     ✓ forwards the public API upgrade through the real Durable Object namespace 165ms
+     ✓ rejects WebSocket upgrades that bypass the API validation boundary 103ms
+     ✓ authenticates the room cookie and stores only a digest in the hibernation attachment 113ms
+     ✓ negotiates acknowledged delivery, coalesces snapshots, and grants one request credit after ack 219ms
+     ✓ bundles the authoritative snapshot with a lobby command result for the initiating acknowledged socket 138ms
+     ✓ rejects an acknowledged outbound frame above the one-megabyte ceiling 176ms
+     ✓ closes an acknowledged socket when a reliable response overlaps its outstanding frame 112ms
+     ✓ expires only sockets whose persisted acknowledgement deadlines are due 150ms
+     ✓ keeps a healthy acknowledged peer receiving snapshots while another peer is stalled 158ms
+     ✓ replays an interrupted acknowledged action by command ID without committing it twice 261ms
+     ✓ keeps full-snapshot compatibility when a legacy WebSocket client is connected beside an acknowledged client 139ms
+     ✓ enforces the 8,192-byte inbound WebSocket frame limit using UTF-8 byte length 127ms
+     ✓ bounds canonical game-action receipt JSON for a maximum-size valid WebSocket action frame 151ms
+     ✓ rejects obviously oversized WebSocket strings before UTF-8 expansion 124ms
+     ✓ rejects binary WebSocket frames with the text-only close code 121ms
+     ✓ fails closed on malformed JSON and invalid WebSocket protocol envelopes without mutating room state 144ms
+     ✓ rejects game-action frames that omit either session incarnation or player sequence 127ms
+     ✓ projects active WebSocket presence for each room member 115ms
+     ✓ measures outbound snapshot fan-out for 1, 2, 4 and 8 sockets owned by one player 253ms
+     ✓ rejects missing, invalid and cross-origin credentials before accepting a socket 136ms
+     ✓ deduplicates socket commands and enforces host-only reveal actions  322ms
+     ✓ reassigns the historical Out of Context 1.6.0 reveal controller and revokes the former controller 131ms
+     ✓ enforces the historical Wordectomy 1.0.2 selected reveal controller over the authenticated command path 167ms
+     ✓ enforces the historical Word Drift 1.0.1 selected reveal controller over the authenticated command path 241ms
+     ✓ enforces the historical Rank & Regret 1.0.1 selected reveal controller over the authenticated command path 161ms
+     ✓ enforces Wordectomy 1.0.2 selected-controller authority for show-all over authenticated sockets 144ms
+     ✓ enforces Word Drift 1.0.1 selected-controller authority for show-all over authenticated sockets 258ms
+     ✓ enforces Rank & Regret 1.0.1 selected-controller authority for reveal-item over authenticated sockets  358ms
+     ✓ enforces the historical Sinking Ship 1.0.0 selected reveal controller over the authenticated command path  404ms
+     ✓ enforces the historical Wish U Didn't 1.0.0 selected reveal controller over the authenticated command path 183ms
+     ✓ revalidates membership on existing sockets and gives reconnects a fresh authenticated session 169ms
+     ✓ shares durable host-selected game settings with every room member 151ms
+     ✓ replays host lobby-settings commands atomically and rejects concurrent command-ID reuse 198ms
+     ✓ rejects an expired lobby-settings retry after a newer settings revision 118ms
+     ✓ replays shuffle-seating after later room revisions and binds the command ID to its expected revision 141ms
+     ✓ rolls back lobby settings and seating changes when their command receipt cannot be inserted 125ms
+     ✓ bounds room command receipts and expires them only after the retry window 110ms
+     ✓ derives the actor from the socket attachment and broadcasts only player-projected state 153ms
+     ✓ rejects game actions when a valid socket credential is paired with another player ID 143ms
+     ✓ allows only the host to shuffle seats in the lobby and locks shuffling once a game starts 165ms
+     ✓ keeps start-excluded players in transparent circle geometry but out of every game's participant roster 187ms
+     ✓ rejects Sinking Ship lobby return from a non-host over the authenticated command path 126ms
+     ✓ rejects a second Wish U Didn't submission after the authenticated actor's task is resolved 171ms
+     ✓ enforces host-only theme selection for a historical Rank & Regret 1.0.0 pinned session 124ms
+     ✓ keeps historical Rank & Regret 1.0.0 reveal progression host-only 127ms
+     ✓ rejects Rank & Regret theme changes from a non-host over the authenticated command path 155ms
+     ✓ rejects Word Drift category selection from a non-host over the authenticated command path 137ms
+     ✓ enforces the selected Plot Twist 1.2.0 reveal controller over the authenticated command path 239ms
      ✓ enforces Plot Twist 1.4.0 selected-controller authority for the separate show-results action over authenticated sockets 144ms
-     ✓ rejects Plot Twist reveal advancement from a non-host over the authenticated command path 164ms
-     ✓ rejects Wordectomy actions from an active room member excluded from the pinned game roster 183ms
-     ✓ rejects You Are Me cycle controls from a non-host over the authenticated command path 261ms
-     ✓ serves bounded recipient-projected You Are Me chat history without storing the original sender in message events  463ms
-     ✓ enforces the You Are Me per-player message burst and exact refill boundary 205ms
-     ✓ accepts six same-snapshot You Are Me 1.0.2 messages within one phase and preserves idempotency 273ms
-     ✓ rejects You Are Me messages when their phase token is stale or their phase deadline has passed 244ms
-     ✓ preserves an active room and game when the last connected socket disconnects, allowing recovery 244ms
-     × preserves staggered disconnect deadlines when another player repeatedly refreshes 351ms
-     ✓ purges a room when its final-disconnection recovery window expires 271ms
-     ✓ purges an active game when the last player explicitly leaves 164ms
-     × expires one disconnected member without closing a room that still has an eligible connected player 205ms
-     ✓ rotates invitation capability through the coordinator and rejects the old digest 236ms
-     ✓ denies game-history and history-usage reads to active room members excluded from the pinned session roster  475ms
-     ✓ rejects history-page and history-usage reads when a socket attachment pairs one player's credential with another player ID 228ms
-     ✓ denies history and usage reads over an existing socket after its room membership is revoked 286ms
-     ✓ does not resolve a game-history session ID that exists only in a different room  406ms
- ✓ test/room-membership.integration.ts (6 tests) 1747ms
-     ✓ generates 256-bit base64url credentials and persists only their SHA-256 digest  449ms
-     ✓ isolates credentials by Durable Object room  410ms
+     ✓ rejects Plot Twist reveal advancement from a non-host over the authenticated command path 188ms
+     ✓ rejects Wordectomy actions from an active room member excluded from the pinned game roster 161ms
+     ✓ rejects You Are Me cycle controls from a non-host over the authenticated command path 250ms
+     ✓ serves bounded recipient-projected You Are Me chat history without storing the original sender in message events  425ms
+     ✓ enforces the You Are Me per-player message burst and exact refill boundary 156ms
+     ✓ accepts six same-snapshot You Are Me 1.0.2 messages within one phase and preserves idempotency 282ms
+     ✓ rejects You Are Me messages when their phase token is stale or their phase deadline has passed 185ms
+     ✓ preserves an active room and game when the last connected socket disconnects, allowing recovery  304ms
+     ✓ preserves staggered disconnect deadlines when another player repeatedly refreshes 208ms
+     ✓ purges a room when its final-disconnection recovery window expires 155ms
+     ✓ purges an active game when the last player explicitly leaves 153ms
+     × expires one disconnected member without closing a room that still has an eligible connected player 166ms
+     ✓ rotates invitation capability through the coordinator and rejects the old digest 155ms
+     ✓ denies game-history and history-usage reads to active room members excluded from the pinned session roster 161ms
+     ✓ rejects history-page and history-usage reads when a socket attachment pairs one player's credential with another player ID 162ms
+     ✓ denies history and usage reads over an existing socket after its room membership is revoked 153ms
+     ✓ does not resolve a game-history session ID that exists only in a different room 203ms
 stdout | test/room-store.integration.ts > RoomStore anonymous membership Durable Object SQLite integration > measures room-member snapshot materialization with 10,000 retained historical members
 [gate-b] room member list benchmark {
   retainedHistoricalMembers: 10000,
@@ -1419,94 +1410,74 @@ stdout | test/room-store.integration.ts > RoomStore anonymous membership Durable
     'SCAN p USING INDEX sqlite_autoindex_room_players_2',
     'SEARCH presence USING INDEX sqlite_autoindex_room_member_presence_1 (player_id=?) LEFT-JOIN'
   ],
-  medianListRoomMembersMs: 141,
+  medianListRoomMembersMs: 118,
   samplesAfterWarmup: 10
 }
 
- ✓ test/room-admission.integration.ts (4 tests) 757ms
- ✓ test/game-session-replay.integration.ts (5 tests) 880ms
-     ✓ fails closed when a persisted game event fails the pinned event schema  303ms
- ✓ test/room-store.integration.ts (100 tests) 25567ms
-     ✓ rejects a database schema newer than the running code supports  537ms
-     ✓ migrates existing room members to a default avatar without losing membership data  338ms
-     ✓ migrates event actor attribution and preserves it independently of receipts  301ms
-     ✓ bounds retained presence history, reports the truncation watermark, and keeps the latest snapshot authoritative  392ms
-     ✓ measures storage fan-out for the source-derived 14-effect decision bound  484ms
-     ✓ bounds per-player receipts while message events grow without transcript-sized snapshots  465ms
-     ✓ rolls back when the session decision-ordinal compare-and-set updates no row  396ms
-     ✓ rolls back event, timer, revision, and receipt writes when a later SQL write fails  333ms
-     ✓ rolls back timer removal and event writes together when timer processing fails  432ms
-     ✓ persists retry attempts and enforces the retry deadline during timer commit  385ms
-     ✓ measures the full 12-player You Are Me timer cycle and final-return reserve  358ms
-     ✓ measures You Are Me production action-path receipts and rejected-command churn  431ms
-     ✓ creates host membership and invitation digests atomically  405ms
-     ✓ measures room-member snapshot materialization with 10,000 retained historical members  2067ms
-     ✓ migrates a schema-v19 room by recreating the presence-history retention table  464ms
-     ✓ rejects membership events when room revision or event sequence exhausts the safe integer range  351ms
-     ✓ purges shared persistence records for every currently selectable server game release  1005ms
-     ✓ caps completed-session return tombstones at 256 across repeated session incarnations  1234ms
- ✓ src/server-game-registry.test.ts (12 tests) 510ms
-     ✓ round-trips initialized nested state and validates public/player views for every registered release  364ms
- ✓ test/word-drift-session.integration.ts (2 tests) 707ms
-     ✓ persists category, originals and concurrent hint/guess rounds through reveal and completion  405ms
- ✓ test/sinking-ship.integration.ts (1 test) 662ms
-     ✓ runs submissions, timer transitions, blind placement, reveal and completed results through the persisted session  653ms
- ✓ test/wish-u-didnt-session.integration.ts (2 tests) 815ms
-     ✓ persists simultaneous wishes and consequence rotations through selection, reveal and Back to games  604ms
- ✓ test/wordectomy-session.integration.ts (2 tests) 589ms
-     ✓ persists simultaneous originals, dispatches the transition timer and restores the first edit round  335ms
+ ✓ test/room-alarm.integration.ts (6 tests) 641ms
+ ✓ test/wish-u-didnt-session.integration.ts (2 tests) 438ms
+ ✓ test/room-admission.integration.ts (4 tests) 592ms
+ ✓ test/game-session-replay.integration.ts (5 tests) 604ms
+ ✓ test/alarm-transaction.integration.ts (4 tests) 456ms
+ ✓ test/room-store.integration.ts (100 tests) 17270ms
+     ✓ bounds per-player receipts while message events grow without transcript-sized snapshots  440ms
+       ✓ derives the game actor from the credential and rejects a forged actorId field  320ms
+     ✓ measures room-member snapshot materialization with 10,000 retained historical members  1523ms
+     ✓ purges shared persistence records for every currently selectable server game release  688ms
+     ✓ caps completed-session return tombstones at 256 across repeated session incarnations  908ms
+ ✓ src/server-game-registry.test.ts (12 tests) 355ms
+ ✓ test/sinking-ship.integration.ts (1 test) 399ms
+     ✓ runs submissions, timer transitions, blind placement, reveal and completed results through the persisted session  395ms
+ ✓ test/word-drift-session.integration.ts (2 tests) 425ms
+     ✓ persists category, originals and concurrent hint/guess rounds through reveal and completion  311ms
 stdout | test/b3-g-timer-contention.integration.ts > B3-G real game timer/action contention > commits maximum Wish U Didn't timer effects and drains a 12-deadline action race
-B3-G local result {"effectFanOut":15,"initialDueTaskBacklog":12,"examinedDueTasks":12,"completedDueTasks":12,"staleDueTasks":0,"staleTimerOutcomes":0,"retries":0,"dispatchDurationMs":104,"racingActionStatus":"rejected","racingActionDurationMs":25,"remainingDueTasks":0}
+B3-G local result {"effectFanOut":15,"initialDueTaskBacklog":12,"examinedDueTasks":12,"completedDueTasks":12,"staleDueTasks":0,"staleTimerOutcomes":0,"retries":0,"dispatchDurationMs":67,"racingActionStatus":"rejected","racingActionDurationMs":16,"remainingDueTasks":0}
 
- ✓ test/b3-g-timer-contention.integration.ts (1 test) 586ms
-     ✓ commits maximum Wish U Didn't timer effects and drains a 12-deadline action race  574ms
- ✓ src/room-store.test.ts (11 tests) 37ms
- ✓ test/websocket-delivery-state.integration.ts (9 tests) 72ms
- ✓ test/room-scheduler.integration.ts (5 tests) 418ms
- ✓ test/room-creation.integration.ts (5 tests) 472ms
- ✓ test/game-session-presence-handlers.integration.ts (7 tests) 63ms
- ✓ test/alarm-transaction.integration.ts (4 tests) 927ms
-     ✓ rolls back a setAlarm together with SQL when the transaction fails  324ms
+ ✓ test/websocket-delivery-state.integration.ts (9 tests) 29ms
+ ✓ test/b3-g-timer-contention.integration.ts (1 test) 370ms
+     ✓ commits maximum Wish U Didn't timer effects and drains a 12-deadline action race  365ms
+ ✓ test/wordectomy-session.integration.ts (2 tests) 298ms
+ ✓ src/room-store.test.ts (11 tests) 26ms
+ ✓ test/game-session-presence-handlers.integration.ts (7 tests) 18ms
+ ✓ test/room-creation.integration.ts (5 tests) 198ms
+ ✓ test/room-scheduler.integration.ts (5 tests) 160ms
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  test/room-websocket.integration.ts > room WebSocket transport > preserves staggered disconnect deadlines when another player repeatedly refreshes
-AssertionError: expected undefined to be 1800000310020 // Object.is equality
-
-- Expected:
-1800000310020
-
-+ Received:
-undefined
-
- ❯ test/room-websocket.integration.ts:4023:70
-    4021|         expect((await coordinator.fetch(socketRequest(roomId, HOST_CREDENTIAL))).status).toBe(101);
-    4022|         expect(store.getTask("room-empty-expiry")).toBeNull();
-    4023|         expect(store.getTask("disconnect:player_guest_0001")?.dueAt).toBe(guestOneDeadline);
-       |                                                                      ^
-    4024|         expect(store.getTask("disconnect:player_guest_0002")?.dueAt).toBe(guestTwoDeadline);
-    4025|         expect(store.getRoomMemberByCredentialDigest(await digestRoomSessionCredential(guestOne))?.disconnectExpiresAt)
- ❯ withMockedNow test/room-websocket.integration.ts:100:14
- ❯ test/room-websocket.integration.ts:4020:7
- ❯ test/room-websocket.integration.ts:92:5
+ FAIL  test/out-of-context.integration.ts > Out of Context Workers runtime integration > accepts concurrent 1.10.0 submissions from one phase snapshot and rejects a stale phase retry
+TypeError: expectedGameState must contain a valid cycleNumber and phaseIndex
+ ❯ validateInput src/game-session-command-runtime.ts:388:11
+    386|        !Number.isSafeInteger(input.expectedGameState.cycleNumber) || input.expectedGameState.cycleNumber < 1 ||
+    387|        !Number.isSafeInteger(input.expectedGameState.phaseIndex) || input.expectedGameState.phaseIndex < 0)) {
+    388|     throw new TypeError("expectedGameState must contain a valid cycleNumber and phaseIndex");
+       |           ^
+    389|   }
+    390|   if (!Number.isSafeInteger(input.now) || input.now < 0) {
+ ❯ processGameSessionAction src/game-session-command-runtime.ts:91:3
+ ❯ processGameSessionActionAndReconcile src/game-session-orchestration.ts:203:20
+ ❯ test/out-of-context.integration.ts:166:9
+ ❯ test/out-of-context.integration.ts:165:23
  ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
  ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:19
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
 
  FAIL  test/room-websocket.integration.ts > room WebSocket transport > expires one disconnected member without closing a room that still has an eligible connected player
-AssertionError: expected 'closed' to be 'active' // Object.is equality
+AssertionError: expected 410 to be 401 // Object.is equality
 
-Expected: "active"
-Received: "closed"
+- Expected
++ Received
 
- ❯ test/room-websocket.integration.ts:4179:39
-    4177|       });
-    4178|
-    4179|       expect(store.getRoom()?.status).toBe("active");
-       |                                       ^
-    4180|       expect(store.getRoomInvitationDigest()).toBe("a".repeat(64));
-    4181|       expect(store.listRoomMembers().find(member => member.playerId === "player_guest_0001"))
+- 401
++ 410
+
+ ❯ test/room-websocket.integration.ts:4206:33
+    4204|         .toMatchObject({ status: "removed" });
+    4205|       const staleGuest = await coordinator.fetch(socketRequest(roomId, guestCredential));
+    4206|       expect(staleGuest.status).toBe(401);
+       |                                 ^
+    4207|       const hostReconnect = await coordinator.fetch(socketRequest(roomId, HOST_CREDENTIAL));
+    4208|       expect(hostReconnect.status).toBe(101);
  ❯ test/room-websocket.integration.ts:92:5
  ❯ maybeHandleRunRequest ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
  ❯ DurableObject.Wrapper.fetch ../../node_modules/.pnpm/@cloudflare+vitest-plugin@1.9.2_@types+node@22.20.7_vitest@4.1.12_@types+node@22.20.7_vite@6.4.6_@types+node@22.20.7__/node_modules/@cloudflare/vitest-plugin/src/worker/entrypoints.ts:495:19
@@ -1514,10 +1485,10 @@ Received: "closed"
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
 
 
- Test Files  1 failed | 31 passed (32)
-      Tests  2 failed | 332 passed (334)
-   Start at  13:34:44
-   Duration  46.78s (transform 32.38s, setup 0ms, import 186.12s, tests 131.71s, environment 11ms)
+ Test Files  2 failed | 30 passed (32)
+      Tests  2 failed | 340 passed (342)
+   Start at  14:37:01
+   Duration  33.45s (transform 23.86s, setup 0ms, import 138.42s, tests 86.76s, environment 11ms)
 
  ELIFECYCLE  Command failed with exit code 1.
 
@@ -1526,33 +1497,45 @@ Received: "closed"
 
 Scope: 14 of 15 workspace projects
 apps/api typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 8s
+└─ Done in 4s
 packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 8.1s
+└─ Done in 3.8s
 packages/game-sdk typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 7.8s
+└─ Done in 3.8s
 packages/platform typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 6.1s
-packages/games/plot-twist typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 7.2s
+└─ Done in 2.9s
 packages/games/out-of-context typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 8.6s
-packages/games/sinking-ship typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 7.6s
+└─ Done in 6.4s
+packages/games/plot-twist typecheck$ tsc -p tsconfig.json --noEmit
+└─ Done in 5.6s
 packages/games/rank-and-regret typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 7.8s
+└─ Done in 6s
+packages/games/sinking-ship typecheck$ tsc -p tsconfig.json --noEmit
+└─ Done in 5.8s
 packages/games/wish-u-didnt typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 6.9s
+└─ Done in 5.2s
 packages/games/word-drift typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 6.5s
+└─ Done in 5.1s
 packages/games/wordectomy typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 6.3s
+└─ Done in 4.7s
 packages/games/you-are-me typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 5.4s
+└─ Done in 4s
 apps/realtime typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 11.6s
+│ src/game-session-command-runtime.ts(386,54): error TS2339: Property 'cycleNumber' does not exist on type '{ readonly cycleNumber: number; readonly phas…
+│   Property 'cycleNumber' does not exist on type '{ readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
+│ src/game-session-command-runtime.ts(386,94): error TS2339: Property 'cycleNumber' does not exist on type '{ readonly cycleNumber: number; readonly phas…
+│   Property 'cycleNumber' does not exist on type '{ readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
+│ src/game-session-command-runtime.ts(387,54): error TS2339: Property 'phaseIndex' does not exist on type '{ readonly cycleNumber: number; readonly phase…
+│   Property 'phaseIndex' does not exist on type '{ readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
+│ src/game-session-command-runtime.ts(387,93): error TS2339: Property 'phaseIndex' does not exist on type '{ readonly cycleNumber: number; readonly phase…
+│   Property 'phaseIndex' does not exist on type '{ readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
+└─ Failed in 10s at /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime
 apps/web typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 22.2s
+└─ Running...
+/home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @rofl/realtime@0.1.0 typecheck: `tsc -p tsconfig.json --noEmit`
+Exit status 2
+ ELIFECYCLE  Command failed with exit code 2.
 
 > @rofl/realtime@0.1.0 typecheck:integration /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime
 > pnpm run generate:types && tsc -p test/tsconfig.json --noEmit
@@ -1599,180 +1582,31 @@ You should now uninstall @cloudflare/workers-types and remove it from your tscon
 https://developers.cloudflare.com/workers/languages/typescript/#generate-types
 📣 Remember to rerun 'wrangler types' after you change your wrangler.jsonc file.
 
+src/game-session-command-runtime.ts:386:54 - error TS2339: Property 'cycleNumber' does not exist on type '{ readonly cycleNumber: number; readonly phaseIndex: number; } | { readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
+  Property 'cycleNumber' does not exist on type '{ readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
 
-Running 34 tests using 1 worker
+386        !Number.isSafeInteger(input.expectedGameState.cycleNumber) || input.expectedGameState.cycleNumber < 1 ||
+                                                         ~~~~~~~~~~~
 
-  ✓   1 [chromium] › e2e/extended-acceptance.spec.ts:126:3 › Extended room and gameplay acceptance › room capacity stops admission at twelve players (49.7s)
-  ✓   2 …extended-acceptance.spec.ts:161:3 › Extended room and gameplay acceptance › an invalid invitation secret is rejected with a safe explanation (3.5s)
-  ✓   3 …xtended-acceptance.spec.ts:179:3 › Extended room and gameplay acceptance › reloading during a game restores the same player and conversation (8.2s)
-  ✓   4 …eptance.spec.ts:199:3 › Extended room and gameplay acceptance › host departure promotes one remaining guest and transfers host-only controls (5.9s)
-  ✘   5 …acceptance.spec.ts:221:3 › Extended room and gameplay acceptance › simultaneous Out of Context answers advance the shared room exactly once (22.0s)
-  ✓   6 …ceptance.spec.ts:237:3 › Extended room and gameplay acceptance › a completed Out of Context submission cannot be submitted again from the UI (6.4s)
-  ✓   7 …romium] › e2e/extended-acceptance.spec.ts:253:3 › Extended room and gameplay acceptance › You Are Me conversation memories can be downloaded (8.9s)
-  ✓   8 …nded-acceptance.spec.ts:270:3 › Extended room and gameplay acceptance › maximum-length display names and conversation messages remain usable (7.0s)
-  ✓   9 …xtended-acceptance.spec.ts:290:3 › Extended room and gameplay acceptance › reduced-motion preference disables decorative homepage animation (685ms)
-  ✓  10 …e2e/extended-acceptance.spec.ts:301:3 › Extended room and gameplay acceptance › the room reconnects after a transient WebSocket interruption (4.2s)
-  ✓  11 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 320 CSS pixels (1.1s)
-  ✓  12 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 375 CSS pixels (1.1s)
-  ✓  13 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 390 CSS pixels (1.2s)
-  ✓  14 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 768 CSS pixels (1.5s)
-  ✓  15 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 1024 CSS pixels (1.4s)
-  ✓  16 [chromium] › e2e/extended-acceptance.spec.ts:339:3 › room controls fit the viewport at 1440 CSS pixels (1.9s)
-  ✓  17 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Out of Context starts and accepts its first valid player action (6.8s)
-  ✓  18 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Plot Twist starts and accepts its first valid player action (7.1s)
-  ✓  19 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Wordectomy starts and accepts its first valid player action (6.6s)
-  ✓  20 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Word Drift starts and accepts its first valid player action (6.5s)
-  ✓  21 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › You Are Me starts and accepts its first valid player action (6.3s)
-  ✓  22 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Rank & Regret starts and accepts its first valid player action (6.8s)
-  ✓  23 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Wish U Didn't starts and accepts its first valid player action (7.7s)
-  ✓  24 [chromium] › e2e/extended-acceptance.spec.ts:374:3 › Sinking Ship starts and accepts its first valid player action (7.6s)
-  ✓  25 [chromium] › e2e/room-lifecycle.spec.ts:48:1 › homepage loads without an uncaught browser exception (802ms)
-  ✓  26 …omium] › e2e/room-lifecycle.spec.ts:58:1 › host game selection and Back navigation stay responsive while settings acknowledgement is delayed (3.6s)
-  ✓  27 [chromium] › e2e/room-lifecycle.spec.ts:107:1 › host and guests share a real room, guests cannot control it, and a game starts (4.3s)
-  ✓  28 [chromium] › e2e/room-lifecycle.spec.ts:148:1 › terminal room closure clears the stored invitation bearer and URL fragment (354ms)
-  ✓  29 [chromium] › e2e/room-lifecycle.spec.ts:166:1 › closed WebSocket snapshot clears the invitation bearer from session storage (2.8s)
-  ✓  30 [chromium] › e2e/room-lifecycle.spec.ts:196:1 › terminal invalid-invitation admission clears the stored bearer (1.0s)
-  ✓  31 [chromium] › e2e/room-lifecycle.spec.ts:217:1 › retryable room-full admission preserves the invitation bearer (1.3s)
-  ✓  32 [chromium] › e2e/room-lifecycle.spec.ts:239:1 › rejoin-expired response preserves the invitation bearer for recovery (1.1s)
-  ✓  33 [chromium] › e2e/room-lifecycle.spec.ts:258:1 › unknown API paths remain JSON 404s instead of falling through to the SPA (211ms)
-  ✓  34 [chromium] › e2e/room-lifecycle.spec.ts:265:1 › room closes after the last player leaves and the old invitation cannot be reused (4.0s)
+src/game-session-command-runtime.ts:386:94 - error TS2339: Property 'cycleNumber' does not exist on type '{ readonly cycleNumber: number; readonly phaseIndex: number; } | { readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
+  Property 'cycleNumber' does not exist on type '{ readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
+
+386        !Number.isSafeInteger(input.expectedGameState.cycleNumber) || input.expectedGameState.cycleNumber < 1 ||
+                                                                                                 ~~~~~~~~~~~
+
+src/game-session-command-runtime.ts:387:54 - error TS2339: Property 'phaseIndex' does not exist on type '{ readonly cycleNumber: number; readonly phaseIndex: number; } | { readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
+  Property 'phaseIndex' does not exist on type '{ readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
+
+387        !Number.isSafeInteger(input.expectedGameState.phaseIndex) || input.expectedGameState.phaseIndex < 0)) {
+                                                         ~~~~~~~~~~
+
+src/game-session-command-runtime.ts:387:93 - error TS2339: Property 'phaseIndex' does not exist on type '{ readonly cycleNumber: number; readonly phaseIndex: number; } | { readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
+  Property 'phaseIndex' does not exist on type '{ readonly roundNumber: number; readonly phase: "phrase-submission" | "question-submission"; }'.
+
+387        !Number.isSafeInteger(input.expectedGameState.phaseIndex) || input.expectedGameState.phaseIndex < 0)) {
+                                                                                                ~~~~~~~~~~
 
 
-  1) [chromium] › e2e/extended-acceptance.spec.ts:221:3 › Extended room and gameplay acceptance › simultaneous Out of Context answers advance the shared room exactly once
+Found 4 errors in the same file, starting at: src/game-session-command-runtime.ts:386
 
-    Error: expect(locator).toBeVisible() failed
-
-    Locator: getByRole('heading', { name: 'Round 2 — Question submission' })
-    Expected: visible
-    Timeout: 15000ms
-    Error: element(s) not found
-
-    Call log:
-      - Expect "toBeVisible" getByRole('heading', { name: 'Round 2 — Question submission' }) with timeout 15000ms
-      - waiting for getByRole('heading', { name: 'Round 2 — Question submission' })
-
-
-      228 |       await Promise.all(group.pages.map(player => player.getByRole("button", { name: "Submit", exact: true }).click()));
-      229 |       for (const player of group.pages) {
-    > 230 |         await expect(player.getByRole("heading", { name: "Round 2 — Question submission" })).toBeVisible();
-          |                                                                                              ^
-      231 |       }
-      232 |     } finally {
-      233 |       await cleanupGroup(group);
-        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:230:94
-
-    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
-    test-results/extended-acceptance-Extend-72239-he-shared-room-exactly-once-chromium/test-failed-1.png
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
-    test-results/extended-acceptance-Extend-72239-he-shared-room-exactly-once-chromium/test-failed-2.png
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
-    test-results/extended-acceptance-Extend-72239-he-shared-room-exactly-once-chromium/test-failed-3.png
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-    Error Context: test-results/extended-acceptance-Extend-72239-he-shared-room-exactly-once-chromium/error-context.md
-
-  1 failed
-    [chromium] › e2e/extended-acceptance.spec.ts:221:3 › Extended room and gameplay acceptance › simultaneous Out of Context answers advance the shared room exactly once
-  33 passed (4.0m)
-
-To open last HTML report run:
-
-  pnpm exec playwright show-report
-
-
-> rofl-club@0.1.0 build /home/sidb/developer/ROFL-club/ROFL-Club
-> pnpm --filter @rofl/web build && pnpm -r --if-present --filter '!@rofl/web' build
-
-
-> @rofl/web@0.1.0 build /home/sidb/developer/ROFL-club/ROFL-Club/apps/web
-> tsc -p tsconfig.json && vite build
-
-vite v6.4.6 building for production...
-✓ 105 modules transformed.
-dist/index.html                                           0.60 kB │ gzip:  0.38 kB
-dist/assets/brand/avatars/catalog.json                    0.77 kB │ gzip:  0.38 kB
-dist/assets/shuffle-seats-D5caU-6m.svg                    5.64 kB │ gzip:  2.71 kB
-dist/assets/pdfmake.min-CTev1Itu.js                   1,402.21 kB
-dist/assets/word-drift-BO4xUb4A.css                       1.89 kB │ gzip:  0.68 kB
-dist/assets/plot-twist-BaE_QKbW.css                       3.16 kB │ gzip:  0.98 kB
-dist/assets/wordectomy-DI3zXFvM.css                       5.31 kB │ gzip:  1.29 kB
-dist/assets/sinking-ship-DTx2sK73.css                     8.92 kB │ gzip:  2.09 kB
-dist/assets/out-of-context-YNTPrHLM.css                   9.39 kB │ gzip:  2.31 kB
-dist/assets/wish-u-didnt-CIuyfgul.css                    10.25 kB │ gzip:  2.48 kB
-dist/assets/you-are-me-DPCGRdl-.css                      10.53 kB │ gzip:  2.67 kB
-dist/assets/rank-and-regret-C2l8ElGC.css                 11.31 kB │ gzip:  2.64 kB
-dist/assets/index-BkSyXVHb.css                           59.32 kB │ gzip: 12.35 kB
-dist/assets/useGameWindowAutoScroll-CLGFfIlG.js           0.67 kB │ gzip:  0.41 kB
-dist/assets/rank-and-regret-Di11IhjB.js                   0.82 kB │ gzip:  0.40 kB
-dist/assets/sinking-ship-Dj6O0wtJ.js                      0.85 kB │ gzip:  0.40 kB
-dist/assets/you-are-me-DfCiGmpj.js                        0.86 kB │ gzip:  0.44 kB
-dist/assets/TypewriterText-wOaJkjDR.js                    1.05 kB │ gzip:  0.61 kB
-dist/assets/adaptive-pagination-Bfg-sPzo.js               1.24 kB │ gzip:  0.67 kB
-dist/assets/wish-u-didnt-COtdsSbb.js                      1.58 kB │ gzip:  0.54 kB
-dist/assets/GameRecoveryStatus-Dy3z0x9l.js                2.04 kB │ gzip:  0.79 kB
-dist/assets/out-of-context-settings-v1_2-iO_4dQ_q.js      3.48 kB │ gzip:  1.10 kB
-dist/assets/export-image-DWbYKk13.js                      4.47 kB │ gzip:  2.05 kB
-dist/assets/word-drift-K-iaFUwL.js                        4.94 kB │ gzip:  2.11 kB
-dist/assets/plot-twist-Dz0g_3tc.js                        5.06 kB │ gzip:  2.11 kB
-dist/assets/you-are-me-export-D00eWSpT.js                 5.40 kB │ gzip:  2.52 kB
-dist/assets/wordectomy-CU504l7d.js                        5.76 kB │ gzip:  2.34 kB
-dist/assets/out-of-context-v1_3-C3GTNB84.js               8.59 kB │ gzip:  2.70 kB
-dist/assets/out-of-context-v1_2-BLv2cWOh.js               8.73 kB │ gzip:  2.71 kB
-dist/assets/out-of-context-v1_1-D2Q8BaAx.js               9.07 kB │ gzip:  2.79 kB
-dist/assets/out-of-context-v1-DOXRxH9r.js                 9.89 kB │ gzip:  2.92 kB
-dist/assets/out-of-context-v1_4-Cxbzxc-P.js              10.65 kB │ gzip:  3.40 kB
-dist/assets/out-of-context-v1_7-DNdN3-1T.js              11.13 kB │ gzip:  3.44 kB
-dist/assets/plot-twist-v1-eZakoh0S.js                    11.78 kB │ gzip:  3.84 kB
-dist/assets/you-are-me-v1_0_0-CBuq-HDU.js                12.70 kB │ gzip:  4.13 kB
-dist/assets/out-of-context-v1_6-1zZOIEEg.js              12.73 kB │ gzip:  3.89 kB
-dist/assets/you-are-me-v1_0_1-pDC7JokI.js                12.99 kB │ gzip:  4.23 kB
-dist/assets/out-of-context-v1_5-OFZjtny7.js              13.10 kB │ gzip:  4.13 kB
-dist/assets/plot-twist-v1_5-MAuFMXcH.js                  13.54 kB │ gzip:  4.15 kB
-dist/assets/plot-twist-v1_1-Dp80g80C.js                  15.07 kB │ gzip:  4.62 kB
-dist/assets/word-drift-v1_0_1-Byiw1kAb.js                15.11 kB │ gzip:  4.61 kB
-dist/assets/plot-twist-v1_2-Ds6G5wWk.js                  15.51 kB │ gzip:  4.73 kB
-dist/assets/plot-twist-v1_3-B8kH_1Xz.js                  15.53 kB │ gzip:  4.75 kB
-dist/assets/word-drift-v1_0_0-BYV8t3TF.js                15.81 kB │ gzip:  4.77 kB
-dist/assets/plot-twist-v1_4-BgYhBFDu.js                  16.04 kB │ gzip:  4.87 kB
-dist/assets/rank-and-regret-v1_0_0-BzyQG4Xt.js           16.13 kB │ gzip:  5.26 kB
-dist/assets/wordectomy-v1_0_3-BRni2OK9.js                16.45 kB │ gzip:  5.18 kB
-dist/assets/wish-u-didnt-v1_0_0-Dt2rINuh.js              18.00 kB │ gzip:  4.79 kB
-dist/assets/rank-and-regret-v1_0_1-BjjqYt7D.js           18.15 kB │ gzip:  5.62 kB
-dist/assets/wordectomy-v1-t-DZc0t1.js                    18.48 kB │ gzip:  5.70 kB
-dist/assets/rank-and-regret-v1_0_2-sA1HeNgw.js           18.69 kB │ gzip:  5.82 kB
-dist/assets/sinking-ship-v1_0_0-DQTRf-l-.js              22.02 kB │ gzip:  6.99 kB
-dist/assets/sinking-ship-v1_0_1-C2zDUjL8.js              22.12 kB │ gzip:  7.04 kB
-dist/assets/wish-u-didnt-v1_0_1-CpjuaFRN.js              23.33 kB │ gzip:  6.86 kB
-dist/assets/index-DAz2dy7e.js                           331.47 kB │ gzip: 95.49 kB
-✓ built in 4.80s
-Scope: 13 of 15 workspace projects
-apps/api build$ wrangler deploy --dry-run --outdir dist
-[2 lines collapsed]
-│ ▲ [WARNING] Multiple environments are defined in the Wrangler configuration file, but no target environment was specified for the deploy command.
-│   To avoid unintentional changes to the wrong environment, it is recommended to explicitly specify the target environment using the `-e|--env` flag or …
-│   If your intention is to use the top-level environment of your configuration simply pass an empty string to the flag to target such environment. For e…
-│ ✨ Read 125 files from the assets directory /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/dist
-│ Total Upload: 82.41 KiB / gzip: 19.67 KiB
-│ Your Worker has access to the following bindings:
-│ Binding                                                          Resource
-│ env.ROOMS (RoomCoordinator, defined in rofl-club-realtime)       Durable Object
-│ env.ASSETS                                                       Assets
-│ --dry-run: exiting now.
-└─ Done in 3.6s
-apps/realtime build$ wrangler deploy --dry-run --outdir dist
-│  ⛅️ wrangler 4.168.0 (update available 4.177.0)
-│ ───────────────────────────────────────────────
-│ ▲ [WARNING] Multiple environments are defined in the Wrangler configuration file, but no target environment was specified for the deploy command.
-│   To avoid unintentional changes to the wrong environment, it is recommended to explicitly specify the target environment using the `-e|--env` flag or …
-│   If your intention is to use the top-level environment of your configuration simply pass an empty string to the flag to target such environment. For e…
-│ Total Upload: 922.17 KiB / gzip: 144.51 KiB
-│ Your Worker has access to the following bindings:
-│ Binding                          Resource
-│ env.ROOMS (RoomCoordinator)      Durable Object
-│ --dry-run: exiting now.
-└─ Done in 3s
-(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$
+ ELIFECYCLE  Command failed with exit code 2.
