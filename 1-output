@@ -5,26 +5,137 @@ git pull --ff-only
  M pnpm-lock.yaml
 ?? apps/api/dist-testing/
 ?? apps/realtime/dist-testing/
-remote: Enumerating objects: 63, done.
-remote: Counting objects: 100% (63/63), done.
-remote: Compressing objects: 100% (49/49), done.
-remote: Total 49 (delta 39), reused 0 (delta 0), pack-reused 0 (from 0)
-Unpacking objects: 100% (49/49), 6.87 KiB | 31.00 KiB/s, done.
+remote: Enumerating objects: 60, done.
+remote: Counting objects: 100% (60/60), done.
+remote: Compressing objects: 100% (48/48), done.
+remote: Total 48 (delta 40), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (48/48), 8.32 KiB | 45.00 KiB/s, done.
 From github.com:SiddharthBhaumik/ROFL-Club
-   ae8130df..e18df430  production-readiness/browser-test-audit -> origin/production-readiness/browser-test-audit
-Updating ae8130df..e18df430
+   7a393e54..fbe4732e  production-readiness/browser-test-audit -> origin/production-readiness/browser-test-audit
+Updating 7a393e54..fbe4732e
 Fast-forward
- apps/realtime/src/index.ts                       | 11 +++++++++++
- apps/realtime/test/room-websocket.integration.ts | 33 +++++++++++++++++++++++++++++++++
- apps/web/e2e/extended-acceptance.spec.ts         | 60 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- apps/web/playwright.config.ts                    | 27 +++++++++++++++++++++++++++
- apps/web/src/app/App.tsx                         | 97 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--------
- 5 files changed, 220 insertions(+), 8 deletions(-)
+ apps/web/e2e/extended-acceptance.spec.ts                                       | 117 ++++++++++++++++++++++++++++++++++++++++++++--
+ apps/web/playwright.config.ts                                                  |  11 +++--
+ apps/web/src/app/App.tsx                                                       | 176 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------
+ docs/engineering/MOBILE-ROOM-STATE-AND-SUBMISSION-RELIABILITY-INVESTIGATION.md |  18 +++++++
+ 4 files changed, 281 insertions(+), 41 deletions(-)
+(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ pnpm --dir apps/web exec playwright install-deps
+Installing dependencies...
+Switching to root user to install dependencies...
+[sudo] password for sidb:
+Hit:1 https://apt.postgresql.org/pub/repos/apt noble-pgdg InRelease
+Hit:2 https://ftp.postgresql.org/pub/pgadmin/pgadmin4/apt/noble pgadmin4 InRelease
+Hit:3 https://pkg.cloudflare.com/cloudflared noble InRelease
+Hit:4 https://dl.k6.io/deb stable InRelease
+Hit:5 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:6 http://security.ubuntu.com/ubuntu noble-security InRelease
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Hit:8 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Get:9 https://packages.redis.io/deb noble InRelease [3825 B]
+Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1597 kB]
+Err:9 https://packages.redis.io/deb noble InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+Get:11 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1760 kB]
+Fetched 3487 kB in 5s (706 kB/s)
+Reading package lists... Done
+W: An error occurred during the signature verification. The repository is not updated and the previous index files will be used. GPG error: https://packages.redis.io/deb noble InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+W: Failed to fetch https://packages.redis.io/deb/dists/noble/InRelease  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+libasound2t64 is already the newest version (1.2.11-1ubuntu0.6).
+libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+libcairo2 is already the newest version (1.18.0-3build1).
+libcups2t64 is already the newest version (2.4.7-1.2ubuntu7.17).
+libdbus-1-3 is already the newest version (1.14.10-4ubuntu4.2).
+libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+libnspr4 is already the newest version (2:4.35-1.1build1).
+libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+libpango-1.0-0 is already the newest version (1.52.1+ds-1ubuntu0.24.04.1).
+libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+libxcb1 is already the newest version (1.15-1ubuntu2).
+libxcomposite1 is already the newest version (1:0.4.5-1build3).
+libxdamage1 is already the newest version (1:1.1.6-1build1).
+libxext6 is already the newest version (2:1.3.4-1build2).
+libxfixes3 is already the newest version (1:6.0.0-2build1).
+libxkbcommon0 is already the newest version (1.6.0-1build1).
+libxrandr2 is already the newest version (2:1.5.2-2build1).
+libavcodec60 is already the newest version (7:6.1.1-3ubuntu5).
+libcairo-gobject2 is already the newest version (1.18.0-3build1).
+libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+libgdk-pixbuf-2.0-0 is already the newest version (2.42.10+dfsg-3ubuntu3.4).
+libgtk-3-0t64 is already the newest version (3.24.41-4ubuntu1.3).
+libpangocairo-1.0-0 is already the newest version (1.52.1+ds-1ubuntu0.24.04.1).
+libx11-xcb1 is already the newest version (2:1.8.7-1ubuntu0.1).
+libxcb-shm0 is already the newest version (1.15-1ubuntu2).
+libxcursor1 is already the newest version (1:1.2.1-1build1).
+libxi6 is already the newest version (2:1.8.1-1ubuntu0.2).
+libxrender1 is already the newest version (1:0.9.10-1.1ubuntu0.1).
+gstreamer1.0-libav is already the newest version (1.24.1-1build1).
+gstreamer1.0-plugins-bad is already the newest version (1.24.2-1ubuntu4).
+gstreamer1.0-plugins-base is already the newest version (1.24.2-1ubuntu0.9).
+gstreamer1.0-plugins-good is already the newest version (1.24.2-1ubuntu1.11).
+libicu74 is already the newest version (74.2-1ubuntu3.3).
+libatomic1 is already the newest version (14.2.0-4ubuntu2~24.04.2).
+libenchant-2-2 is already the newest version (2.3.3-2build2).
+libepoxy0 is already the newest version (1.5.10-1build1).
+libevent-2.1-7t64 is already the newest version (2.1.12-stable-9ubuntu2.3).
+libflite1 is already the newest version (2.2-6build3).
+libgles2 is already the newest version (1.7.0-1build1).
+libgstreamer-gl1.0-0 is already the newest version (1.24.2-1ubuntu0.9).
+libgstreamer-plugins-bad1.0-0 is already the newest version (1.24.2-1ubuntu4).
+libgstreamer-plugins-base1.0-0 is already the newest version (1.24.2-1ubuntu0.9).
+libgstreamer1.0-0 is already the newest version (1.24.2-1ubuntu0.3).
+libgtk-4-1 is already the newest version (4.14.5+ds-0ubuntu0.10).
+libharfbuzz-icu0 is already the newest version (8.3.0-2ubuntu0.1).
+libharfbuzz0b is already the newest version (8.3.0-2ubuntu0.1).
+libhyphen0 is already the newest version (2.8.8-7build3).
+libjpeg-turbo8 is already the newest version (2.1.5-2ubuntu2).
+liblcms2-2 is already the newest version (2.14-2ubuntu0.1).
+libmanette-0.2-0 is already the newest version (0.2.7-1build2).
+libopus0 is already the newest version (1.4-1build1).
+libpng16-16t64 is already the newest version (1.6.43-5ubuntu0.7).
+libsecret-1-0 is already the newest version (0.21.4-1build3).
+libvpx9 is already the newest version (1.14.0-1ubuntu2.3).
+libwayland-client0 is already the newest version (1.22.0-2.1build1).
+libwayland-egl1 is already the newest version (1.22.0-2.1build1).
+libwayland-server0 is already the newest version (1.22.0-2.1build1).
+libwebp7 is already the newest version (1.3.2-0.4build3).
+libwebpdemux2 is already the newest version (1.3.2-0.4build3).
+libwoff1 is already the newest version (1.0.2-2build1).
+libxml2 is already the newest version (2.9.14+dfsg-1.3ubuntu3.10).
+libxslt1.1 is already the newest version (1.1.39-0exp1ubuntu0.24.04.3).
+libx264-164 is already the newest version (2:0.164.3108+git31e19f9-1).
+libavif16 is already the newest version (1.0.4-1ubuntu3).
+xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+fonts-unifont is already the newest version (1:15.1.01-1build1).
+xfonts-cyrillic is already the newest version (1:1.0.5+nmu1).
+xfonts-scalable is already the newest version (1:1.0.3-1.3).
+fonts-liberation is already the newest version (1:2.1.5-3).
+fonts-ipafont-gothic is already the newest version (00303-21ubuntu1).
+fonts-wqy-zenhei is already the newest version (0.9.45-8).
+fonts-tlwg-loma-otf is already the newest version (1:0.7.3-1).
+fonts-freefont-ttf is already the newest version (20211204+svn4273-2).
+0 upgraded, 0 newly installed, 0 to remove and 75 not upgraded.
+(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ pnpm --dir apps/web exec playwright install chromium firefox webkit
 (base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ pnpm test
+
 pnpm --filter @rofl/realtime test:integration
+
 pnpm typecheck
+
 pnpm --filter @rofl/realtime typecheck:integration
+
 pnpm build
+
+pnpm e2e
 
 > rofl-club@0.1.0 test /home/sidb/developer/ROFL-club/ROFL-Club
 > vitest run
@@ -53,88 +164,88 @@ stderr | apps/api/src/local-proxy-origin.test.ts > local development origin allo
   requestHostname: 'roflclub.example'
 }
 
- ✓ apps/api/src/local-proxy-origin.test.ts (3 tests) 211ms
- ✓ apps/api/src/index.test.ts (35 tests) 552ms
- ✓ packages/games/sinking-ship/server/v1_0_0.test.ts (22 tests) 566ms
-     ✓ maintains the arrangement invariants for every valid submission count from one to twelve  334ms
- ✓ apps/web/src/games/you-are-me-export.test.ts (4 tests) 393ms
-     ✓ builds a flat selectable-text document for the maximum 2,430-message history  302ms
- ✓ packages/games/word-drift/server/v1_0_1.test.ts (25 tests) 204ms
- ✓ packages/games/sinking-ship/server/v1_0_1.test.ts (22 tests) 791ms
+ ✓ apps/api/src/local-proxy-origin.test.ts (3 tests) 321ms
+ ✓ apps/web/src/games/you-are-me-export.test.ts (4 tests) 375ms
+     ✓ builds a flat selectable-text document for the maximum 2,430-message history  330ms
+ ✓ packages/games/sinking-ship/server/v1_0_0.test.ts (22 tests) 617ms
      ✓ maintains the arrangement invariants for every valid submission count from one to twelve  397ms
- ✓ packages/games/wish-u-didnt/server/v1_0_0.test.ts (25 tests) 296ms
- ✓ packages/games/plot-twist/server/v1.test.ts (16 tests) 361ms
- ✓ apps/web/src/app/PlayerCircle.test.ts (67 tests) 1141ms
-     ✓ keeps every label clear of the progress ring and all neighbouring avatars  710ms
- ✓ packages/games/rank-and-regret/server/v1_0_2.test.ts (16 tests) 113ms
- ✓ packages/games/plot-twist/server/v1_1.test.ts (5 tests) 59ms
- ✓ packages/games/rank-and-regret/server/v1_0_1.test.ts (16 tests) 115ms
- ✓ packages/games/word-drift/server/index.test.ts (25 tests) 125ms
- ✓ packages/games/out-of-context/server/v1.test.ts (10 tests) 64ms
- ✓ packages/games/wordectomy/server/v1_0_4.test.ts (21 tests) 110ms
- ✓ packages/games/wordectomy/server/index.test.ts (15 tests) 103ms
+ ✓ packages/games/word-drift/server/v1_0_1.test.ts (25 tests) 294ms
+ ✓ apps/api/src/index.test.ts (35 tests) 1244ms
+ ✓ packages/games/wish-u-didnt/server/v1_0_0.test.ts (25 tests) 467ms
+ ✓ packages/games/plot-twist/server/v1.test.ts (16 tests) 293ms
+ ✓ packages/games/sinking-ship/server/v1_0_1.test.ts (22 tests) 1049ms
+     ✓ maintains the arrangement invariants for every valid submission count from one to twelve  731ms
+ ✓ apps/web/src/app/PlayerCircle.test.ts (67 tests) 921ms
+     ✓ keeps every label clear of the progress ring and all neighbouring avatars  440ms
+ ✓ packages/contracts/src/index.test.ts (11 tests) 41ms
+ ✓ packages/games/word-drift/server/index.test.ts (25 tests) 143ms
+ ✓ packages/games/rank-and-regret/server/v1_0_1.test.ts (16 tests) 128ms
+ ✓ packages/games/plot-twist/server/v1_2.test.ts (4 tests) 42ms
+ ✓ packages/games/rank-and-regret/server/v1_0_2.test.ts (16 tests) 204ms
+ ✓ packages/games/wordectomy/server/v1_0_4.test.ts (21 tests) 122ms
+ ✓ packages/games/wordectomy/server/index.test.ts (15 tests) 112ms
+ ✓ packages/games/wish-u-didnt/server/v1_0_1.test.ts (7 tests) 92ms
+ ✓ apps/web/src/games/plot-twist-v1_4.test.ts (6 tests) 43ms
+ ✓ packages/games/plot-twist/server/v1_6.test.ts (8 tests) 77ms
+ ✓ packages/games/you-are-me/server/index.test.ts (11 tests) 113ms
+ ✓ apps/web/src/games/text-input-standard.test.ts (8 tests) 81ms
+ ✓ packages/games/out-of-context/server/index.test.ts (14 tests) 75ms
+ ✓ apps/web/src/game-results/export-download.test.ts (7 tests) 95ms
+ ✓ packages/games/out-of-context/server/v1.test.ts (10 tests) 67ms
+ ✓ packages/games/rank-and-regret/server/v1_0_0.test.ts (12 tests) 78ms
+ ✓ apps/web/src/games/out-of-context-v1_5.test.ts (3 tests) 22ms
+ ✓ apps/web/src/games/sinking-ship-v1_0_0.test.ts (16 tests) 58ms
+ ✓ packages/games/out-of-context/server/v1_3.test.ts (14 tests) 99ms
+ ✓ packages/games/out-of-context/server/v1_5.test.ts (7 tests) 119ms
+ ✓ packages/games/out-of-context/server/v1_4.test.ts (15 tests) 61ms
+ ✓ packages/game-sdk/src/conformance.test.ts (8 tests) 58ms
+ ✓ packages/games/plot-twist/server/v1_1.test.ts (5 tests) 48ms
+ ✓ apps/web/src/games/sinking-ship-v1_0_1.test.ts (16 tests) 58ms
+ ✓ apps/web/src/games/out-of-context-v1_2.test.ts (8 tests) 28ms
  ✓ packages/games/out-of-context/server/v1_8.test.ts (8 tests) 49ms
- ✓ apps/web/src/game-results/adaptive-pagination.test.ts (9 tests) 37ms
- ✓ packages/games/rank-and-regret/server/v1_0_0.test.ts (12 tests) 70ms
- ✓ packages/games/you-are-me/server/index.test.ts (11 tests) 89ms
- ✓ packages/games/out-of-context/server/v1_3.test.ts (14 tests) 61ms
- ✓ packages/games/wish-u-didnt/server/v1_0_1.test.ts (7 tests) 100ms
- ✓ packages/games/out-of-context/server/v1_4.test.ts (15 tests) 60ms
- ✓ apps/web/src/games/sinking-ship-v1_0_0.test.ts (16 tests) 60ms
- ✓ apps/web/src/games/sinking-ship-v1_0_1.test.ts (16 tests) 54ms
- ✓ packages/games/out-of-context/server/v1_5.test.ts (7 tests) 60ms
- ✓ apps/web/src/games/text-input-standard.test.ts (8 tests) 75ms
- ✓ apps/web/src/game-results/export-download.test.ts (7 tests) 79ms
- ✓ packages/games/out-of-context/server/index.test.ts (14 tests) 67ms
+ ✓ packages/games/word-drift/server/v1_0_2.test.ts (2 tests) 62ms
+ ✓ packages/games/plot-twist/server/v1_4.test.ts (3 tests) 68ms
+ ✓ apps/web/src/games/wish-u-didnt-v1_0_0.test.ts (7 tests) 50ms
+ ✓ apps/web/src/games/rank-and-regret-v1_0_1.test.ts (10 tests) 35ms
+ ✓ packages/games/reveal-controller-policy.test.ts (35 tests) 51ms
+ ✓ apps/web/src/game-results/adaptive-pagination.test.ts (9 tests) 43ms
+ ✓ apps/web/src/games/plot-twist-v1_1.test.ts (4 tests) 28ms
+ ✓ packages/game-sdk/src/index.test.ts (6 tests) 27ms
+ ✓ packages/games/out-of-context/server/v1_6.test.ts (4 tests) 30ms
  ✓ apps/realtime/src/room-store.test.ts (11 tests) 40ms
- ✓ packages/games/out-of-context/server/v1_6.test.ts (4 tests) 34ms
- ✓ apps/web/src/games/out-of-context-v1_1.test.ts (8 tests) 26ms
- ✓ packages/games/plot-twist/server/v1_6.test.ts (8 tests) 80ms
- ✓ apps/web/src/games/rank-and-regret-v1_0_2.test.ts (12 tests) 30ms
- ✓ packages/game-sdk/src/conformance.test.ts (8 tests) 54ms
- ✓ packages/games/reveal-controller-policy.test.ts (35 tests) 53ms
- ✓ apps/web/src/games/plot-twist-v1_2.test.ts (3 tests) 32ms
- ✓ apps/web/src/games/out-of-context-v1_3.test.ts (7 tests) 31ms
- ✓ apps/web/src/games/out-of-context-v1_2.test.ts (8 tests) 52ms
- ✓ packages/games/plot-twist/server/v1_2.test.ts (4 tests) 93ms
- ✓ apps/web/src/games/room-presentation.test.ts (6 tests) 22ms
- ✓ apps/realtime/src/server-game-registry.test.ts (12 tests) 762ms
-     ✓ round-trips initialized nested state and validates public/player views for every registered release  558ms
- ✓ apps/web/src/games/wish-u-didnt-v1_0_0.test.ts (7 tests) 47ms
- ✓ packages/games/plot-twist/server/v1_4.test.ts (3 tests) 44ms
- ✓ packages/games/word-drift/server/v1_0_2.test.ts (2 tests) 49ms
- ✓ apps/web/src/games/wordectomy-v1.test.ts (5 tests) 34ms
- ✓ apps/web/src/games/registry.test.ts (9 tests) 6069ms
-     ✓ retains and can load every current and historical renderer release  6029ms
- ✓ apps/web/src/games/plot-twist-v1_4.test.ts (6 tests) 91ms
- ✓ packages/game-sdk/src/index.test.ts (6 tests) 35ms
- ✓ apps/web/src/games/out-of-context-v1_4.test.ts (5 tests) 30ms
- ✓ apps/web/src/games/plot-twist-v1.test.ts (3 tests) 29ms
- ✓ packages/games/out-of-context/shared/config.test.ts (4 tests) 28ms
- ✓ packages/games/plot-twist/server/v1_3.test.ts (3 tests) 34ms
- ✓ apps/web/src/games/plot-twist-v1_1.test.ts (4 tests) 37ms
- ✓ packages/contracts/src/index.test.ts (11 tests) 148ms
- ✓ apps/web/src/games/wish-u-didnt-v1_0_1.test.ts (3 tests) 30ms
- ✓ packages/games/word-drift/shared/config.test.ts (4 tests) 31ms
- ✓ apps/web/src/games/rank-and-regret-v1_0_1.test.ts (10 tests) 41ms
- ✓ apps/web/src/games/game-icon-assets.test.ts (3 tests) 29ms
- ✓ apps/web/src/games/GameRecoveryStatus.test.ts (3 tests) 25ms
- ✓ packages/games/wordectomy/shared/config.test.ts (1 test) 20ms
- ✓ packages/game-sdk/src/client.test.ts (6 tests) 31ms
- ✓ packages/game-sdk/src/registry.test.ts (5 tests) 30ms
- ✓ apps/web/src/games/out-of-context-v1_5.test.ts (3 tests) 69ms
- ✓ apps/web/src/games/plot-twist-v1_3.test.ts (3 tests) 23ms
- ✓ packages/games/out-of-context/shared/config-v1_2.test.ts (2 tests) 21ms
- ✓ apps/web/src/games/out-of-context-v1_6.test.ts (3 tests) 21ms
+ ✓ apps/web/src/games/wordectomy-v1.test.ts (5 tests) 38ms
+ ✓ apps/web/src/games/plot-twist-v1_2.test.ts (3 tests) 21ms
+ ✓ apps/realtime/src/server-game-registry.test.ts (12 tests) 668ms
+     ✓ round-trips initialized nested state and validates public/player views for every registered release  495ms
+ ✓ packages/games/word-drift/shared/config.test.ts (4 tests) 35ms
+ ✓ packages/games/plot-twist/server/v1_3.test.ts (3 tests) 61ms
+ ✓ apps/web/src/games/out-of-context-v1_3.test.ts (7 tests) 36ms
+ ✓ apps/web/src/games/registry.test.ts (9 tests) 7623ms
+     ✓ retains and can load every current and historical renderer release  7587ms
+ ✓ packages/game-sdk/src/client.test.ts (6 tests) 35ms
+ ✓ apps/web/src/games/out-of-context-v1_4.test.ts (5 tests) 37ms
+ ✓ apps/web/src/games/wish-u-didnt-v1_0_1.test.ts (3 tests) 48ms
+ ✓ packages/games/out-of-context/shared/config.test.ts (4 tests) 53ms
+ ✓ apps/web/src/games/plot-twist-v1.test.ts (3 tests) 24ms
+ ✓ apps/web/src/games/out-of-context-v1_1.test.ts (8 tests) 36ms
+ ✓ apps/web/src/games/game-icon-assets.test.ts (3 tests) 56ms
+ ✓ packages/game-sdk/src/registry.test.ts (5 tests) 28ms
+ ✓ apps/web/src/games/GameRecoveryStatus.test.ts (3 tests) 32ms
+ ✓ apps/web/src/games/rank-and-regret-v1_0_2.test.ts (12 tests) 32ms
+ ✓ apps/web/src/games/plot-twist-v1_3.test.ts (3 tests) 21ms
+ ✓ packages/games/out-of-context/shared/config-v1_2.test.ts (2 tests) 23ms
+ ✓ apps/web/src/games/room-presentation.test.ts (6 tests) 21ms
+ ✓ apps/web/src/games/out-of-context-v1_6.test.ts (3 tests) 19ms
  ✓ apps/web/src/games/out-of-context.test.ts (7 tests) 20ms
- ✓ apps/web/src/games/useGameWindowAutoScroll.test.ts (4 tests) 13ms
- ✓ packages/games/plot-twist/shared/config.test.ts (1 test) 12ms
- ✓ apps/web/src/games/word-drift-v1_0_1.test.ts (1 test) 16ms
+ ✓ apps/web/src/games/word-drift-v1_0_1.test.ts (1 test) 15ms
+ ✓ packages/games/plot-twist/shared/config.test.ts (1 test) 17ms
+ ✓ packages/games/wordectomy/shared/config.test.ts (1 test) 14ms
+ ✓ apps/web/src/games/useGameWindowAutoScroll.test.ts (4 tests) 17ms
 
  Test Files  71 passed (71)
       Tests  724 passed (724)
-   Start at  04:57:13
-   Duration  9.91s (transform 29.82s, setup 0ms, import 41.04s, tests 14.48s, environment 33ms)
+   Start at  12:41:35
+   Duration  11.89s (transform 40.49s, setup 0ms, import 52.14s, tests 17.16s, environment 43ms)
 
 
 > @rofl/realtime@0.1.0 test:integration /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime
@@ -152,7 +263,7 @@ stdout | test/game-session-cleanup.integration.ts > coalesced completed game-ses
   totalCleaned: 60,
   retainedIdempotencyTombstones: 60,
   tombstonePayloadBytes: 9250,
-  dispatchDurationMs: 67
+  dispatchDurationMs: 64
 }
 
 stdout | test/game-session-cleanup.integration.ts > coalesced completed game-session data cleanup > recovers from a prolonged cleanup outage without blocking later game starts
@@ -170,7 +281,7 @@ stdout | test/game-session-cleanup.integration.ts > coalesced completed game-ses
 }
 
 stdout | test/game-session-cleanup.integration.ts > coalesced completed game-session data cleanup > dispatches the coalesced cleanup through the Durable Object alarm
-{"event":"completed_session_cleanup_batch","cleanedSessions":1,"deferredSessions":0,"pendingSessions":0,"oldestPendingAgeMs":null,"nextRetryAt":null,"maxRetryAttemptCount":0,"pendingLogicalPayloadBytes":0,"cleanupDurationMs":4}
+{"event":"completed_session_cleanup_batch","cleanedSessions":1,"deferredSessions":0,"pendingSessions":0,"oldestPendingAgeMs":null,"nextRetryAt":null,"maxRetryAttemptCount":0,"pendingLogicalPayloadBytes":0,"cleanupDurationMs":3}
 
 stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects WebSocket upgrades that bypass the API validation boundary
 [rofl-realtime] websocket rejected by Durable Object guard {
@@ -182,8 +293,6 @@ stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects
   upgradeIsWebSocket: true
 }
 
- ✓ test/game-session-cleanup.integration.ts (11 tests) 2212ms
-     ✓ drains a 60-session backlog in bounded batches while retaining one task row  510ms
 stdout | test/sinking-ship-maximum-content.integration.ts > Sinking Ship 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
 [gate-b] Sinking Ship 1.0.2 maximum-content session benchmark {
   players: 12,
@@ -298,8 +407,6 @@ stdout | test/sinking-ship-maximum-content.integration.ts > Sinking Ship 1.0.2 m
   tombstonePayloadBytes: 156
 }
 
-exception = kj/compat/http.c++:4324: disconnected: other end of WebSocketPipe was destroyed
-stack: /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@3df84f5 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58d4c7d /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@69bf690 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@50cba60
 stdout | test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
 [gate-b] Word Drift 1.0.4 maximum-content session benchmark {
   players: 12,
@@ -416,9 +523,11 @@ stdout | test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maxim
   tombstonePayloadBytes: 157
 }
 
- ✓ test/room-lobby.integration.ts (16 tests) 3035ms
-     ✓ returns distinct structured errors for a closed room and an expired rejoin  356ms
-     ✓ closes the room when the final connected member explicitly leaves  307ms
+ ✓ test/game-session-cleanup.integration.ts (11 tests) 3319ms
+     ✓ drains a 60-session backlog in bounded batches while retaining one task row  519ms
+     ✓ recovers from a prolonged cleanup outage without blocking later game starts  412ms
+     ✓ migrates schema-v21 coalesced triggers with missing per-session deadlines  318ms
+     ✓ isolates same-ID session cleanup, receipts and timers across two Durable Objects  431ms
 stdout | test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0.3 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
 [gate-b] Rank & Regret 1.0.3 maximum-content session benchmark {
   players: 12,
@@ -535,6 +644,15 @@ stdout | test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0
   tombstonePayloadBytes: 157
 }
 
+exception = kj/compat/http.c++:4324: disconnected: other end of WebSocketPipe was destroyed
+stack: /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@3df84f5 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58d4c7d /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@69bf690 /home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/@cloudflare+workerd-linux-64@1.20261123.1/node_modules/@cloudflare/workerd-linux-64/bin/workerd@50cba60
+ ✓ test/room-lobby.integration.ts (16 tests) 4294ms
+     ✓ admits multiple holders of the reusable invitation and returns the authoritative roster  442ms
+     ✓ rejects a thirteenth admission while all twelve membership slots are occupied  342ms
+     ✓ lets only the host rotate the invitation digest and invalidates the prior link  305ms
+     ✓ retains a disconnected member's seat and cancels the grace timer on reconnect  341ms
+     ✓ returns distinct structured errors for a closed room and an expired rejoin  472ms
+     ✓ closes the room when the final connected member explicitly leaves  429ms
 stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integration > measures storage fan-out for the source-derived 14-effect decision bound
 [gate-b] timer effect fan-out benchmark {
   sessionId: 'session-000001',
@@ -670,9 +788,9 @@ stdout | test/sinking-ship-maximum-content.integration.ts > Sinking Ship 1.0.2 m
   protectedReserveBytes: 1048576
 }
 
- ✓ test/sinking-ship-maximum-content.integration.ts (2 tests) 4405ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  2338ms
-     ✓ drives Sinking Ship's deadline-expired match through final return  2060ms
+ ✓ test/sinking-ship-maximum-content.integration.ts (2 tests) 5325ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  2770ms
+     ✓ drives Sinking Ship's deadline-expired match through final return  2547ms
 stdout | test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maximum-content Durable Object integration > drives Word Drift's deadline-expired match through final return
 [gate-c] Word Drift deadline-expiry completion-tail benchmark {
   acceptedMaximumLengthOriginals: 11,
@@ -686,56 +804,9 @@ stdout | test/word-drift-maximum-content.integration.ts > Word Drift 1.0.4 maxim
   protectedReserveBytes: 1048576
 }
 
- ✓ test/word-drift-maximum-content.integration.ts (2 tests) 5248ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  2859ms
-     ✓ drives Word Drift's deadline-expired match through final return  2381ms
-stdout | test/room-websocket.integration.ts > room WebSocket transport > measures outbound snapshot fan-out for 1, 2, 4 and 8 sockets owned by one player
-[gate-b] WebSocket snapshot fan-out benchmark {
-  uniqueAuthenticatedPlayers: 1,
-  observations: [
-    {
-      socketCount: 1,
-      recipientCount: 1,
-      bytesSent: 705,
-      averageSnapshotBytes: 705,
-      maxSnapshotBytes: 705,
-      averagePayloadBytes: 705,
-      maxPayloadBytes: 705,
-      durationMs: 1
-    },
-    {
-      socketCount: 2,
-      recipientCount: 2,
-      bytesSent: 1410,
-      averageSnapshotBytes: 705,
-      maxSnapshotBytes: 705,
-      averagePayloadBytes: 705,
-      maxPayloadBytes: 705,
-      durationMs: 1
-    },
-    {
-      socketCount: 4,
-      recipientCount: 4,
-      bytesSent: 2820,
-      averageSnapshotBytes: 705,
-      maxSnapshotBytes: 705,
-      averagePayloadBytes: 705,
-      maxPayloadBytes: 705,
-      durationMs: 2
-    },
-    {
-      socketCount: 8,
-      recipientCount: 8,
-      bytesSent: 5640,
-      averageSnapshotBytes: 705,
-      maxSnapshotBytes: 705,
-      averagePayloadBytes: 705,
-      maxPayloadBytes: 705,
-      durationMs: 5
-    }
-  ]
-}
-
+ ✓ test/word-drift-maximum-content.integration.ts (2 tests) 5798ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  3191ms
+     ✓ drives Word Drift's deadline-expired match through final return  2593ms
 stdout | test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0.3 maximum-content Durable Object integration > drives Rank & Regret's deadline-expired match through final return
 [gate-c] Rank & Regret deadline-expiry completion-tail benchmark {
   acceptedMaximumLengthSubmissions: 11,
@@ -747,9 +818,125 @@ stdout | test/rank-and-regret-maximum-content.integration.ts > Rank & Regret 1.0
   protectedReserveBytes: 1048576
 }
 
- ✓ test/rank-and-regret-maximum-content.integration.ts (2 tests) 5573ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  3158ms
-     ✓ drives Rank & Regret's deadline-expired match through final return  2409ms
+ ✓ test/rank-and-regret-maximum-content.integration.ts (2 tests) 5986ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  3439ms
+     ✓ drives Rank & Regret's deadline-expired match through final return  2540ms
+stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Wish U Didn't 1.0.2 maximum-content session benchmark {
+  players: 12,
+  wishCharacterLimit: 500,
+  consequenceCharacterLimit: 500,
+  wishSubmissions: 12,
+  consequenceRounds: 11,
+  consequenceSubmissions: 132,
+  selectionSubmissions: 12,
+  revealSteps: 156,
+  revealCompletionActions: 1,
+  submittedCharacters: 72000,
+  acceptedActions: 314,
+  eventRows: 326,
+  eventPayloadBytes: 32030163,
+  snapshotRows: 1,
+  snapshotPayloadBytes: 188711,
+  minimumSnapshotPayloadBytes: 188711,
+  maximumSnapshotPayloadBytes: 188711,
+  averageSnapshotPayloadBytes: 188711,
+  initialSnapshotPayloadBytes: 188711,
+  latestSnapshotPayloadBytes: 188711,
+  receiptRows: 175,
+  receiptPayloadBytes: 94872,
+  maxReceiptRequestBytes: 652,
+  maxReceiptOutcomeBytes: 17,
+  maxReceiptRowBytes: 669,
+  receiptByActor: [
+    {
+      actor_id: 'wish-u-didnt-max-player-0001',
+      row_count: 32,
+      payload_bytes: 4900,
+      max_receipt_bytes: 157
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0002',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0003',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0004',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0005',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0006',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0007',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0008',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0009',
+      row_count: 13,
+      payload_bytes: 8179,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0010',
+      row_count: 13,
+      payload_bytes: 8180,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0011',
+      row_count: 13,
+      payload_bytes: 8180,
+      max_receipt_bytes: 669
+    },
+    {
+      actor_id: 'wish-u-didnt-max-player-0012',
+      row_count: 13,
+      payload_bytes: 8180,
+      max_receipt_bytes: 669
+    }
+  ],
+  logicalSessionStorageUsageBytes: 32315232,
+  remainingSessionTimerRowsBeforeCleanup: 0,
+  sessionTimerGenerationRows: 1
+}
+
+stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
+[gate-b] Wish U Didn't cleanup verification {
+  cleanupTasksCompleted: 1,
+  remainingSessionEvents: 0,
+  remainingSessionSnapshots: 0,
+  remainingSessionUsageRows: 0,
+  retainedIdempotencyTombstones: 1,
+  tombstonePayloadBytes: 157
+}
+
 stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
 [gate-b] Plot Twist maximum-content WebSocket snapshot fan-out {
   connectedSockets: 8,
@@ -881,6 +1068,53 @@ stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maxim
   tombstonePayloadBytes: 157
 }
 
+stdout | test/room-websocket.integration.ts > room WebSocket transport > measures outbound snapshot fan-out for 1, 2, 4 and 8 sockets owned by one player
+[gate-b] WebSocket snapshot fan-out benchmark {
+  uniqueAuthenticatedPlayers: 1,
+  observations: [
+    {
+      socketCount: 1,
+      recipientCount: 1,
+      bytesSent: 705,
+      averageSnapshotBytes: 705,
+      maxSnapshotBytes: 705,
+      averagePayloadBytes: 705,
+      maxPayloadBytes: 705,
+      durationMs: 1
+    },
+    {
+      socketCount: 2,
+      recipientCount: 2,
+      bytesSent: 1410,
+      averageSnapshotBytes: 705,
+      maxSnapshotBytes: 705,
+      averagePayloadBytes: 705,
+      maxPayloadBytes: 705,
+      durationMs: 2
+    },
+    {
+      socketCount: 4,
+      recipientCount: 4,
+      bytesSent: 2820,
+      averageSnapshotBytes: 705,
+      maxSnapshotBytes: 705,
+      averagePayloadBytes: 705,
+      maxPayloadBytes: 705,
+      durationMs: 2
+    },
+    {
+      socketCount: 8,
+      recipientCount: 8,
+      bytesSent: 5640,
+      averageSnapshotBytes: 705,
+      maxSnapshotBytes: 705,
+      averagePayloadBytes: 705,
+      maxPayloadBytes: 705,
+      durationMs: 4
+    }
+  ]
+}
+
 stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects missing, invalid and cross-origin credentials before accepting a socket
 [rofl-realtime] websocket rejected by Durable Object guard {
   pathMatches: true,
@@ -891,134 +1125,14 @@ stderr | test/room-websocket.integration.ts > room WebSocket transport > rejects
   upgradeIsWebSocket: true
 }
 
-stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-[gate-b] Wish U Didn't 1.0.2 maximum-content session benchmark {
-  players: 12,
-  wishCharacterLimit: 500,
-  consequenceCharacterLimit: 500,
-  wishSubmissions: 12,
-  consequenceRounds: 11,
-  consequenceSubmissions: 132,
-  selectionSubmissions: 12,
-  revealSteps: 156,
-  revealCompletionActions: 1,
-  submittedCharacters: 72000,
-  acceptedActions: 314,
-  eventRows: 326,
-  eventPayloadBytes: 32030163,
-  snapshotRows: 1,
-  snapshotPayloadBytes: 188711,
-  minimumSnapshotPayloadBytes: 188711,
-  maximumSnapshotPayloadBytes: 188711,
-  averageSnapshotPayloadBytes: 188711,
-  initialSnapshotPayloadBytes: 188711,
-  latestSnapshotPayloadBytes: 188711,
-  receiptRows: 175,
-  receiptPayloadBytes: 94872,
-  maxReceiptRequestBytes: 652,
-  maxReceiptOutcomeBytes: 17,
-  maxReceiptRowBytes: 669,
-  receiptByActor: [
-    {
-      actor_id: 'wish-u-didnt-max-player-0001',
-      row_count: 32,
-      payload_bytes: 4900,
-      max_receipt_bytes: 157
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0002',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0003',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0004',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0005',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0006',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0007',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0008',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0009',
-      row_count: 13,
-      payload_bytes: 8179,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0010',
-      row_count: 13,
-      payload_bytes: 8180,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0011',
-      row_count: 13,
-      payload_bytes: 8180,
-      max_receipt_bytes: 669
-    },
-    {
-      actor_id: 'wish-u-didnt-max-player-0012',
-      row_count: 13,
-      payload_bytes: 8180,
-      max_receipt_bytes: 669
-    }
-  ],
-  logicalSessionStorageUsageBytes: 32315232,
-  remainingSessionTimerRowsBeforeCleanup: 0,
-  sessionTimerGenerationRows: 1
-}
-
-stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > measures a complete 12-player match at maximum accepted submission lengths
-[gate-b] Wish U Didn't cleanup verification {
-  cleanupTasksCompleted: 1,
-  remainingSessionEvents: 0,
-  remainingSessionSnapshots: 0,
-  remainingSessionUsageRows: 0,
-  retainedIdempotencyTombstones: 1,
-  tombstonePayloadBytes: 157
-}
-
- ✓ test/game-session-orchestration.integration.ts (30 tests) 5898ms
-     ✓ revalidates host membership after asynchronous initialization randomness and before commit  438ms
-stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integration > measures the full 12-player You Are Me timer cycle and final-return reserve
-[gate-c] You Are Me timer/return reserve benchmark {
-  players: 12,
-  timerCommits: 24,
-  timerTailBytes: 15147,
-  returnWriteBytes: 226,
-  totalTailBytes: 15373,
-  reservedBytes: 98304
-}
-
+ ✓ test/game-session-orchestration.integration.ts (30 tests) 8164ms
+     ✓ promotes only a pinned participant when the host leaves after an excluded member reconnects  354ms
+     ✓ does not promote a reconnected nonparticipant when the disconnected host expires  432ms
+     ✓ rejects a connected-only roster below the pinned game's minimum player count  326ms
+     ✓ rejects unknown, revoked and malformed credentials  392ms
+     ✓ rejects credentials from a different room  703ms
+     ✓ fails closed for an unsupported exact release  321ms
+     ✓ keeps the private start operation unavailable through the public gateway  338ms
 stdout | test/wordectomy-maximum-content.integration.ts > Wordectomy 1.0.6 maximum-content Durable Object integration > drives Wordectomy's deadline-expired match through final return
 [gate-c] Wordectomy deadline-expiry completion-tail benchmark {
   acceptedMaximumLengthOriginals: 11,
@@ -1031,9 +1145,19 @@ stdout | test/wordectomy-maximum-content.integration.ts > Wordectomy 1.0.6 maxim
   protectedReserveBytes: 1048576
 }
 
- ✓ test/wordectomy-maximum-content.integration.ts (2 tests) 7398ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  4145ms
-     ✓ drives Wordectomy's deadline-expired match through final return  3248ms
+ ✓ test/wordectomy-maximum-content.integration.ts (2 tests) 8454ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  4777ms
+     ✓ drives Wordectomy's deadline-expired match through final return  3670ms
+stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integration > measures the full 12-player You Are Me timer cycle and final-return reserve
+[gate-c] You Are Me timer/return reserve benchmark {
+  players: 12,
+  timerCommits: 24,
+  timerTailBytes: 15147,
+  returnWriteBytes: 226,
+  totalTailBytes: 15373,
+  reservedBytes: 98304
+}
+
 stdout | test/room-store.integration.ts > RoomStore Durable Object SQLite integration > measures You Are Me production action-path receipts and rejected-command churn
 [gate-c] You Are Me production action-path receipt benchmark {
   players: 12,
@@ -1137,9 +1261,9 @@ stdout | test/plot-twist-maximum-content.integration.ts > Plot Twist 1.8.0 maxim
   protectedReserveBytes: 1048576
 }
 
- ✓ test/plot-twist-maximum-content.integration.ts (2 tests) 8839ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  5623ms
-     ✓ drives Plot Twist's deadline-expired match through final return  3212ms
+ ✓ test/plot-twist-maximum-content.integration.ts (2 tests) 10278ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  6760ms
+     ✓ drives Plot Twist's deadline-expired match through final return  3511ms
 stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 maximum-content Durable Object integration > drives Wish U Didn't's deadline-expired match through final return
 [gate-c] Wish U Didn't deadline-expiry completion-tail benchmark {
   acceptedMaximumLengthWishes: 11,
@@ -1154,14 +1278,13 @@ stdout | test/wish-u-didnt-maximum-content.integration.ts > Wish U Didn't 1.0.2 
   protectedReserveBytes: 1048576
 }
 
- ✓ test/wish-u-didnt-maximum-content.integration.ts (2 tests) 10270ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  5875ms
-     ✓ drives Wish U Didn't's deadline-expired match through final return  4389ms
- ✓ test/empty-game-roster-recovery.integration.ts (6 tests) 1281ms
-stdout | test/out-of-context.integration.ts
-{"event":"completed_session_cleanup_batch","cleanedSessions":1,"deferredSessions":0,"pendingSessions":0,"oldestPendingAgeMs":null,"nextRetryAt":null,"maxRetryAttemptCount":0,"pendingLogicalPayloadBytes":0,"cleanupDurationMs":3}
-
- ✓ test/out-of-context.integration.ts (8 tests) 1271ms
+ ✓ test/wish-u-didnt-maximum-content.integration.ts (2 tests) 11196ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  6354ms
+     ✓ drives Wish U Didn't's deadline-expired match through final return  4835ms
+ ✓ test/websocket-ack-eviction.integration.ts (3 tests) 1563ms
+     ✓ restores the socket attachment after eviction and accepts its outstanding delivery acknowledgement  446ms
+     ✓ restores an active pinned game snapshot and dispatches its due game timers after eviction  551ms
+     ✓ restores the persisted acknowledgement alarm after eviction and closes only the expired socket  558ms
 stdout | test/timer-dispatcher.integration.ts > Room timer dispatcher Durable Object SQLite integration > measures retry progression through and beyond the 60-second cap
 [gate-b] permanent timer retry benchmark {
   attempts: 9,
@@ -1178,22 +1301,23 @@ stdout | test/timer-dispatcher.integration.ts > Room timer dispatcher Durable Ob
 [gate-d] cleanup dispatcher retry benchmark {
   attempts: 12,
   retryDelaysMs: [
-       793,   1171,   3554,
-      5435,  10909,  23520,
-     37195,  91658, 146017,
-    393114, 603378, 815401
+       624,   1384,   2572,
+      6174,  11604,  30324,
+     35540,  79400, 134119,
+    272362, 571236, 629749
   ],
   retryCapMs: 900000,
   finalAttemptCount: 12
 }
 
- ✓ test/timer-dispatcher.integration.ts (7 tests) 987ms
- ✓ test/room-alarm.integration.ts (6 tests) 896ms
- ✓ test/websocket-ack-eviction.integration.ts (3 tests) 1335ms
-     ✓ restores the socket attachment after eviction and accepts its outstanding delivery acknowledgement  429ms
-     ✓ restores an active pinned game snapshot and dispatches its due game timers after eviction  531ms
-     ✓ restores the persisted acknowledgement alarm after eviction and closes only the expired socket  369ms
- ✓ test/room-membership.integration.ts (6 tests) 848ms
+ ✓ test/room-alarm.integration.ts (6 tests) 911ms
+ ✓ test/empty-game-roster-recovery.integration.ts (6 tests) 1665ms
+     ✓ starts recovery after the last connected Out of Context submission, cancels on reconnect, then blanks only the pending host  336ms
+stdout | test/out-of-context.integration.ts > Out of Context Workers runtime integration > persists the shared 30-second recovery timer and protects a player who reconnects before expiry
+{"event":"completed_session_cleanup_batch","cleanedSessions":1,"deferredSessions":0,"pendingSessions":0,"oldestPendingAgeMs":null,"nextRetryAt":null,"maxRetryAttemptCount":0,"pendingLogicalPayloadBytes":0,"cleanupDurationMs":3}
+
+ ✓ test/out-of-context.integration.ts (8 tests) 1580ms
+ ✓ test/timer-dispatcher.integration.ts (7 tests) 1029ms
 stdout | test/room-store.integration.ts > RoomStore anonymous membership Durable Object SQLite integration > measures room-event and membership retention after 120 join/leave cycles
 [gate-b] room churn retention benchmark {
   joinLeaveCycles: 120,
@@ -1320,6 +1444,8 @@ stdout | test/out-of-context-maximum-content.integration.ts > Out of Context 1.1
   tombstonePayloadBytes: 155
 }
 
+ ✓ test/room-membership.integration.ts (6 tests) 1247ms
+     ✓ allows host-only operations for the host and rejects ordinary players  350ms
 stdout | test/out-of-context-maximum-content.integration.ts > Out of Context 1.10.0 maximum-content Durable Object integration > measures a deadline-expired maximum-content Out of Context path through final return
 [gate-c] Out of Context deadline-expiry completion-tail benchmark {
   acceptedMaximumLengthPhrases: 11,
@@ -1331,18 +1457,25 @@ stdout | test/out-of-context-maximum-content.integration.ts > Out of Context 1.1
   protectedReserveBytes: 1048576
 }
 
- ✓ test/out-of-context-maximum-content.integration.ts (2 tests) 661ms
-     ✓ measures a complete 12-player match at maximum accepted submission lengths  381ms
- ✓ test/room-websocket.integration.ts (69 tests) 13351ms
-     ✓ closes an acknowledged socket when a reliable response overlaps its outstanding frame  359ms
-     ✓ bounds canonical game-action receipt JSON for a maximum-size valid WebSocket action frame  325ms
-     ✓ rejects missing, invalid and cross-origin credentials before accepting a socket  378ms
-     ✓ deduplicates socket commands and enforces host-only reveal actions  389ms
-     ✓ enforces the historical Word Drift 1.0.1 selected reveal controller over the authenticated command path  310ms
-     ✓ enforces Wordectomy 1.0.2 selected-controller authority for show-all over authenticated sockets  308ms
-     ✓ serves bounded recipient-projected You Are Me chat history without storing the original sender in message events  316ms
-     ✓ accepts six same-snapshot You Are Me 1.0.2 messages within one phase and preserves idempotency  328ms
-     ✓ does not resolve a game-history session ID that exists only in a different room  446ms
+ ✓ test/out-of-context-maximum-content.integration.ts (2 tests) 1288ms
+     ✓ measures a complete 12-player match at maximum accepted submission lengths  528ms
+     ✓ measures a deadline-expired maximum-content Out of Context path through final return  754ms
+ ✓ test/room-websocket.integration.ts (69 tests) 15852ms
+     ✓ forwards the public API upgrade through the real Durable Object namespace  313ms
+     ✓ authenticates the room cookie and stores only a digest in the hibernation attachment  369ms
+     ✓ negotiates acknowledged delivery, coalesces snapshots, and grants one request credit after ack  381ms
+     ✓ bundles the authoritative snapshot with a lobby command result for the initiating acknowledged socket  311ms
+     ✓ rejects an acknowledged outbound frame above the one-megabyte ceiling  310ms
+     ✓ closes an acknowledged socket when a reliable response overlaps its outstanding frame  334ms
+     ✓ replays an interrupted acknowledged action by command ID without committing it twice  376ms
+     ✓ enforces the 8,192-byte inbound WebSocket frame limit using UTF-8 byte length  303ms
+     ✓ rejects binary WebSocket frames with the text-only close code  488ms
+     ✓ rejects missing, invalid and cross-origin credentials before accepting a socket  371ms
+     ✓ deduplicates socket commands and enforces host-only reveal actions  343ms
+     ✓ serves bounded recipient-projected You Are Me chat history without storing the original sender in message events  527ms
+     ✓ denies game-history and history-usage reads to active room members excluded from the pinned session roster  333ms
+     ✓ rejects history-page and history-usage reads when a socket attachment pairs one player's credential with another player ID  302ms
+     ✓ does not resolve a game-history session ID that exists only in a different room  393ms
 stdout | test/room-store.integration.ts > RoomStore anonymous membership Durable Object SQLite integration > measures room-member snapshot materialization with 10,000 retained historical members
 [gate-b] room member list benchmark {
   retainedHistoricalMembers: 10000,
@@ -1357,42 +1490,43 @@ stdout | test/room-store.integration.ts > RoomStore anonymous membership Durable
     'SCAN p USING INDEX sqlite_autoindex_room_players_2',
     'SEARCH presence USING INDEX sqlite_autoindex_room_member_presence_1 (player_id=?) LEFT-JOIN'
   ],
-  medianListRoomMembersMs: 72,
+  medianListRoomMembersMs: 86,
   samplesAfterWarmup: 10
 }
 
- ✓ test/game-session-replay.integration.ts (5 tests) 648ms
- ✓ test/room-admission.integration.ts (4 tests) 468ms
- ✓ test/wish-u-didnt-session.integration.ts (2 tests) 439ms
- ✓ test/word-drift-session.integration.ts (2 tests) 404ms
- ✓ test/room-store.integration.ts (100 tests) 17475ms
-     ✓ bounds per-player receipts while message events grow without transcript-sized snapshots  346ms
-     ✓ treats duplicate and early timer deliveries as no-ops  373ms
-     ✓ measures the full 12-player You Are Me timer cycle and final-return reserve  344ms
-     ✓ measures You Are Me production action-path receipts and rejected-command churn  317ms
-     ✓ measures room-member snapshot materialization with 10,000 retained historical members  1218ms
-     ✓ purges shared persistence records for every currently selectable server game release  714ms
-     ✓ caps completed-session return tombstones at 256 across repeated session incarnations  803ms
- ✓ test/websocket-delivery-state.integration.ts (9 tests) 20ms
- ✓ src/room-store.test.ts (11 tests) 36ms
- ✓ test/sinking-ship.integration.ts (1 test) 361ms
-     ✓ runs submissions, timer transitions, blind placement, reveal and completed results through the persisted session  354ms
- ✓ test/wordectomy-session.integration.ts (2 tests) 290ms
- ✓ test/alarm-transaction.integration.ts (4 tests) 325ms
+ ✓ test/game-session-replay.integration.ts (5 tests) 1033ms
+ ✓ test/room-admission.integration.ts (4 tests) 655ms
+ ✓ test/room-store.integration.ts (100 tests) 21114ms
+     ✓ bounds retained presence history, reports the truncation watermark, and keeps the latest snapshot authoritative  312ms
+     ✓ bounds per-player receipts while message events grow without transcript-sized snapshots  459ms
+     ✓ rejects stale game-session decision ordinals without partial writes  362ms
+     ✓ measures room-member snapshot materialization with 10,000 retained historical members  1723ms
+     ✓ rejects membership events when room revision or event sequence exhausts the safe integer range  393ms
+     ✓ purges shared persistence records for every currently selectable server game release  988ms
+     ✓ caps completed-session return tombstones at 256 across repeated session incarnations  855ms
+ ✓ src/room-store.test.ts (11 tests) 42ms
+ ✓ src/server-game-registry.test.ts (12 tests) 458ms
+ ✓ test/wish-u-didnt-session.integration.ts (2 tests) 538ms
+     ✓ persists simultaneous wishes and consequence rotations through selection, reveal and Back to games  308ms
+ ✓ test/sinking-ship.integration.ts (1 test) 445ms
+     ✓ runs submissions, timer transitions, blind placement, reveal and completed results through the persisted session  439ms
+ ✓ test/word-drift-session.integration.ts (2 tests) 486ms
 stdout | test/b3-g-timer-contention.integration.ts > B3-G real game timer/action contention > commits maximum Wish U Didn't timer effects and drains a 12-deadline action race
-B3-G local result {"effectFanOut":15,"initialDueTaskBacklog":12,"examinedDueTasks":12,"completedDueTasks":12,"staleDueTasks":0,"staleTimerOutcomes":0,"retries":0,"dispatchDurationMs":78,"racingActionStatus":"rejected","racingActionDurationMs":20,"remainingDueTasks":0}
+B3-G local result {"effectFanOut":15,"initialDueTaskBacklog":12,"examinedDueTasks":12,"completedDueTasks":12,"staleDueTasks":0,"staleTimerOutcomes":0,"retries":0,"dispatchDurationMs":65,"racingActionStatus":"rejected","racingActionDurationMs":16,"remainingDueTasks":0}
 
- ✓ test/b3-g-timer-contention.integration.ts (1 test) 328ms
-     ✓ commits maximum Wish U Didn't timer effects and drains a 12-deadline action race  322ms
- ✓ src/server-game-registry.test.ts (12 tests) 329ms
- ✓ test/room-creation.integration.ts (5 tests) 201ms
- ✓ test/game-session-presence-handlers.integration.ts (7 tests) 19ms
- ✓ test/room-scheduler.integration.ts (5 tests) 137ms
+ ✓ test/b3-g-timer-contention.integration.ts (1 test) 409ms
+     ✓ commits maximum Wish U Didn't timer effects and drains a 12-deadline action race  403ms
+ ✓ test/websocket-delivery-state.integration.ts (9 tests) 32ms
+ ✓ test/alarm-transaction.integration.ts (4 tests) 394ms
+ ✓ test/wordectomy-session.integration.ts (2 tests) 300ms
+ ✓ test/room-creation.integration.ts (5 tests) 332ms
+ ✓ test/room-scheduler.integration.ts (5 tests) 222ms
+ ✓ test/game-session-presence-handlers.integration.ts (7 tests) 22ms
 
  Test Files  32 passed (32)
       Tests  346 passed (346)
-   Start at  04:57:26
-   Duration  30.40s (transform 23.75s, setup 0ms, import 126.27s, tests 94.99s, environment 2ms)
+   Start at  12:41:52
+   Duration  41.13s (transform 30.42s, setup 0ms, import 165.71s, tests 114.43s, environment 11ms)
 
 
 > rofl-club@0.1.0 typecheck /home/sidb/developer/ROFL-club/ROFL-Club
@@ -1400,33 +1534,33 @@ B3-G local result {"effectFanOut":15,"initialDueTaskBacklog":12,"examinedDueTask
 
 Scope: 14 of 15 workspace projects
 apps/api typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 3.5s
+└─ Done in 4.4s
 packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 3.4s
+└─ Done in 4.3s
 packages/game-sdk typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 3.5s
+└─ Done in 4.4s
 packages/platform typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 2.7s
+└─ Done in 3.3s
 packages/games/out-of-context typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 6.4s
+└─ Done in 7.6s
 packages/games/plot-twist typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 5.7s
-packages/games/rank-and-regret typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 6.1s
+└─ Done in 6.2s
 packages/games/sinking-ship typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 5.7s
+└─ Done in 6.5s
+packages/games/rank-and-regret typecheck$ tsc -p tsconfig.json --noEmit
+└─ Done in 6.9s
 packages/games/wish-u-didnt typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 5.3s
+└─ Done in 6.4s
 packages/games/word-drift typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 5.1s
+└─ Done in 6s
 packages/games/wordectomy typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 4.7s
+└─ Done in 5.8s
 packages/games/you-are-me typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 4.2s
+└─ Done in 5s
 apps/realtime typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 8.2s
+└─ Done in 10.6s
 apps/web typecheck$ tsc -p tsconfig.json --noEmit
-└─ Done in 20.4s
+└─ Done in 28.2s
 
 > @rofl/realtime@0.1.0 typecheck:integration /home/sidb/developer/ROFL-club/ROFL-Club/apps/realtime
 > pnpm run generate:types && tsc -p test/tsconfig.json --noEmit
@@ -1436,8 +1570,8 @@ apps/web typecheck$ tsc -p tsconfig.json --noEmit
 > wrangler types test/worker-configuration.d.ts
 
 
- ⛅️ wrangler 4.168.0 (update available 4.177.0)
-───────────────────────────────────────────────
+ ⛅️ wrangler 4.168.0
+────────────────────
 Generating project types...
 
 interface __BaseEnv_Env {
@@ -1496,49 +1630,49 @@ dist/assets/wish-u-didnt-CIuyfgul.css                    10.25 kB │ gzip:  2.4
 dist/assets/you-are-me-DPCGRdl-.css                      10.53 kB │ gzip:  2.67 kB
 dist/assets/rank-and-regret-C2l8ElGC.css                 11.31 kB │ gzip:  2.64 kB
 dist/assets/index-BkSyXVHb.css                           59.32 kB │ gzip: 12.35 kB
-dist/assets/useGameWindowAutoScroll-PW84-nHk.js           0.67 kB │ gzip:  0.42 kB
+dist/assets/useGameWindowAutoScroll-DvybQ8DQ.js           0.67 kB │ gzip:  0.41 kB
 dist/assets/rank-and-regret-Di11IhjB.js                   0.82 kB │ gzip:  0.40 kB
 dist/assets/sinking-ship-Dj6O0wtJ.js                      0.85 kB │ gzip:  0.40 kB
 dist/assets/you-are-me-DfCiGmpj.js                        0.86 kB │ gzip:  0.44 kB
-dist/assets/TypewriterText-PThL5rGk.js                    1.05 kB │ gzip:  0.61 kB
+dist/assets/TypewriterText-Bqr1Ehpo.js                    1.05 kB │ gzip:  0.61 kB
 dist/assets/adaptive-pagination-Bfg-sPzo.js               1.24 kB │ gzip:  0.67 kB
 dist/assets/wish-u-didnt-COtdsSbb.js                      1.58 kB │ gzip:  0.54 kB
-dist/assets/GameRecoveryStatus-ylozRNP6.js                2.04 kB │ gzip:  0.78 kB
-dist/assets/out-of-context-settings-v1_2-D8oYyq5h.js      3.48 kB │ gzip:  1.10 kB
-dist/assets/export-image-DVWdfrCr.js                      4.47 kB │ gzip:  2.05 kB
+dist/assets/GameRecoveryStatus-CKEwmc2I.js                2.04 kB │ gzip:  0.79 kB
+dist/assets/out-of-context-settings-v1_2-CNS3wik_.js      3.48 kB │ gzip:  1.10 kB
+dist/assets/export-image-DVm3KDrU.js                      4.47 kB │ gzip:  2.05 kB
 dist/assets/word-drift-K-iaFUwL.js                        4.94 kB │ gzip:  2.11 kB
 dist/assets/plot-twist-Dz0g_3tc.js                        5.06 kB │ gzip:  2.11 kB
-dist/assets/you-are-me-export-2ZIgwsUp.js                 5.40 kB │ gzip:  2.52 kB
+dist/assets/you-are-me-export-DQLKOUQl.js                 5.40 kB │ gzip:  2.52 kB
 dist/assets/wordectomy-CU504l7d.js                        5.76 kB │ gzip:  2.34 kB
-dist/assets/out-of-context-v1_3--QAXGVzR.js               8.59 kB │ gzip:  2.70 kB
-dist/assets/out-of-context-v1_2-l7rMc_pb.js               8.73 kB │ gzip:  2.71 kB
-dist/assets/out-of-context-v1_1-BFORIsYi.js               9.07 kB │ gzip:  2.79 kB
-dist/assets/out-of-context-v1-CIRImCGt.js                 9.89 kB │ gzip:  2.92 kB
-dist/assets/out-of-context-v1_4-BRAMK-jB.js              10.65 kB │ gzip:  3.40 kB
-dist/assets/out-of-context-v1_7-COJQGfBP.js              11.13 kB │ gzip:  3.44 kB
-dist/assets/plot-twist-v1-DvpBxBDG.js                    11.78 kB │ gzip:  3.84 kB
-dist/assets/you-are-me-v1_0_0-C2cs1cGU.js                12.70 kB │ gzip:  4.13 kB
-dist/assets/out-of-context-v1_6-VmZ14fTV.js              12.73 kB │ gzip:  3.89 kB
-dist/assets/you-are-me-v1_0_1-CpPEJfdI.js                12.99 kB │ gzip:  4.23 kB
-dist/assets/out-of-context-v1_5-D9vQO_KF.js              13.10 kB │ gzip:  4.13 kB
-dist/assets/plot-twist-v1_5-JZoCaCtv.js                  13.54 kB │ gzip:  4.15 kB
-dist/assets/plot-twist-v1_1-DHBaaLLL.js                  15.07 kB │ gzip:  4.62 kB
-dist/assets/word-drift-v1_0_1-Cyr9isO3.js                15.11 kB │ gzip:  4.61 kB
-dist/assets/plot-twist-v1_2-kuiNSmuO.js                  15.51 kB │ gzip:  4.73 kB
-dist/assets/plot-twist-v1_3-DPnx-zzH.js                  15.53 kB │ gzip:  4.75 kB
-dist/assets/word-drift-v1_0_0-BNTWFZve.js                15.81 kB │ gzip:  4.76 kB
-dist/assets/plot-twist-v1_4-cbSain5j.js                  16.04 kB │ gzip:  4.87 kB
-dist/assets/rank-and-regret-v1_0_0-OdJVM0fe.js           16.13 kB │ gzip:  5.26 kB
-dist/assets/wordectomy-v1_0_3-h6ATrrZn.js                16.45 kB │ gzip:  5.18 kB
-dist/assets/wish-u-didnt-v1_0_0-D0-EyL73.js              18.00 kB │ gzip:  4.79 kB
-dist/assets/rank-and-regret-v1_0_1-BRftJupb.js           18.15 kB │ gzip:  5.62 kB
-dist/assets/wordectomy-v1-0sStVSr7.js                    18.48 kB │ gzip:  5.70 kB
-dist/assets/rank-and-regret-v1_0_2-DPMw3_85.js           18.69 kB │ gzip:  5.82 kB
-dist/assets/sinking-ship-v1_0_0-DgbqA3aG.js              22.02 kB │ gzip:  6.99 kB
-dist/assets/sinking-ship-v1_0_1-B_6Doe9G.js              22.12 kB │ gzip:  7.04 kB
-dist/assets/wish-u-didnt-v1_0_1-DqOJyJlJ.js              23.33 kB │ gzip:  6.86 kB
-dist/assets/index-BWdpd72P.js                           334.00 kB │ gzip: 96.13 kB
-✓ built in 5.54s
+dist/assets/out-of-context-v1_3-Bh1UQONJ.js               8.59 kB │ gzip:  2.70 kB
+dist/assets/out-of-context-v1_2-C0clO2zR.js               8.73 kB │ gzip:  2.71 kB
+dist/assets/out-of-context-v1_1-CfojUpuP.js               9.07 kB │ gzip:  2.79 kB
+dist/assets/out-of-context-v1-BNdynZJx.js                 9.89 kB │ gzip:  2.92 kB
+dist/assets/out-of-context-v1_4-CV2a9IoP.js              10.65 kB │ gzip:  3.40 kB
+dist/assets/out-of-context-v1_7-DryYtaNj.js              11.13 kB │ gzip:  3.44 kB
+dist/assets/plot-twist-v1-C3CN_tKi.js                    11.78 kB │ gzip:  3.84 kB
+dist/assets/you-are-me-v1_0_0-BCi7mwDL.js                12.70 kB │ gzip:  4.13 kB
+dist/assets/out-of-context-v1_6-B7fNB9VL.js              12.73 kB │ gzip:  3.89 kB
+dist/assets/you-are-me-v1_0_1-CdFWXj3D.js                12.99 kB │ gzip:  4.23 kB
+dist/assets/out-of-context-v1_5-CgpdIfi_.js              13.10 kB │ gzip:  4.13 kB
+dist/assets/plot-twist-v1_5-Cknww2V6.js                  13.54 kB │ gzip:  4.15 kB
+dist/assets/plot-twist-v1_1-Ci8VPIB-.js                  15.07 kB │ gzip:  4.62 kB
+dist/assets/word-drift-v1_0_1-BwbqZTNY.js                15.11 kB │ gzip:  4.61 kB
+dist/assets/plot-twist-v1_2-D1_df_HF.js                  15.51 kB │ gzip:  4.73 kB
+dist/assets/plot-twist-v1_3-De8HbRSV.js                  15.53 kB │ gzip:  4.75 kB
+dist/assets/word-drift-v1_0_0-BMnI854m.js                15.81 kB │ gzip:  4.76 kB
+dist/assets/plot-twist-v1_4-xd0Dd_tu.js                  16.04 kB │ gzip:  4.87 kB
+dist/assets/rank-and-regret-v1_0_0-CaOptX1Q.js           16.13 kB │ gzip:  5.26 kB
+dist/assets/wordectomy-v1_0_3-B6CV9FPH.js                16.45 kB │ gzip:  5.18 kB
+dist/assets/wish-u-didnt-v1_0_0-ga490cGk.js              18.00 kB │ gzip:  4.80 kB
+dist/assets/rank-and-regret-v1_0_1-BIcEE2ce.js           18.15 kB │ gzip:  5.62 kB
+dist/assets/wordectomy-v1-B7m60fRt.js                    18.48 kB │ gzip:  5.70 kB
+dist/assets/rank-and-regret-v1_0_2-Cv-9CWgf.js           18.69 kB │ gzip:  5.82 kB
+dist/assets/sinking-ship-v1_0_0-cdA76CVB.js              22.02 kB │ gzip:  6.99 kB
+dist/assets/sinking-ship-v1_0_1-BBgKMd07.js              22.12 kB │ gzip:  7.05 kB
+dist/assets/wish-u-didnt-v1_0_1-DjNfQE2Q.js              23.33 kB │ gzip:  6.86 kB
+dist/assets/index-B9tUdHH_.js                           336.63 kB │ gzip: 96.69 kB
+✓ built in 2.74s
 Scope: 13 of 15 workspace projects
 apps/api build$ wrangler deploy --dry-run --outdir dist
 [2 lines collapsed]
@@ -1552,7 +1686,7 @@ apps/api build$ wrangler deploy --dry-run --outdir dist
 │ env.ROOMS (RoomCoordinator, defined in rofl-club-realtime)       Durable Object
 │ env.ASSETS                                                       Assets
 │ --dry-run: exiting now.
-└─ Done in 3.7s
+└─ Done in 4.1s
 apps/realtime build$ wrangler deploy --dry-run --outdir dist
 │  ⛅️ wrangler 4.168.0 (update available 4.177.0)
 │ ───────────────────────────────────────────────
@@ -1564,47 +1698,7 @@ apps/realtime build$ wrangler deploy --dry-run --outdir dist
 │ Binding                          Resource
 │ env.ROOMS (RoomCoordinator)      Durable Object
 │ --dry-run: exiting now.
-└─ Done in 2.9s
-(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ pnpm --dir apps/web exec playwright install chromium firefox webkit
-Downloading Firefox 162.0 (playwright firefox v1586) from https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1586/firefox-ubuntu-24.04.zip
-115.6 MiB [====================] 100% 0.0s
-Firefox 162.0 (playwright firefox v1586) downloaded to /home/sidb/.cache/ms-playwright/firefox-1586
-Downloading WebKit 27.2 (playwright webkit v2405) from https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2405/webkit-ubuntu-24.04.zip
-106.9 MiB [====================] 100% 0.0s
-WebKit 27.2 (playwright webkit v2405) downloaded to /home/sidb/.cache/ms-playwright/webkit-2405
-Playwright Host validation warning:
-╔══════════════════════════════════════════════════════╗
-║ Host system is missing dependencies to run browsers. ║
-║ Please install them with the following command:      ║
-║                                                      ║
-║     sudo pnpm exec playwright install-deps           ║
-║                                                      ║
-║ Alternatively, use apt:                              ║
-║     sudo apt-get install libgtk-4-1\                 ║
-║         libgraphene-1.0-0\                           ║
-║         libxslt1.1\                                  ║
-║         libevent-2.1-7t64\                           ║
-║         libgstreamer-plugins-base1.0-0\              ║
-║         libgstreamer-gl1.0-0\                        ║
-║         libgstreamer-plugins-bad1.0-0\               ║
-║         libwebpdemux2\                               ║
-║         libavif16\                                   ║
-║         libharfbuzz-icu0\                            ║
-║         libmanette-0.2-0\                            ║
-║         libenchant-2-2\                              ║
-║         libsecret-1-0\                               ║
-║         libhyphen0                                   ║
-║                                                      ║
-║ <3 Playwright Team                                   ║
-╚══════════════════════════════════════════════════════╝
-    at validateDependenciesLinux (/home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/playwright-core@1.66.0/node_modules/playwright-core/lib/coreBundle.js:34493:9)
-    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at async Registry._validateHostRequirements (/home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/playwright-core@1.66.0/node_modules/playwright-core/lib/coreBundle.js:35746:18)
-    at async Registry._validateHostRequirementsForExecutableIfNeeded (/home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/playwright-core@1.66.0/node_modules/playwright-core/lib/coreBundle.js:35880:11)
-    at async Registry.validateHostRequirementsForExecutablesIfNeeded (/home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/playwright-core@1.66.0/node_modules/playwright-core/lib/coreBundle.js:35861:13)
-    at async installBrowsers (/home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/playwright-core@1.66.0/node_modules/playwright-core/lib/coreBundle.js:74182:5)
-    at async _Command.<anonymous> (/home/sidb/developer/ROFL-club/ROFL-Club/node_modules/.pnpm/playwright-core@1.66.0/node_modules/playwright-core/lib/coreBundle.js:77417:7)
-(base) sidb@SiddharthVictus:~/developer/ROFL-club/ROFL-Club$ pnpm e2e
+└─ Done in 3.7s
 
 > rofl-club@0.1.0 e2e /home/sidb/developer/ROFL-club/ROFL-Club
 > pnpm --filter @rofl/web e2e
@@ -1614,182 +1708,442 @@ Playwright Host validation warning:
 > playwright test
 
 
-Running 45 tests using 1 worker
+Running 55 tests using 1 worker
 
-  ✓   1 [chromium] › e2e/extended-acceptance.spec.ts:126:3 › Extended room and gameplay acceptance › room capacity stops admission at twelve players (42.6s)
-  ✓   2 …extended-acceptance.spec.ts:161:3 › Extended room and gameplay acceptance › an invalid invitation secret is rejected with a safe explanation (2.8s)
-  ✓   3 …xtended-acceptance.spec.ts:179:3 › Extended room and gameplay acceptance › reloading during a game restores the same player and conversation (7.1s)
-  ✓   4 …eptance.spec.ts:199:3 › Extended room and gameplay acceptance › host departure promotes one remaining guest and transfers host-only controls (4.6s)
-  ✓   5 …-acceptance.spec.ts:221:3 › Extended room and gameplay acceptance › simultaneous Out of Context answers advance the shared room exactly once (6.4s)
-  ✓   6 …ceptance.spec.ts:245:3 › Extended room and gameplay acceptance › a completed Out of Context submission cannot be submitted again from the UI (6.3s)
-  ✓   7 …romium] › e2e/extended-acceptance.spec.ts:261:3 › Extended room and gameplay acceptance › You Are Me conversation memories can be downloaded (6.9s)
-  ✓   8 …nded-acceptance.spec.ts:278:3 › Extended room and gameplay acceptance › maximum-length display names and conversation messages remain usable (6.4s)
-  ✓   9 …xtended-acceptance.spec.ts:298:3 › Extended room and gameplay acceptance › reduced-motion preference disables decorative homepage animation (625ms)
-  ✓  10 …cceptance.spec.ts:309:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission (26.1s)
-  ✓  11 …e2e/extended-acceptance.spec.ts:341:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection (3.8s)
-  ✓  12 …e2e/extended-acceptance.spec.ts:369:3 › Extended room and gameplay acceptance › the room reconnects after a transient WebSocket interruption (3.7s)
-  ✓  13 [chromium] › e2e/extended-acceptance.spec.ts:407:3 › room controls fit the viewport at 320 CSS pixels (1.2s)
-  ✓  14 [chromium] › e2e/extended-acceptance.spec.ts:407:3 › room controls fit the viewport at 375 CSS pixels (1.2s)
-  ✓  15 [chromium] › e2e/extended-acceptance.spec.ts:407:3 › room controls fit the viewport at 390 CSS pixels (1.4s)
-  ✓  16 [chromium] › e2e/extended-acceptance.spec.ts:407:3 › room controls fit the viewport at 768 CSS pixels (1.4s)
-  ✓  17 [chromium] › e2e/extended-acceptance.spec.ts:407:3 › room controls fit the viewport at 1024 CSS pixels (1.5s)
-  ✓  18 [chromium] › e2e/extended-acceptance.spec.ts:407:3 › room controls fit the viewport at 1440 CSS pixels (1.7s)
-  ✓  19 [chromium] › e2e/extended-acceptance.spec.ts:442:3 › Out of Context starts and accepts its first valid player action (6.2s)
-  ✓  20 [chromium] › e2e/extended-acceptance.spec.ts:442:3 › Plot Twist starts and accepts its first valid player action (5.9s)
-  ✓  21 [chromium] › e2e/extended-acceptance.spec.ts:442:3 › Wordectomy starts and accepts its first valid player action (6.0s)
-  ✓  22 [chromium] › e2e/extended-acceptance.spec.ts:442:3 › Word Drift starts and accepts its first valid player action (5.9s)
-  ✓  23 [chromium] › e2e/extended-acceptance.spec.ts:442:3 › You Are Me starts and accepts its first valid player action (6.0s)
-  ✓  24 [chromium] › e2e/extended-acceptance.spec.ts:442:3 › Rank & Regret starts and accepts its first valid player action (6.0s)
-  ✓  25 [chromium] › e2e/extended-acceptance.spec.ts:442:3 › Wish U Didn't starts and accepts its first valid player action (6.4s)
-  ✓  26 [chromium] › e2e/extended-acceptance.spec.ts:442:3 › Sinking Ship starts and accepts its first valid player action (6.5s)
-  ✓  27 [chromium] › e2e/room-lifecycle.spec.ts:48:1 › homepage loads without an uncaught browser exception (639ms)
-  ✓  28 …omium] › e2e/room-lifecycle.spec.ts:58:1 › host game selection and Back navigation stay responsive while settings acknowledgement is delayed (3.5s)
-  ✓  29 [chromium] › e2e/room-lifecycle.spec.ts:107:1 › host and guests share a real room, guests cannot control it, and a game starts (4.0s)
-  ✓  30 [chromium] › e2e/room-lifecycle.spec.ts:148:1 › terminal room closure clears the stored invitation bearer and URL fragment (328ms)
-  ✓  31 [chromium] › e2e/room-lifecycle.spec.ts:166:1 › closed WebSocket snapshot clears the invitation bearer from session storage (2.0s)
-  ✓  32 [chromium] › e2e/room-lifecycle.spec.ts:196:1 › terminal invalid-invitation admission clears the stored bearer (1.0s)
-  ✓  33 [chromium] › e2e/room-lifecycle.spec.ts:217:1 › retryable room-full admission preserves the invitation bearer (899ms)
-  ✓  34 [chromium] › e2e/room-lifecycle.spec.ts:239:1 › rejoin-expired response preserves the invitation bearer for recovery (1.1s)
-  ✓  35 [chromium] › e2e/room-lifecycle.spec.ts:258:1 › unknown API paths remain JSON 404s instead of falling through to the SPA (229ms)
-  ✓  36 [chromium] › e2e/room-lifecycle.spec.ts:265:1 › room closes after the last player leaves and the old invitation cannot be reused (3.6s)
-  -  37 [chromium] › e2e/you-are-me-pdf-export.spec.ts:6:1 › You Are Me prepares a self-contained selectable-text PDF for the complete history
-  ✓  38 …cceptance.spec.ts:309:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission (44.6s)
-  ✓  39 …2e/extended-acceptance.spec.ts:341:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection (11.0s)
-  ✘  40 …-acceptance.spec.ts:309:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission (4ms)
-  ✘  41 … e2e/extended-acceptance.spec.ts:341:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection (5ms)
-  ✓  42 …cceptance.spec.ts:309:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission (26.4s)
-  ✓  43 …e2e/extended-acceptance.spec.ts:341:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection (4.1s)
-  ✘  44 …-acceptance.spec.ts:309:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission (5ms)
-  ✘  45 … e2e/extended-acceptance.spec.ts:341:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection (4ms)
+  ✓   1 [chromium] › e2e/extended-acceptance.spec.ts:156:3 › Extended room and gameplay acceptance › room capacity stops admission at twelve players (38.0s)
+  ✓   2 …extended-acceptance.spec.ts:191:3 › Extended room and gameplay acceptance › an invalid invitation secret is rejected with a safe explanation (3.3s)
+  ✓   3 …xtended-acceptance.spec.ts:209:3 › Extended room and gameplay acceptance › reloading during a game restores the same player and conversation (6.8s)
+  ✓   4 …eptance.spec.ts:229:3 › Extended room and gameplay acceptance › host departure promotes one remaining guest and transfers host-only controls (2.4s)
+  ✓   5 …acceptance.spec.ts:251:3 › Extended room and gameplay acceptance › simultaneous Out of Context answers advance the shared room exactly once (23.2s)
+  ✓   6 …ceptance.spec.ts:275:3 › Extended room and gameplay acceptance › a completed Out of Context submission cannot be submitted again from the UI (7.4s)
+  ✓   7 …romium] › e2e/extended-acceptance.spec.ts:291:3 › Extended room and gameplay acceptance › You Are Me conversation memories can be downloaded (8.5s)
+  ✓   8 …nded-acceptance.spec.ts:308:3 › Extended room and gameplay acceptance › maximum-length display names and conversation messages remain usable (7.2s)
+  ✓   9 …xtended-acceptance.spec.ts:328:3 › Extended room and gameplay acceptance › reduced-motion preference disables decorative homepage animation (777ms)
+  ✓  10 …cceptance.spec.ts:339:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission (26.8s)
+  ✓  11 …e2e/extended-acceptance.spec.ts:371:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection (4.1s)
+  ✘  12 … › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection (3.0s)
+  ✘  13 …cceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command (21.1s)
+  ✓  14 …e2e/extended-acceptance.spec.ts:480:3 › Extended room and gameplay acceptance › the room reconnects after a transient WebSocket interruption (5.1s)
+  ✓  15 [chromium] › e2e/extended-acceptance.spec.ts:518:3 › room controls fit the viewport at 320 CSS pixels (1.6s)
+  ✓  16 [chromium] › e2e/extended-acceptance.spec.ts:518:3 › room controls fit the viewport at 375 CSS pixels (1.6s)
+  ✓  17 [chromium] › e2e/extended-acceptance.spec.ts:518:3 › room controls fit the viewport at 390 CSS pixels (1.8s)
+  ✓  18 [chromium] › e2e/extended-acceptance.spec.ts:518:3 › room controls fit the viewport at 768 CSS pixels (1.8s)
+  ✓  19 [chromium] › e2e/extended-acceptance.spec.ts:518:3 › room controls fit the viewport at 1024 CSS pixels (1.8s)
+  ✓  20 [chromium] › e2e/extended-acceptance.spec.ts:518:3 › room controls fit the viewport at 1440 CSS pixels (2.1s)
+  ✓  21 [chromium] › e2e/extended-acceptance.spec.ts:553:3 › Out of Context starts and accepts its first valid player action (7.7s)
+  ✓  22 [chromium] › e2e/extended-acceptance.spec.ts:553:3 › Plot Twist starts and accepts its first valid player action (8.9s)
+  ✓  23 [chromium] › e2e/extended-acceptance.spec.ts:553:3 › Wordectomy starts and accepts its first valid player action (8.3s)
+  ✓  24 [chromium] › e2e/extended-acceptance.spec.ts:553:3 › Word Drift starts and accepts its first valid player action (8.4s)
+  ✓  25 [chromium] › e2e/extended-acceptance.spec.ts:553:3 › You Are Me starts and accepts its first valid player action (8.0s)
+  ✓  26 [chromium] › e2e/extended-acceptance.spec.ts:553:3 › Rank & Regret starts and accepts its first valid player action (7.2s)
+  ✓  27 [chromium] › e2e/extended-acceptance.spec.ts:553:3 › Wish U Didn't starts and accepts its first valid player action (6.9s)
+  ✓  28 [chromium] › e2e/extended-acceptance.spec.ts:553:3 › Sinking Ship starts and accepts its first valid player action (7.4s)
+  ✓  29 [chromium] › e2e/room-lifecycle.spec.ts:48:1 › homepage loads without an uncaught browser exception (873ms)
+  ✓  30 …omium] › e2e/room-lifecycle.spec.ts:58:1 › host game selection and Back navigation stay responsive while settings acknowledgement is delayed (3.7s)
+  ✓  31 [chromium] › e2e/room-lifecycle.spec.ts:107:1 › host and guests share a real room, guests cannot control it, and a game starts (5.0s)
+  ✓  32 [chromium] › e2e/room-lifecycle.spec.ts:148:1 › terminal room closure clears the stored invitation bearer and URL fragment (480ms)
+  ✓  33 [chromium] › e2e/room-lifecycle.spec.ts:166:1 › closed WebSocket snapshot clears the invitation bearer from session storage (3.7s)
+  ✓  34 [chromium] › e2e/room-lifecycle.spec.ts:196:1 › terminal invalid-invitation admission clears the stored bearer (1.2s)
+  ✓  35 [chromium] › e2e/room-lifecycle.spec.ts:217:1 › retryable room-full admission preserves the invitation bearer (1.5s)
+  ✓  36 [chromium] › e2e/room-lifecycle.spec.ts:239:1 › rejoin-expired response preserves the invitation bearer for recovery (1.2s)
+  ✓  37 [chromium] › e2e/room-lifecycle.spec.ts:258:1 › unknown API paths remain JSON 404s instead of falling through to the SPA (295ms)
+  ✓  38 [chromium] › e2e/room-lifecycle.spec.ts:265:1 › room closes after the last player leaves and the old invitation cannot be reused (5.0s)
+  -  39 [chromium] › e2e/you-are-me-pdf-export.spec.ts:6:1 › You Are Me prepares a self-contained selectable-text PDF for the complete history
+  ✓  40 …cceptance.spec.ts:339:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission (52.1s)
+  ✓  41 …2e/extended-acceptance.spec.ts:371:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection (15.7s)
+  ✘  42 … › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection (8.2s)
+  ✘  43 …cceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command (36.3s)
+  ✘  44 …acceptance.spec.ts:339:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission (4.9s)
+  ✘  45 …e2e/extended-acceptance.spec.ts:371:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection (4.1s)
+  ✘  46 … › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection (4.0s)
+  ✘  47 …acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command (4.4s)
+  ✓  48 …cceptance.spec.ts:339:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission (27.0s)
+  ✓  49 …e2e/extended-acceptance.spec.ts:371:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection (4.0s)
+  ✘  50 … › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection (4.4s)
+  ✘  51 …cceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command (19.6s)
+  ✘  52 …acceptance.spec.ts:339:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission (2.9s)
+  ✘  53 …e2e/extended-acceptance.spec.ts:371:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection (3.0s)
+  ✘  54 … › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection (2.6s)
+  ✘  55 …acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command (2.6s)
 
 
-  1) [webkit-transport] › e2e/extended-acceptance.spec.ts:309:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission
+  1) [chromium] › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection
 
-    Error: browserType.launch:
-    ╔══════════════════════════════════════════════════════╗
-    ║ Host system is missing dependencies to run browsers. ║
-    ║ Please install them with the following command:      ║
-    ║                                                      ║
-    ║     sudo pnpm exec playwright install-deps           ║
-    ║                                                      ║
-    ║ Alternatively, use apt:                              ║
-    ║     sudo apt-get install libgtk-4-1\                 ║
-    ║         libgraphene-1.0-0\                           ║
-    ║         libxslt1.1\                                  ║
-    ║         libevent-2.1-7t64\                           ║
-    ║         libgstreamer-plugins-base1.0-0\              ║
-    ║         libgstreamer-gl1.0-0\                        ║
-    ║         libgstreamer-plugins-bad1.0-0\               ║
-    ║         libwebpdemux2\                               ║
-    ║         libavif16\                                   ║
-    ║         libharfbuzz-icu0\                            ║
-    ║         libmanette-0.2-0\                            ║
-    ║         libenchant-2-2\                              ║
-    ║         libsecret-1-0\                               ║
-    ║         libhyphen0                                   ║
-    ║                                                      ║
-    ║ <3 Playwright Team                                   ║
-    ╚══════════════════════════════════════════════════════╝
+    Error: route.continue: Route is already handled!
+
+      411 |           await new Promise<void>(resolve => { releaseSnapshot = () => resolve(); });
+      412 |         }
+    > 413 |         await route.continue();
+          |                             ^
+      414 |       });
+      415 |       const initialSocketCount = await page.evaluate(() =>
+      416 |         ((window as Window & { __roflTestWebSockets?: WebSocket[] }).__roflTestWebSockets ?? []).length,
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:413:29
+
+    Error: browserContext.close: Target page, context or browser has been closed
+
+      140 |     }
+      141 |   }
+    > 142 |   await Promise.all(group.contexts.map(context => context.close()));
+          |   ^
+      143 | }
+      144 |
+      145 | async function selectAndStartGame(page: Page, gameName: string): Promise<void> {
+        at cleanupGroup (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:142:3)
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:432:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-chromium/error-context.md
+
+  2) [chromium] › e2e/extended-acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+      467 |       const initialConnections = interceptedConnections;
+      468 |       await page.getByRole("button", { name: "Out of Context", exact: true }).click();
+    > 469 |       await expect.poll(() => droppedSettingsResult, { timeout: 15_000 }).toBe(true);
+          |                                                                           ^
+      470 |       await expect.poll(() => interceptedConnections, { timeout: 40_000 }).toBeGreaterThan(initialConnections);
+      471 |       await expectRoomSocketOpen(page);
+      472 |       await expect(page.getByRole("button", { name: "Start game", exact: true })).toBeEnabled({ timeout: 20_000 });
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:469:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-chromium/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-chromium/error-context.md
+
+  3) [firefox-transport] › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection
+
+    Error: route.continue: Route is already handled!
+
+      411 |           await new Promise<void>(resolve => { releaseSnapshot = () => resolve(); });
+      412 |         }
+    > 413 |         await route.continue();
+          |                             ^
+      414 |       });
+      415 |       const initialSocketCount = await page.evaluate(() =>
+      416 |         ((window as Window & { __roflTestWebSockets?: WebSocket[] }).__roflTestWebSockets ?? []).length,
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:413:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-firefox-transport/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-firefox-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-firefox-transport/error-context.md
+
+  4) [firefox-transport] › e2e/extended-acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+      467 |       const initialConnections = interceptedConnections;
+      468 |       await page.getByRole("button", { name: "Out of Context", exact: true }).click();
+    > 469 |       await expect.poll(() => droppedSettingsResult, { timeout: 15_000 }).toBe(true);
+          |                                                                           ^
+      470 |       await expect.poll(() => interceptedConnections, { timeout: 40_000 }).toBeGreaterThan(initialConnections);
+      471 |       await expectRoomSocketOpen(page);
+      472 |       await expect(page.getByRole("button", { name: "Start game", exact: true })).toBeEnabled({ timeout: 20_000 });
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:469:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-firefox-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-firefox-transport/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-firefox-transport/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-firefox-transport/error-context.md
+
+  5) [webkit-transport] › e2e/extended-acceptance.spec.ts:339:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission
+
+    Error: Room bootstrap failed: snapshot GET HTTP 401 (ROOM_ACCESS_DENIED); room-session cookie absent; create response Set-Cookie header present=true.
+
+      64 |     const safeCode = typeof body?.code === "string" ? body.code :
+      65 |       typeof body?.error === "string" ? body.error : "unreported";
+    > 66 |     throw new Error("Room bootstrap failed: snapshot GET HTTP " + snapshotResponse.status() +
+         |           ^
+      67 |       " (" + safeCode + "); room-session cookie " + cookieDiagnostics +
+      68 |       "; create response Set-Cookie header present=" + setCookieHeaderPresent + ".");
+      69 |   }
+        at createRoom (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:66:11)
+        at createGroup (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:114:25)
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:356:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-5d20d-playing-the-same-submission-webkit-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
 
     Error Context: test-results/extended-acceptance-Extend-5d20d-playing-the-same-submission-webkit-transport/error-context.md
 
-  2) [webkit-transport] › e2e/extended-acceptance.spec.ts:341:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection
+  6) [webkit-transport] › e2e/extended-acceptance.spec.ts:371:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection
 
-    Error: browserType.launch:
-    ╔══════════════════════════════════════════════════════╗
-    ║ Host system is missing dependencies to run browsers. ║
-    ║ Please install them with the following command:      ║
-    ║                                                      ║
-    ║     sudo pnpm exec playwright install-deps           ║
-    ║                                                      ║
-    ║ Alternatively, use apt:                              ║
-    ║     sudo apt-get install libgtk-4-1\                 ║
-    ║         libgraphene-1.0-0\                           ║
-    ║         libxslt1.1\                                  ║
-    ║         libevent-2.1-7t64\                           ║
-    ║         libgstreamer-plugins-base1.0-0\              ║
-    ║         libgstreamer-gl1.0-0\                        ║
-    ║         libgstreamer-plugins-bad1.0-0\               ║
-    ║         libwebpdemux2\                               ║
-    ║         libavif16\                                   ║
-    ║         libharfbuzz-icu0\                            ║
-    ║         libmanette-0.2-0\                            ║
-    ║         libenchant-2-2\                              ║
-    ║         libsecret-1-0\                               ║
-    ║         libhyphen0                                   ║
-    ║                                                      ║
-    ║ <3 Playwright Team                                   ║
-    ╚══════════════════════════════════════════════════════╝
+    Error: Room bootstrap failed: snapshot GET HTTP 401 (ROOM_ACCESS_DENIED); room-session cookie absent; create response Set-Cookie header present=true.
+
+      64 |     const safeCode = typeof body?.code === "string" ? body.code :
+      65 |       typeof body?.error === "string" ? body.error : "unreported";
+    > 66 |     throw new Error("Room bootstrap failed: snapshot GET HTTP " + snapshotResponse.status() +
+         |           ^
+      67 |       " (" + safeCode + "); room-session cookie " + cookieDiagnostics +
+      68 |       "; create response Set-Cookie header present=" + setCookieHeaderPresent + ".");
+      69 |   }
+        at createRoom (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:66:11)
+        at createGroup (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:114:25)
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:373:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-70930-hes-a-stale-room-connection-webkit-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
 
     Error Context: test-results/extended-acceptance-Extend-70930-hes-a-stale-room-connection-webkit-transport/error-context.md
 
-  3) [iphone-transport] › e2e/extended-acceptance.spec.ts:309:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission
+  7) [webkit-transport] › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection
 
-    Error: browserType.launch:
-    ╔══════════════════════════════════════════════════════╗
-    ║ Host system is missing dependencies to run browsers. ║
-    ║ Please install them with the following command:      ║
-    ║                                                      ║
-    ║     sudo pnpm exec playwright install-deps           ║
-    ║                                                      ║
-    ║ Alternatively, use apt:                              ║
-    ║     sudo apt-get install libgtk-4-1\                 ║
-    ║         libgraphene-1.0-0\                           ║
-    ║         libxslt1.1\                                  ║
-    ║         libevent-2.1-7t64\                           ║
-    ║         libgstreamer-plugins-base1.0-0\              ║
-    ║         libgstreamer-gl1.0-0\                        ║
-    ║         libgstreamer-plugins-bad1.0-0\               ║
-    ║         libwebpdemux2\                               ║
-    ║         libavif16\                                   ║
-    ║         libharfbuzz-icu0\                            ║
-    ║         libmanette-0.2-0\                            ║
-    ║         libenchant-2-2\                              ║
-    ║         libsecret-1-0\                               ║
-    ║         libhyphen0                                   ║
-    ║                                                      ║
-    ║ <3 Playwright Team                                   ║
-    ╚══════════════════════════════════════════════════════╝
+    Error: Room bootstrap failed: snapshot GET HTTP 401 (ROOM_ACCESS_DENIED); room-session cookie absent; create response Set-Cookie header present=true.
+
+      64 |     const safeCode = typeof body?.code === "string" ? body.code :
+      65 |       typeof body?.error === "string" ? body.error : "unreported";
+    > 66 |     throw new Error("Room bootstrap failed: snapshot GET HTTP " + snapshotResponse.status() +
+         |           ^
+      67 |       " (" + safeCode + "); room-session cookie " + cookieDiagnostics +
+      68 |       "; create response Set-Cookie header present=" + setCookieHeaderPresent + ".");
+      69 |   }
+        at createRoom (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:66:11)
+        at createGroup (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:114:25)
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:401:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-webkit-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-webkit-transport/error-context.md
+
+  8) [webkit-transport] › e2e/extended-acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command
+
+    Error: Room bootstrap failed: snapshot GET HTTP 401 (ROOM_ACCESS_DENIED); room-session cookie absent; create response Set-Cookie header present=true.
+
+      64 |     const safeCode = typeof body?.code === "string" ? body.code :
+      65 |       typeof body?.error === "string" ? body.error : "unreported";
+    > 66 |     throw new Error("Room bootstrap failed: snapshot GET HTTP " + snapshotResponse.status() +
+         |           ^
+      67 |       " (" + safeCode + "); room-session cookie " + cookieDiagnostics +
+      68 |       "; create response Set-Cookie header present=" + setCookieHeaderPresent + ".");
+      69 |   }
+        at createRoom (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:66:11)
+        at createGroup (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:114:25)
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:465:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-webkit-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-webkit-transport/error-context.md
+
+  9) [pixel-transport] › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection
+
+    Error: route.continue: Route is already handled!
+
+      411 |           await new Promise<void>(resolve => { releaseSnapshot = () => resolve(); });
+      412 |         }
+    > 413 |         await route.continue();
+          |                             ^
+      414 |       });
+      415 |       const initialSocketCount = await page.evaluate(() =>
+      416 |         ((window as Window & { __roflTestWebSockets?: WebSocket[] }).__roflTestWebSockets ?? []).length,
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:413:29
+
+    Error: browserContext.close: Target page, context or browser has been closed
+
+      140 |     }
+      141 |   }
+    > 142 |   await Promise.all(group.contexts.map(context => context.close()));
+          |   ^
+      143 | }
+      144 |
+      145 | async function selectAndStartGame(page: Page, gameName: string): Promise<void> {
+        at cleanupGroup (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:142:3)
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:432:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-pixel-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-pixel-transport/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-pixel-transport/error-context.md
+
+  10) [pixel-transport] › e2e/extended-acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+      467 |       const initialConnections = interceptedConnections;
+      468 |       await page.getByRole("button", { name: "Out of Context", exact: true }).click();
+    > 469 |       await expect.poll(() => droppedSettingsResult, { timeout: 15_000 }).toBe(true);
+          |                                                                           ^
+      470 |       await expect.poll(() => interceptedConnections, { timeout: 40_000 }).toBeGreaterThan(initialConnections);
+      471 |       await expectRoomSocketOpen(page);
+      472 |       await expect(page.getByRole("button", { name: "Start game", exact: true })).toBeEnabled({ timeout: 20_000 });
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:469:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-pixel-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-pixel-transport/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-pixel-transport/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-pixel-transport/error-context.md
+
+  11) [iphone-transport] › e2e/extended-acceptance.spec.ts:339:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission
+
+    Error: Room bootstrap failed: snapshot GET HTTP 401 (ROOM_ACCESS_DENIED); room-session cookie absent; create response Set-Cookie header present=true.
+
+      64 |     const safeCode = typeof body?.code === "string" ? body.code :
+      65 |       typeof body?.error === "string" ? body.error : "unreported";
+    > 66 |     throw new Error("Room bootstrap failed: snapshot GET HTTP " + snapshotResponse.status() +
+         |           ^
+      67 |       " (" + safeCode + "); room-session cookie " + cookieDiagnostics +
+      68 |       "; create response Set-Cookie header present=" + setCookieHeaderPresent + ".");
+      69 |   }
+        at createRoom (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:66:11)
+        at createGroup (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:114:25)
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:356:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-5d20d-playing-the-same-submission-iphone-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
 
     Error Context: test-results/extended-acceptance-Extend-5d20d-playing-the-same-submission-iphone-transport/error-context.md
 
-  4) [iphone-transport] › e2e/extended-acceptance.spec.ts:341:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection
+  12) [iphone-transport] › e2e/extended-acceptance.spec.ts:371:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection
 
-    Error: browserType.launch:
-    ╔══════════════════════════════════════════════════════╗
-    ║ Host system is missing dependencies to run browsers. ║
-    ║ Please install them with the following command:      ║
-    ║                                                      ║
-    ║     sudo pnpm exec playwright install-deps           ║
-    ║                                                      ║
-    ║ Alternatively, use apt:                              ║
-    ║     sudo apt-get install libgtk-4-1\                 ║
-    ║         libgraphene-1.0-0\                           ║
-    ║         libxslt1.1\                                  ║
-    ║         libevent-2.1-7t64\                           ║
-    ║         libgstreamer-plugins-base1.0-0\              ║
-    ║         libgstreamer-gl1.0-0\                        ║
-    ║         libgstreamer-plugins-bad1.0-0\               ║
-    ║         libwebpdemux2\                               ║
-    ║         libavif16\                                   ║
-    ║         libharfbuzz-icu0\                            ║
-    ║         libmanette-0.2-0\                            ║
-    ║         libenchant-2-2\                              ║
-    ║         libsecret-1-0\                               ║
-    ║         libhyphen0                                   ║
-    ║                                                      ║
-    ║ <3 Playwright Team                                   ║
-    ╚══════════════════════════════════════════════════════╝
+    Error: Room bootstrap failed: snapshot GET HTTP 401 (ROOM_ACCESS_DENIED); room-session cookie absent; create response Set-Cookie header present=true.
+
+      64 |     const safeCode = typeof body?.code === "string" ? body.code :
+      65 |       typeof body?.error === "string" ? body.error : "unreported";
+    > 66 |     throw new Error("Room bootstrap failed: snapshot GET HTTP " + snapshotResponse.status() +
+         |           ^
+      67 |       " (" + safeCode + "); room-session cookie " + cookieDiagnostics +
+      68 |       "; create response Set-Cookie header present=" + setCookieHeaderPresent + ".");
+      69 |   }
+        at createRoom (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:66:11)
+        at createGroup (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:114:25)
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:373:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-70930-hes-a-stale-room-connection-iphone-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
 
     Error Context: test-results/extended-acceptance-Extend-70930-hes-a-stale-room-connection-iphone-transport/error-context.md
 
-  4 failed
-    [webkit-transport] › e2e/extended-acceptance.spec.ts:309:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission
-    [webkit-transport] › e2e/extended-acceptance.spec.ts:341:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection
-    [iphone-transport] › e2e/extended-acceptance.spec.ts:309:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission
-    [iphone-transport] › e2e/extended-acceptance.spec.ts:341:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection
+  13) [iphone-transport] › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection
+
+    Error: Room bootstrap failed: snapshot GET HTTP 401 (ROOM_ACCESS_DENIED); room-session cookie absent; create response Set-Cookie header present=true.
+
+      64 |     const safeCode = typeof body?.code === "string" ? body.code :
+      65 |       typeof body?.error === "string" ? body.error : "unreported";
+    > 66 |     throw new Error("Room bootstrap failed: snapshot GET HTTP " + snapshotResponse.status() +
+         |           ^
+      67 |       " (" + safeCode + "); room-session cookie " + cookieDiagnostics +
+      68 |       "; create response Set-Cookie header present=" + setCookieHeaderPresent + ".");
+      69 |   }
+        at createRoom (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:66:11)
+        at createGroup (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:114:25)
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:401:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-iphone-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/extended-acceptance-Extend-d6416-not-block-room-reconnection-iphone-transport/error-context.md
+
+  14) [iphone-transport] › e2e/extended-acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command
+
+    Error: Room bootstrap failed: snapshot GET HTTP 401 (ROOM_ACCESS_DENIED); room-session cookie absent; create response Set-Cookie header present=true.
+
+      64 |     const safeCode = typeof body?.code === "string" ? body.code :
+      65 |       typeof body?.error === "string" ? body.error : "unreported";
+    > 66 |     throw new Error("Room bootstrap failed: snapshot GET HTTP " + snapshotResponse.status() +
+         |           ^
+      67 |       " (" + safeCode + "); room-session cookie " + cookieDiagnostics +
+      68 |       "; create response Set-Cookie header present=" + setCookieHeaderPresent + ".");
+      69 |   }
+        at createRoom (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:66:11)
+        at createGroup (/home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:114:25)
+        at /home/sidb/developer/ROFL-club/ROFL-Club/apps/web/e2e/extended-acceptance.spec.ts:465:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-iphone-transport/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/extended-acceptance-Extend-4a9ce-nd-replays-the-same-command-iphone-transport/error-context.md
+
+  14 failed
+    [chromium] › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection
+    [chromium] › e2e/extended-acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command
+    [firefox-transport] › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection
+    [firefox-transport] › e2e/extended-acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command
+    [webkit-transport] › e2e/extended-acceptance.spec.ts:339:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission
+    [webkit-transport] › e2e/extended-acceptance.spec.ts:371:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection
+    [webkit-transport] › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection
+    [webkit-transport] › e2e/extended-acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command
+    [pixel-transport] › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection
+    [pixel-transport] › e2e/extended-acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command
+    [iphone-transport] › e2e/extended-acceptance.spec.ts:339:3 › Extended room and gameplay acceptance › a lost game-action response is recovered by replaying the same submission
+    [iphone-transport] › e2e/extended-acceptance.spec.ts:371:3 › Extended room and gameplay acceptance › a mobile background resume refreshes a stale room connection
+    [iphone-transport] › e2e/extended-acceptance.spec.ts:399:3 › Extended room and gameplay acceptance › a stalled snapshot fetch does not block room reconnection
+    [iphone-transport] › e2e/extended-acceptance.spec.ts:436:3 › Extended room and gameplay acceptance › a stalled lobby response forces reconnection and replays the same command
   1 skipped
-  40 passed (4.9m)
+  40 passed (8.0m)
 
 To open last HTML report run:
 
